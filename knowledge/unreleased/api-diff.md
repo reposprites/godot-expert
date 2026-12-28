@@ -1,4 +1,4 @@
-# Unreleased: Godot 4.8 -> master
+# Unreleased API: Godot 4.8 -> master
 
 **Not in any stable release. Do not use in a game yet.**
 

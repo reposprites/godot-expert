@@ -13,5 +13,9 @@ All paths are relative to https://raw.githubusercontent.com/cooexistenz/godot-ex
 - godot/quality_manager.gd: automatic quality tiers
 - knowledge/version.json: current Godot version
 - knowledge/api/<Class>.md: class reference, for example knowledge/api/MultiMesh.md
+- guides/version-highlights.md: what each version changed for speed and device tiers
 - knowledge/changes/4.8.md: API changes per minor version (4.1 to 4.8)
+- knowledge/changes/changelogs/4.8.md: full changelog per version (4.0 to 4.8)
+- knowledge/unreleased/next-version.md: merged but unreleased, do not use
+- knowledge/engine/platform-defaults.md: per-platform engine defaults
 - knowledge/docs/tutorials/migrating/upgrading_to_godot_4.8.rst: official migration guides

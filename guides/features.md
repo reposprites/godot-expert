@@ -47,6 +47,9 @@ Check the class page in `../knowledge/api/` before writing code.
 - Show each material once behind the loading screen if a first-use stutter remains
   (see `../knowledge/docs/tutorials/performance/pipeline_compilations.rst`).
 
+## Touch controls
+- From 4.7 on use the built-in `VirtualJoystick` node instead of a custom joystick.
+
 ## 2D games
 - Compatibility renderer on every tier is usually enough.
 - Use `TileMapLayer`, never the deprecated `TileMap`.

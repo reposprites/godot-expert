@@ -21,7 +21,8 @@ def read(path, offset=0):
 
 def files():
     return [*(ROOT / "guides").glob("*.md"), *(KNOW / "docs").rglob("*.rst"),
-            *(KNOW / "changes").glob("*.md"), *(KNOW / "api").glob("*.md")]
+            *(KNOW / "changes").rglob("*.md"), *(KNOW / "unreleased").glob("*.md"),
+            *(KNOW / "engine").glob("*.md"), *(KNOW / "api").glob("*.md")]
 
 
 def rel(path):

@@ -22,11 +22,8 @@ OUT = ROOT / "knowledge"
 CACHE = Path(os.environ.get("GODOT_CACHE", ROOT / ".cache"))
 ENGINE = "https://github.com/godotengine/godot"
 DOCS = "https://github.com/godotengine/godot-docs"
-DOC_DIRS = [
-    "tutorials/migrating", "tutorials/performance", "tutorials/rendering",
-    "tutorials/3d", "tutorials/shaders", "tutorials/export",
-    "tutorials/2d", "tutorials/physics",
-]
+# Everything written by hand in godot-docs; `classes/` is generated from the XML we read directly.
+DOC_DIRS = ["tutorials", "getting_started", "engine_details", "about"]
 
 
 def git(*args, cwd=None):
@@ -150,6 +147,34 @@ def diff_api(old, new):
     return "\n".join(lines) or "No class reference changes.\n"
 
 
+def merged_changes(repo, since, until):
+    """One line per pull request merged in since..until: '- title (GH-123)'."""
+    log = git("log", "--merges", "--format=%s%x1f%b%x1e", f"{since}..{until}", cwd=repo).decode()
+    lines = []
+    for entry in log.split("\x1e"):
+        subject, _, body = entry.strip().partition("\x1f")
+        number = re.match(r"Merge pull request #(\d+)", subject)
+        if number:
+            title = body.strip().split("\n")[0] or subject
+            lines.append(f"- {title} (GH-{number[1]})")
+    return lines
+
+
+def platform_defaults(repo, ref):
+    """Project settings whose default differs per platform, such as `.mobile`."""
+    xml = git("show", f"{ref}:doc/classes/ProjectSettings.xml", cwd=repo)
+    members = {m.get("name"): m.get("default") for m in ET.fromstring(xml).findall("members/member")}
+    rows = []
+    for name, default in sorted(members.items()):
+        base, _, platform = name.rpartition(".")
+        if (base in members and default != members[base]
+                and base.startswith(("rendering/", "physics/", "display/", "audio/", "application/"))
+                and platform in ("mobile", "android", "ios", "web", "macos", "windows", "linuxbsd", "visionos")):
+            rows.append(f"| `{base}` | {members[base]} | {platform} | {default} |")
+    return "\n".join(["# Defaults Godot itself changes per platform", "",
+                      "| Setting | Default | Platform | Default there |", "|---|---|---|---|", *rows]) + "\n"
+
+
 def class_page(name, apis):
     """apis: list of (version, api) oldest first; the last one is current."""
     version, current = apis[-1]
@@ -200,7 +225,7 @@ def main():
     # Build into a temporary folder so a failed run never leaves half a knowledge base.
     tmp = ROOT / ".knowledge.tmp"
     shutil.rmtree(tmp, ignore_errors=True)
-    for sub in ("api", "changes", "docs"):
+    for sub in ("api", "changes/compat", "changes/changelogs", "docs", "unreleased", "engine"):
         (tmp / sub).mkdir(parents=True)
 
     for name in apis[-1][1]:
@@ -217,16 +242,16 @@ def main():
             f"# API changes Godot {v_old} -> {v_new}\n\nGenerated from the class reference. "
             f"Behaviour changes are in `../docs/tutorials/migrating/upgrading_to_godot_{v_new}.rst`.\n\n"
             + diff_api(a_old, a_new), encoding="utf-8")
-    (tmp / "changes" / "dev.md").write_text(
-        f"# Unreleased: Godot {latest} -> master\n\n**Not in any stable release. Do not use in a game yet.**\n\n"
+    (tmp / "unreleased" / "api-diff.md").write_text(
+        f"# Unreleased API: Godot {latest} -> master\n\n**Not in any stable release. Do not use in a game yet.**\n\n"
         + diff_api(apis[-1][1], master), encoding="utf-8")
 
     docs_ref = f"origin/{latest}"
-    present = git("ls-tree", "--name-only", docs_ref, "tutorials/", cwd=docs).decode().split()
+    present = git("ls-tree", "--name-only", docs_ref, cwd=docs).decode().split()
     tar = git("archive", "--format=tar", docs_ref, "--", *[d for d in DOC_DIRS if d in present], cwd=docs)
     with tarfile.open(fileobj=io.BytesIO(tar)) as tf:
         for info in tf:
-            if info.isfile() and info.name.endswith(".rst"):
+            if info.isfile() and info.name.endswith((".rst", ".gdshader", ".gd")):
                 dest = tmp / "docs" / info.name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(tf.extractfile(info).read())
@@ -235,8 +260,28 @@ def main():
     (tmp / "LICENSE-godot.txt").write_bytes(git("show", f"{latest_tag}:LICENSE.txt", cwd=engine))
     (tmp / "docs" / "LICENSE.txt").write_bytes(git("show", f"{docs_ref}:LICENSE.txt", cwd=docs))
 
-    changelog = git("show", f"{latest_tag}:CHANGELOG.md", cwd=engine)
-    (tmp / "changes" / f"changelog-{latest}.md").write_bytes(changelog)
+    # Every changelog, including the patch releases of each minor version.
+    for (version, _), tag in zip(apis, tags.values()):
+        (tmp / "changes" / "changelogs" / f"{version}.md").write_bytes(
+            git("show", f"{tag}:CHANGELOG.md", cwd=engine))
+
+    # The engine's own list of accepted compatibility breaks between versions.
+    compat = "misc/extension_api_validation"
+    for entry in git("ls-tree", "-r", "--name-only", "origin/HEAD", compat, cwd=engine).decode().split():
+        if entry.endswith(".txt"):
+            name = entry.removeprefix(compat + "/").replace("/", "__")
+            (tmp / "changes" / "compat" / name).write_bytes(git("show", f"origin/HEAD:{entry}", cwd=engine))
+
+    (tmp / "engine" / "platform-defaults.md").write_text(platform_defaults(engine, latest_tag), encoding="utf-8")
+
+    warning = "**Not in any stable release. Do not use in a game yet.**"
+    for filename, title, branch in (
+            ("next-patch.md", f"Fixes waiting for the next Godot {latest} patch release", f"origin/{latest}"),
+            ("next-version.md", f"Merged for the version after Godot {latest}", "origin/HEAD")):
+        rows = merged_changes(engine, latest_tag, branch)
+        (tmp / "unreleased" / filename).write_text(
+            "\n".join([f"# {title}", "", warning, "", f"{len(rows)} merged pull requests.", "", *rows]) + "\n",
+            encoding="utf-8")
 
     def rev(repo, ref):
         return git("log", "-1", "--format=%H %cs", ref, cwd=repo).decode().split()

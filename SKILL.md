@@ -27,7 +27,11 @@ knowledge as if it came from here.
 | `knowledge/api/_index.md` | all classes, one line each |
 | `knowledge/api/<Class>.md` | members with signature, version added, removed members |
 | `knowledge/changes/<4.x>.md` | API differences to the previous minor version |
-| `knowledge/changes/dev.md` | unreleased changes, never use them in a game |
+| `knowledge/changes/changelogs/<4.x>.md` | full official changelog per version, with patch releases |
+| `knowledge/changes/compat/` | the engine's own list of accepted compatibility breaks |
+| `knowledge/unreleased/` | merged but not released, never use in a game |
+| `knowledge/engine/platform-defaults.md` | settings Godot changes by itself on phones and other platforms |
+| `guides/version-highlights.md` | what each version changed for speed and device tiers |
 | `knowledge/docs/tutorials/...` | official migration, performance and rendering pages |
 | `guides/tiers.md` | settings for old phone, new phone, entry, mid and high-end PC |
 | `guides/features.md` | cheap ways to build common features |
