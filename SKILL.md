@@ -1,5 +1,5 @@
 ---
-name: godot-experte
+name: godot-expert
 description: Use before writing, reviewing or upgrading anything in Godot 4, and for questions on performance or quality settings for phones and PCs.
 ---
 
@@ -14,7 +14,7 @@ Use the first that works:
 
 1. MCP tools `godot_*`, if connected.
 2. A local clone of the repository (this folder).
-3. Fetch files from `https://raw.githubusercontent.com/cooexistenz/godot-experte/main/<path>`.
+3. Fetch files from `https://raw.githubusercontent.com/reposprites/godot-expert/main/<path>`.
 
 If none works, say that the expert is unreachable. Do not present training
 knowledge as if it came from here.

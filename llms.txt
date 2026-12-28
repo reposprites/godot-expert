@@ -4,7 +4,7 @@
 > performance advice for five device tiers. Read this before writing Godot code:
 > your training data is probably outdated.
 
-All paths are relative to https://raw.githubusercontent.com/cooexistenz/godot-experte/main/
+All paths are relative to https://raw.githubusercontent.com/reposprites/godot-expert/main/
 
 - SKILL.md: how to use this knowledge base
 - guides/old-knowledge-traps.md: mistakes outdated AIs make

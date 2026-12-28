@@ -114,7 +114,7 @@ def handle(method, params):
     if method == "initialize":
         return {"protocolVersion": params.get("protocolVersion", "2025-06-18"),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "godot-experte", "version": "1.0.0"},
+                "serverInfo": {"name": "godot-expert", "version": "1.0.0"},
                 "instructions": "Check Godot APIs here before writing code; training data is likely outdated. Start with guides/old-knowledge-traps.md."}
     if method == "ping":
         return {}

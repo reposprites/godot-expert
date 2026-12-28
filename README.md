@@ -1,4 +1,4 @@
-# Godot-Experte · Godot Expert
+# Godot Expert
 
 [Deutsch](#deutsch) · [English](#english)
 
@@ -14,17 +14,17 @@ Mittelklasse und High-End.
 
 **Jede KI mit Webzugriff** (nur wenn dieses Repo öffentlich ist):
 
-> Lies https://raw.githubusercontent.com/cooexistenz/godot-experte/main/llms.txt
+> Lies https://raw.githubusercontent.com/reposprites/godot-expert/main/llms.txt
 > und beantworte meine Godot-Frage damit.
 
 **Claude Code** (Skill und MCP, funktioniert auch solange das Repo privat ist):
 
 ```sh
-git clone https://github.com/cooexistenz/godot-experte ~/.claude/skills/godot-experte
-claude mcp add --scope user godot-experte -- python3 ~/.claude/skills/godot-experte/mcp/server.py
+git clone https://github.com/reposprites/godot-expert ~/.claude/skills/godot-expert
+claude mcp add --scope user godot-expert -- python3 ~/.claude/skills/godot-expert/mcp/server.py
 ```
 
-Lokale Kopie aktualisieren: `git -C ~/.claude/skills/godot-experte pull`
+Lokale Kopie aktualisieren: `git -C ~/.claude/skills/godot-expert pull`
 
 **Andere MCP-Clients:** `python3 <pfad>/mcp/server.py` als stdio-Server eintragen.
 
@@ -63,17 +63,17 @@ five device tiers: old phone, new phone, entry-level PC, mid-range and high-end.
 
 **Any AI with web access** (only while this repository is public):
 
-> Read https://raw.githubusercontent.com/cooexistenz/godot-experte/main/llms.txt
+> Read https://raw.githubusercontent.com/reposprites/godot-expert/main/llms.txt
 > and use it to answer my Godot question.
 
 **Claude Code** (skill and MCP, also works while the repository is private):
 
 ```sh
-git clone https://github.com/cooexistenz/godot-experte ~/.claude/skills/godot-experte
-claude mcp add --scope user godot-experte -- python3 ~/.claude/skills/godot-experte/mcp/server.py
+git clone https://github.com/reposprites/godot-expert ~/.claude/skills/godot-expert
+claude mcp add --scope user godot-expert -- python3 ~/.claude/skills/godot-expert/mcp/server.py
 ```
 
-Update your local copy: `git -C ~/.claude/skills/godot-experte pull`
+Update your local copy: `git -C ~/.claude/skills/godot-expert pull`
 
 **Other MCP clients:** register `python3 <path>/mcp/server.py` as a stdio server.
 
