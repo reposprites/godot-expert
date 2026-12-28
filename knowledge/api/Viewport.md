@@ -1,0 +1,203 @@
+# Viewport (Godot 4.8)
+
+Inherits: `Node`
+
+Abstract base class for viewports. Encapsulates drawing and interaction with a game world.
+
+## Properties
+
+- `anisotropic_filtering_level: int = 2` *(since 4.4)*: Sets the maximum number of samples to take when using anisotropic filtering on textures (as a power of two). A higher sample count will result in sharper textures at oblique angles, but is more expensive to compute. A value of `0` forcibly disables anisotropic filtering, even on materials where it is enabled.
+- `audio_listener_enable_2d: bool = false`: If `true`, the viewport will process 2D audio streams.
+- `audio_listener_enable_3d: bool = false`: If `true`, the viewport will process 3D audio streams.
+- `canvas_cull_mask: int = 4294967295`: The rendering layers in which this `Viewport` renders `CanvasItem` nodes.
+- `canvas_item_default_texture_filter: int = 1`: The default filter mode used by `CanvasItem` nodes in this viewport.
+- `canvas_item_default_texture_repeat: int = 0`: The default repeat mode used by `CanvasItem` nodes in this viewport.
+- `canvas_transform: Transform2D`: The canvas transform of the viewport, useful for changing the on-screen positions of all child `CanvasItem`s. This is relative to the global canvas transform of the viewport.
+- `debug_draw: int = 0`: The overlay mode for test rendered geometry in debug purposes.
+- `disable_3d: bool = false`: Disable 3D rendering (but keep 2D rendering).
+- `fsr_sharpness: float = 0.2`: Determines how sharp the upscaled image will be when using the FSR upscaling mode. Sharpness halves with every whole number. Values go from 0.0 (sharpest) to 2.0. Values above 2.0 won't make a visible difference.
+- `global_canvas_transform: Transform2D`: The global canvas transform of the viewport. The canvas transform is relative to this.
+- `gui_disable_input: bool = false`: If `true`, the viewport will not receive input events.
+- `gui_drag_threshold: int = 10` *(since 4.6)*: The minimum distance the mouse cursor must move while pressed before a drag operation begins.
+- `gui_embed_subwindows: bool = false`: If `true`, sub-windows (popups and dialogs) will be embedded inside application window as control-like nodes. If `false`, they will appear as separate windows handled by the operating system.
+- `gui_snap_controls_to_pixels: bool = true`: If `true`, the GUI controls on the viewport will lay pixel perfectly.
+- `handle_input_locally: bool = true`: If `true`, this viewport will mark incoming input events as handled by itself. If `false`, this is instead done by the first parent viewport that is set to handle input locally.
+- `mesh_lod_threshold: float = 1.0`: The automatic LOD bias to use for meshes rendered within the `Viewport` (this is analogous to `ReflectionProbe.mesh_lod_threshold`). Higher values will use less detailed versions of meshes that have LOD variations generated. If set to `0.0`, automatic LOD is disabled. Increase `mesh_lod_threshold` to improve performance at the cost of geometry detail.
+- `msaa_2d: int = 0`: The multisample antialiasing mode for 2D/Canvas rendering. A higher number results in smoother edges at the cost of significantly worse performance. A value of `Viewport.MSAA_2X` or `Viewport.MSAA_4X` is best unless targeting very high-end systems. This has no effect on shader-induced aliasing or texture aliasing.
+- `msaa_3d: int = 0`: The multisample antialiasing mode for 3D rendering. A higher number results in smoother edges at the cost of significantly worse performance. A value of `Viewport.MSAA_2X` or `Viewport.MSAA_4X` is best unless targeting very high-end systems. See also bilinear scaling 3D `scaling_3d_mode` for supersampling, which provides higher quality but is much more expensive. This has no effect on shader-induced aliasing or texture aliasing.
+- `oversampling: bool = true` *(since 4.5)*: If `true` and one of the following conditions are true: `SubViewport.size_2d_override_stretch` and `SubViewport.size_2d_override` are set, `Window.content_scale_factor` is set and scaling is enabled, `oversampling_override` is set, font and `DPITexture` oversampling are enabled.
+- `oversampling_override: float = 0.0` *(since 4.5)*: If greater than zero, this value is used as the font oversampling factor, otherwise oversampling is equal to viewport scale.
+- `own_world_3d: bool = false`: If `true`, the viewport will use a unique copy of the `World3D` defined in `world_3d`.
+- `physics_interpolation_mode: int = 1` *(since 4.4)*
+- `physics_object_picking: bool = false`: If `true`, the objects rendered by viewport become subjects of mouse picking process.
+- `physics_object_picking_first_only: bool = false` *(since 4.3)*: If `true`, the input_event signal will only be sent to one physics object in the mouse picking process. If you want to get the top object only, you must also enable `physics_object_picking_sort`.
+- `physics_object_picking_sort: bool = false`: If `true`, objects receive mouse picking events sorted primarily by their `CanvasItem.z_index` and secondarily by their position in the scene tree. If `false`, the order is non-deterministic.
+- `positional_shadow_atlas_16_bits: bool = true`: Use 16 bits for the omni/spot shadow depth map. Enabling this results in shadows having less precision and may result in shadow acne, but can lead to performance improvements on some devices.
+- `positional_shadow_atlas_quad_0: int = 2`: The subdivision amount of the first quadrant on the shadow atlas.
+- `positional_shadow_atlas_quad_1: int = 2`: The subdivision amount of the second quadrant on the shadow atlas.
+- `positional_shadow_atlas_quad_2: int = 3`: The subdivision amount of the third quadrant on the shadow atlas.
+- `positional_shadow_atlas_quad_3: int = 4`: The subdivision amount of the fourth quadrant on the shadow atlas.
+- `positional_shadow_atlas_size: int = 2048`: The shadow atlas's resolution (used for omni and spot lights). The final value is rounded up to the nearest power of 2.
+- `scaling_3d_mode: int = 0`: Sets scaling 3D mode. Bilinear scaling renders at different resolution to either undersample or supersample the viewport. FidelityFX Super Resolution 1.0, abbreviated to FSR, is an upscaling technology that produces high quality images at fast framerates by using a spatially aware upscaling algorithm. FSR is slightly more expensive than bilinear, but it produces significantly higher image quality. FSR should be used where possible.
+- `scaling_3d_scale: float = 1.0`: Scales the 3D render buffer based on the viewport size uses an image filter specified in `ProjectSettings.rendering/scaling_3d/mode` to scale the output image to the full viewport size. Values lower than `1.0` can be used to speed up 3D rendering at the cost of quality (undersampling). Values greater than `1.0` are only valid for bilinear mode and can be used to improve 3D rendering quality at a high performance cost (supersampling). See also `ProjectSettings.rendering/anti_aliasing/quality/msaa_3d` for multi-sample antialiasing, which is significantly cheaper but only smooths the edges of polygons.
+- `screen_space_aa: int = 0`: Sets the screen-space antialiasing method used. Screen-space antialiasing works by selectively blurring edges in a post-process shader. It differs from MSAA which takes multiple coverage samples while rendering objects. Screen-space AA methods are typically faster than MSAA and will smooth out specular aliasing, but tend to make scenes appear blurry.
+- `sdf_oversize: int = 1`: Controls how much of the original viewport's size should be covered by the 2D signed distance field. This SDF can be sampled in `CanvasItem` shaders and is also used for `GPUParticles2D` collision. Higher values allow portions of occluders located outside the viewport to still be taken into account in the generated signed distance field, at the cost of performance. If you notice particles falling through `LightOccluder2D`s as the occluders leave the viewport, increase this setting.
+- `sdf_scale: int = 1`: The resolution scale to use for the 2D signed distance field. Higher values lead to a more precise and more stable signed distance field as the camera moves, at the cost of performance.
+- `snap_2d_transforms_to_pixel: bool = false`: If `true`, `CanvasItem` nodes will internally snap to full pixels. Their position can still be sub-pixel, but the decimals will not have effect. This can lead to a crisper appearance at the cost of less smooth movement, especially when `Camera2D` smoothing is enabled.
+- `snap_2d_vertices_to_pixel: bool = false`: If `true`, vertices of `CanvasItem` nodes will snap to full pixels. Only affects the final vertex positions, not the transforms. This can lead to a crisper appearance at the cost of less smooth movement, especially when `Camera2D` smoothing is enabled.
+- `texture_mipmap_bias: float = 0.0`: Affects the final texture sharpness by reading from a lower or higher mipmap (also called "texture LOD bias"). Negative values make mipmapped textures sharper but grainier when viewed at a distance, while positive values make mipmapped textures blurrier (even when up close).
+- `transparent_bg: bool = false`: If `true`, the viewport should render its background as transparent.
+- `use_debanding: bool = false`: When using the Mobile or Forward+ renderers, set `use_debanding` to enable or disable the debanding feature of this `Viewport`. If `use_hdr_2d` is `false`, 2D rendering is `not` affected by debanding unless the `Environment.background_mode` is `Environment.BG_CANVAS`. If `use_hdr_2d` is `true`, debanding will only be applied if this is the root `Viewport` and will affect all 2D and 3D rendering, including canvas items.
+- `use_hdr_2d: bool = false` *(since 4.2)*: If `true`, 2D rendering will use a high dynamic range (HDR) `RGBA16` format framebuffer. Additionally, 2D rendering will be performed on linear values and will be converted using the appropriate transfer function immediately before blitting to the screen (if the Viewport is attached to the screen).
+- `use_occlusion_culling: bool = false`: If `true`, `OccluderInstance3D` nodes will be usable for occlusion culling in 3D for this viewport. For the root viewport, `ProjectSettings.rendering/occlusion_culling/use_occlusion_culling` must be set to `true` instead.
+- `use_taa: bool = false`: Enables temporal antialiasing for this viewport. TAA works by jittering the camera and accumulating the images of the last rendered frames, motion vector rendering is used to account for camera and object motion.
+- `use_xr: bool = false`: If `true`, the viewport will use the primary XR interface to render XR output. When applicable this can result in a stereoscopic image and the resulting render being output to a headset.
+- `vrs_mode: int = 0`: The Variable Rate Shading (VRS) mode that is used for this viewport. Note, if hardware does not support VRS this property is ignored.
+- `vrs_texture: Texture2D`: Texture to use when `vrs_mode` is set to `Viewport.VRS_TEXTURE`.
+- `vrs_update_mode: int = 1` *(since 4.3)*: Sets the update mode for Variable Rate Shading (VRS) for the viewport. VRS requires the input texture to be converted to the format usable by the VRS method supported by the hardware. The update mode defines how often this happens. If the GPU does not support VRS, or VRS is not enabled, this property is ignored.
+- `world_2d: World2D`: The custom `World2D` which can be used as 2D environment source.
+- `world_3d: World3D`: The custom `World3D` which can be used as 3D environment source.
+
+## Methods
+
+- `find_world_2d() -> World2D const`: Returns the first valid `World2D` for this viewport, searching the `world_2d` property of itself and any Viewport ancestor.
+- `find_world_3d() -> World3D const`: Returns the first valid `World3D` for this viewport, searching the `world_3d` property of itself and any Viewport ancestor.
+- `get_audio_listener_2d() -> AudioListener2D const` *(since 4.4)*: Returns the currently active 2D audio listener. Returns `null` if there are no active 2D audio listeners, in which case the active 2D camera will be treated as listener.
+- `get_audio_listener_3d() -> AudioListener3D const` *(since 4.4)*: Returns the currently active 3D audio listener. Returns `null` if there are no active 3D audio listeners, in which case the active 3D camera will be treated as listener.
+- `get_camera_2d() -> Camera2D const`: Returns the currently active 2D camera. Returns `null` if there are no active cameras.
+- `get_camera_3d() -> Camera3D const`: Returns the currently active 3D camera. Returns `null` if there are no active cameras.
+- `get_canvas_cull_mask_bit(layer: int) -> bool const`: Returns an individual bit on the rendering layer mask.
+- `get_embedded_subwindows() -> Window[] const` *(since 4.2)*: Returns a list of the visible embedded `Window`s inside the viewport.
+- `get_final_transform() -> Transform2D const`: Returns the transform from the viewport's coordinate system to the embedder's coordinate system.
+- `get_mouse_position() -> Vector2 const`: Returns the mouse's position in this `Viewport` using the coordinate system of this `Viewport`.
+- `get_oversampling() -> float const` *(since 4.5)*: Returns viewport oversampling factor.
+- `get_positional_shadow_atlas_quadrant_subdiv(quadrant: int) -> int const`: Returns the positional shadow atlas quadrant subdivision of the specified quadrant.
+- `get_render_info(type: int, info: int) -> int`: Returns rendering statistics of the given type.
+- `get_screen_transform() -> Transform2D const`: Returns the transform from the Viewport's coordinates to the screen coordinates of the containing window manager window.
+- `get_stretch_transform() -> Transform2D const` *(since 4.4)*: Returns the automatically computed 2D stretch transform, taking the `Viewport`'s stretch settings into account. The final value is multiplied by `Window.content_scale_factor`, but only for the root viewport. If this method is called on a `SubViewport` (e.g., in a scene tree with `SubViewportContainer` and `SubViewport`), the scale factor of the root window will not be applied. Using `Transform2D.get_scale` on the returned value, this can be used to compensate for scaling when zooming a `Camera2D` node, or to scale down a `TextureRect` to be pixel-perfect regardless of the automatically computed scale factor.
+- `get_texture() -> ViewportTexture const`: Returns the viewport's texture.
+- `get_viewport_rid() -> RID const`: Returns the viewport's RID from the `RenderingServer`.
+- `get_visible_rect() -> Rect2 const`: Returns the visible rectangle in global screen coordinates.
+- `gui_cancel_drag() -> void` *(since 4.4)*: Cancels the drag operation that was previously started through `Control._get_drag_data` or forced with `Control.force_drag`.
+- `gui_get_drag_data() -> Variant const`: Returns the drag data from the GUI, that was previously returned by `Control._get_drag_data`.
+- `gui_get_drag_description() -> String const` *(since 4.5)*: Returns the human-readable description of the drag data, used for assistive apps.
+- `gui_get_focus_owner() -> Control const`: Returns the currently focused `Control` within this viewport. If no `Control` is focused, returns `null`.
+- `gui_get_hovered_control() -> Control const` *(since 4.3)*: Returns the `Control` that the mouse is currently hovering over in this viewport. If no `Control` has the cursor, returns `null`.
+- `gui_is_drag_successful() -> bool const`: Returns `true` if the drag operation is successful.
+- `gui_is_dragging() -> bool const`: Returns `true` if a drag operation is currently ongoing and where the drop action could happen in this viewport.
+- `gui_release_focus() -> void`: Removes the focus from the currently focused `Control` within this viewport. If no `Control` has the focus, does nothing.
+- `gui_set_drag_description(description: String) -> void` *(since 4.5)*: Sets the human-readable description of the drag data to `description`, used for assistive apps.
+- `is_input_handled() -> bool const`: Returns whether the current `InputEvent` has been handled. Input events are not handled until `set_input_as_handled` has been called during the lifetime of an `InputEvent`.
+- `notify_mouse_entered() -> void` *(since 4.4)*: Inform the Viewport that the mouse has entered its area. Use this function before sending an `InputEventMouseButton` or `InputEventMouseMotion` to the `Viewport` with `Viewport.push_input`. See also `notify_mouse_exited`.
+- `notify_mouse_exited() -> void` *(since 4.4)*: Inform the Viewport that the mouse has left its area. Use this function when the node that displays the viewport notices the mouse has left the area of the displayed viewport. See also `notify_mouse_entered`.
+- `push_input(event: InputEvent, in_local_coords: bool = false) -> void`: Triggers the given `event` in this `Viewport`. This can be used to pass an `InputEvent` between viewports, or to locally apply inputs that were sent over the network or saved to a file.
+- `push_text_input(text: String) -> void`: Helper method which calls the `set_text()` method on the currently focused `Control`, provided that it is defined (e.g. if the focused Control is `Button` or `LineEdit`).
+- `push_unhandled_input(event: InputEvent, in_local_coords: bool = false) -> void` **deprecated** Use `push_input` instead.: Triggers the given `event` in this `Viewport`. This can be used to pass an `InputEvent` between viewports, or to locally apply inputs that were sent over the network or saved to a file.
+- `set_canvas_cull_mask_bit(layer: int, enable: bool) -> void`: Set/clear individual bits on the rendering layer mask. This simplifies editing this `Viewport`'s layers.
+- `set_input_as_handled() -> void`: Stops the input from propagating further up the `SceneTree`.
+- `set_positional_shadow_atlas_quadrant_subdiv(quadrant: int, subdiv: int) -> void`: Sets the number of subdivisions to use in the specified quadrant. A higher number of subdivisions allows you to have more shadows in the scene at once, but reduces the quality of the shadows. A good practice is to have quadrants with a varying number of subdivisions and to have as few subdivisions as possible.
+- `update_mouse_cursor_state() -> void` *(since 4.1)*: Force instantly updating the display based on the current mouse cursor position. This includes updating the mouse cursor shape and sending necessary `Control.mouse_entered`, `CollisionObject2D.mouse_entered`, `CollisionObject3D.mouse_entered` and `Window.mouse_entered` signals and their respective `mouse_exited` counterparts.
+- `warp_mouse(position: Vector2) -> void`: Moves the mouse pointer to the specified position in this `Viewport` using the coordinate system of this `Viewport`.
+
+## Signals
+
+- `gui_focus_changed(node: Control)`: Emitted when a Control node grabs keyboard focus.
+- `size_changed()`: Emitted when the size of the viewport is changed, whether by resizing of window, or some other means.
+
+## Constants
+
+- `SHADOW_ATLAS_QUADRANT_SUBDIV_DISABLED = 0 [PositionalShadowAtlasQuadrantSubdiv]`: This quadrant will not be used.
+- `SHADOW_ATLAS_QUADRANT_SUBDIV_1 = 1 [PositionalShadowAtlasQuadrantSubdiv]`: This quadrant will only be used by one shadow map.
+- `SHADOW_ATLAS_QUADRANT_SUBDIV_4 = 2 [PositionalShadowAtlasQuadrantSubdiv]`: This quadrant will be split in 4 and used by up to 4 shadow maps.
+- `SHADOW_ATLAS_QUADRANT_SUBDIV_16 = 3 [PositionalShadowAtlasQuadrantSubdiv]`: This quadrant will be split 16 ways and used by up to 16 shadow maps.
+- `SHADOW_ATLAS_QUADRANT_SUBDIV_64 = 4 [PositionalShadowAtlasQuadrantSubdiv]`: This quadrant will be split 64 ways and used by up to 64 shadow maps.
+- `SHADOW_ATLAS_QUADRANT_SUBDIV_256 = 5 [PositionalShadowAtlasQuadrantSubdiv]`: This quadrant will be split 256 ways and used by up to 256 shadow maps. Unless the `positional_shadow_atlas_size` is very high, the shadows in this quadrant will be very low resolution.
+- `SHADOW_ATLAS_QUADRANT_SUBDIV_1024 = 6 [PositionalShadowAtlasQuadrantSubdiv]`: This quadrant will be split 1024 ways and used by up to 1024 shadow maps. Unless the `positional_shadow_atlas_size` is very high, the shadows in this quadrant will be very low resolution.
+- `SHADOW_ATLAS_QUADRANT_SUBDIV_MAX = 7 [PositionalShadowAtlasQuadrantSubdiv]`: Represents the size of the `PositionalShadowAtlasQuadrantSubdiv` enum.
+- `SCALING_3D_MODE_BILINEAR = 0 [Scaling3DMode]`: Use bilinear scaling for the viewport's 3D buffer. The amount of scaling can be set using `scaling_3d_scale`. Values less than `1.0` will result in undersampling while values greater than `1.0` will result in supersampling. A value of `1.0` disables scaling.
+- `SCALING_3D_MODE_FSR = 1 [Scaling3DMode]`: Use AMD FidelityFX Super Resolution 1.0 upscaling for the viewport's 3D buffer. The amount of scaling can be set using `scaling_3d_scale`. Values less than `1.0` will result in the viewport being upscaled using FSR. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` disables scaling.
+- `SCALING_3D_MODE_FSR2 = 2 [Scaling3DMode]` *(since 4.2)*: Use AMD FidelityFX Super Resolution 2.2 upscaling for the viewport's 3D buffer. The amount of scaling can be set using `Viewport.scaling_3d_scale`. Values less than `1.0` will result in the viewport being upscaled using FSR2. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` will use FSR2 at native resolution as a TAA solution.
+- `SCALING_3D_MODE_METALFX_SPATIAL = 3 [Scaling3DMode]` *(since 4.4)*: Use the `MetalFX spatial upscaler` for the viewport's 3D buffer.
+- `SCALING_3D_MODE_METALFX_TEMPORAL = 4 [Scaling3DMode]` *(since 4.4)*: Use the `MetalFX temporal upscaler` for the viewport's 3D buffer.
+- `SCALING_3D_MODE_NEAREST = 5 [Scaling3DMode]` *(since 4.7)*: Use nearest-neighbor filtering for the viewport's 3D buffer. This looks crisper than `SCALING_3D_MODE_BILINEAR` and has no additional rendering cost. The amount of scaling can be set using `scaling_3d_scale`. Values greater than `1.0` are not supported and bilinear downsampling will be used instead. A value of `1.0` disables scaling.
+- `SCALING_3D_MODE_MAX = 6 [Scaling3DMode]`: Represents the size of the `Scaling3DMode` enum.
+- `MSAA_DISABLED = 0 [MSAA]`: Multisample antialiasing mode disabled. This is the default value, and is also the fastest setting.
+- `MSAA_2X = 1 [MSAA]`: Use 2× Multisample Antialiasing. This has a moderate performance cost. It helps reduce aliasing noticeably, but 4× MSAA still looks substantially better.
+- `MSAA_4X = 2 [MSAA]`: Use 4× Multisample Antialiasing. This has a significant performance cost, and is generally a good compromise between performance and quality.
+- `MSAA_8X = 3 [MSAA]`: Use 8× Multisample Antialiasing. This has a very high performance cost. The difference between 4× and 8× MSAA may not always be visible in real gameplay conditions. Likely unsupported on low-end and older hardware.
+- `MSAA_MAX = 4 [MSAA]`: Represents the size of the `MSAA` enum.
+- `ANISOTROPY_DISABLED = 0 [AnisotropicFiltering]` *(since 4.4)*: Anisotropic filtering is disabled.
+- `ANISOTROPY_2X = 1 [AnisotropicFiltering]` *(since 4.4)*: Use 2× anisotropic filtering.
+- `ANISOTROPY_4X = 2 [AnisotropicFiltering]` *(since 4.4)*: Use 4× anisotropic filtering. This is the default value.
+- `ANISOTROPY_8X = 3 [AnisotropicFiltering]` *(since 4.4)*: Use 8× anisotropic filtering.
+- `ANISOTROPY_16X = 4 [AnisotropicFiltering]` *(since 4.4)*: Use 16× anisotropic filtering.
+- `ANISOTROPY_MAX = 5 [AnisotropicFiltering]` *(since 4.4)*: Represents the size of the `AnisotropicFiltering` enum.
+- `SCREEN_SPACE_AA_DISABLED = 0 [ScreenSpaceAA]`: Do not perform any antialiasing in the full screen post-process.
+- `SCREEN_SPACE_AA_FXAA = 1 [ScreenSpaceAA]`: Use fast approximate antialiasing. FXAA is a popular screen-space antialiasing method, which is fast but will make the image look blurry, especially at lower resolutions. It can still work relatively well at large resolutions such as 1440p and 4K.
+- `SCREEN_SPACE_AA_SMAA = 2 [ScreenSpaceAA]` *(since 4.5)*: Use subpixel morphological antialiasing. SMAA may produce clearer results than FXAA, but at a slightly higher performance cost.
+- `SCREEN_SPACE_AA_MAX = 3 [ScreenSpaceAA]`: Represents the size of the `ScreenSpaceAA` enum.
+- `RENDER_INFO_OBJECTS_IN_FRAME = 0 [RenderInfo]`: Amount of objects in frame.
+- `RENDER_INFO_PRIMITIVES_IN_FRAME = 1 [RenderInfo]`: Amount of vertices in frame.
+- `RENDER_INFO_DRAW_CALLS_IN_FRAME = 2 [RenderInfo]`: Amount of draw calls in frame.
+- `RENDER_INFO_MAX = 3 [RenderInfo]`: Represents the size of the `RenderInfo` enum.
+- `RENDER_INFO_TYPE_VISIBLE = 0 [RenderInfoType]`: Visible render pass (excluding shadows).
+- `RENDER_INFO_TYPE_SHADOW = 1 [RenderInfoType]`: Shadow render pass. Objects will be rendered several times depending on the number of amounts of lights with shadows and the number of directional shadow splits.
+- `RENDER_INFO_TYPE_CANVAS = 2 [RenderInfoType]` *(since 4.3)*: Canvas item rendering. This includes all 2D rendering.
+- `RENDER_INFO_TYPE_MAX = 3 [RenderInfoType]`: Represents the size of the `RenderInfoType` enum.
+- `DEBUG_DRAW_DISABLED = 0 [DebugDraw]`: Objects are displayed normally.
+- `DEBUG_DRAW_UNSHADED = 1 [DebugDraw]`: Objects are displayed without light information.
+- `DEBUG_DRAW_LIGHTING = 2 [DebugDraw]`: Objects are displayed without textures and only with lighting information.
+- `DEBUG_DRAW_OVERDRAW = 3 [DebugDraw]`: Objects are displayed semi-transparent with additive blending so you can see where they are drawing over top of one another. A higher overdraw means you are wasting performance on drawing pixels that are being hidden behind others.
+- `DEBUG_DRAW_WIREFRAME = 4 [DebugDraw]`: Objects are displayed as wireframe models.
+- `DEBUG_DRAW_NORMAL_BUFFER = 5 [DebugDraw]`: Objects are displayed without lighting information and their textures replaced by normal mapping.
+- `DEBUG_DRAW_VOXEL_GI_ALBEDO = 6 [DebugDraw]`: Objects are displayed with only the albedo value from `VoxelGI`s. Requires at least one visible `VoxelGI` node that has been baked to have a visible effect.
+- `DEBUG_DRAW_VOXEL_GI_LIGHTING = 7 [DebugDraw]`: Objects are displayed with only the lighting value from `VoxelGI`s. Requires at least one visible `VoxelGI` node that has been baked to have a visible effect.
+- `DEBUG_DRAW_VOXEL_GI_EMISSION = 8 [DebugDraw]`: Objects are displayed with only the emission color from `VoxelGI`s. Requires at least one visible `VoxelGI` node that has been baked to have a visible effect.
+- `DEBUG_DRAW_SHADOW_ATLAS = 9 [DebugDraw]`: Draws the shadow atlas that stores shadows from `OmniLight3D`s and `SpotLight3D`s in the upper left quadrant of the `Viewport`.
+- `DEBUG_DRAW_DIRECTIONAL_SHADOW_ATLAS = 10 [DebugDraw]`: Draws the shadow atlas that stores shadows from `DirectionalLight3D`s in the upper left quadrant of the `Viewport`.
+- `DEBUG_DRAW_SCENE_LUMINANCE = 11 [DebugDraw]`: Draws the scene luminance buffer (if available) in the upper left quadrant of the `Viewport`.
+- `DEBUG_DRAW_SSAO = 12 [DebugDraw]`: Draws the screen-space ambient occlusion texture instead of the scene so that you can clearly see how it is affecting objects. In order for this display mode to work, you must have `Environment.ssao_enabled` set in your `WorldEnvironment`.
+- `DEBUG_DRAW_SSIL = 13 [DebugDraw]`: Draws the screen-space indirect lighting texture instead of the scene so that you can clearly see how it is affecting objects. In order for this display mode to work, you must have `Environment.ssil_enabled` set in your `WorldEnvironment`.
+- `DEBUG_DRAW_PSSM_SPLITS = 14 [DebugDraw]`: Colors each PSSM split for the `DirectionalLight3D`s in the scene a different color so you can see where the splits are. In order (from closest to furthest from the camera), they are colored red, green, blue, and yellow.
+- `DEBUG_DRAW_DECAL_ATLAS = 15 [DebugDraw]`: Draws the decal atlas used by `Decal`s and light projector textures in the upper left quadrant of the `Viewport`.
+- `DEBUG_DRAW_SDFGI = 16 [DebugDraw]`: Draws the cascades used to render signed distance field global illumination (SDFGI).
+- `DEBUG_DRAW_SDFGI_PROBES = 17 [DebugDraw]`: Draws the probes used for signed distance field global illumination (SDFGI).
+- `DEBUG_DRAW_GI_BUFFER = 18 [DebugDraw]`: Draws the buffer used for global illumination from `VoxelGI` or SDFGI. Requires `VoxelGI` (at least one visible baked VoxelGI node) or SDFGI (`Environment.sdfgi_enabled`) to be enabled to have a visible effect.
+- `DEBUG_DRAW_DISABLE_LOD = 19 [DebugDraw]`: Draws all of the objects at their highest polycount regardless of their distance from the camera. No low level of detail (LOD) is applied.
+- `DEBUG_DRAW_CLUSTER_OMNI_LIGHTS = 20 [DebugDraw]`: Draws the cluster used by `OmniLight3D` nodes to optimize light rendering.
+- `DEBUG_DRAW_CLUSTER_SPOT_LIGHTS = 21 [DebugDraw]`: Draws the cluster used by `SpotLight3D` nodes to optimize light rendering.
+- `DEBUG_DRAW_CLUSTER_DECALS = 22 [DebugDraw]`: Draws the cluster used by `Decal` nodes to optimize decal rendering.
+- `DEBUG_DRAW_CLUSTER_REFLECTION_PROBES = 23 [DebugDraw]`: Draws the cluster used by `ReflectionProbe` nodes to optimize reflection probes.
+- `DEBUG_DRAW_OCCLUDERS = 24 [DebugDraw]`: Draws the buffer used for occlusion culling.
+- `DEBUG_DRAW_MOTION_VECTORS = 25 [DebugDraw]`: Draws vector lines over the viewport to indicate the movement of pixels between frames.
+- `DEBUG_DRAW_INTERNAL_BUFFER = 26 [DebugDraw]` *(since 4.2)*: Draws the internal resolution buffer of the scene in linear colorspace before tonemapping or post-processing is applied.
+- `DEBUG_DRAW_CLUSTER_AREA_LIGHTS = 27 [DebugDraw]` *(since 4.7)*: Draws the cluster used by `AreaLight3D` nodes to optimize light rendering.
+- `DEBUG_DRAW_AREA_LIGHT_ATLAS = 28 [DebugDraw]` *(since 4.7)*: Draws the atlas used by `AreaLight3D` nodes in the upper left quadrant of the `Viewport`.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST = 0 [DefaultCanvasItemTextureFilter]`: The texture filter reads from the nearest pixel only. This makes the texture look pixelated from up close, and grainy from a distance (due to mipmaps not being sampled).
+- `DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR = 1 [DefaultCanvasItemTextureFilter]`: The texture filter blends between the nearest 4 pixels. This makes the texture look smooth from up close, and grainy from a distance (due to mipmaps not being sampled).
+- `DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS = 2 [DefaultCanvasItemTextureFilter]`: The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if `ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter` is `true`). This makes the texture look smooth from up close, and smooth from a distance.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST_WITH_MIPMAPS = 3 [DefaultCanvasItemTextureFilter]`: The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if `ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter` is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_PARENT_NODE = 4 [DefaultCanvasItemTextureFilter]` *(since 4.7)*: The `Viewport` will inherit the filter from its parent `CanvasItem` or `Viewport`.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_MAX = 5 [DefaultCanvasItemTextureFilter]`: Represents the size of the `DefaultCanvasItemTextureFilter` enum.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_DISABLED = 0 [DefaultCanvasItemTextureRepeat]`: Disables textures repeating. Instead, when reading UVs outside the 0-1 range, the value will be clamped to the edge of the texture, resulting in a stretched out look at the borders of the texture.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_ENABLED = 1 [DefaultCanvasItemTextureRepeat]`: Enables the texture to repeat when UV coordinates are outside the 0-1 range. If using one of the linear filtering modes, this can result in artifacts at the edges of a texture when the sampler filters across the edges of the texture.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MIRROR = 2 [DefaultCanvasItemTextureRepeat]`: Flip the texture when repeating so that the edge lines up instead of abruptly changing.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_PARENT_NODE = 3 [DefaultCanvasItemTextureRepeat]` *(since 4.7)*: The `Viewport` will inherit the repeat mode from its parent `CanvasItem` or `Viewport`.
+- `DEFAULT_CANVAS_ITEM_TEXTURE_REPEAT_MAX = 4 [DefaultCanvasItemTextureRepeat]`: Represents the size of the `DefaultCanvasItemTextureRepeat` enum.
+- `SDF_OVERSIZE_100_PERCENT = 0 [SDFOversize]`: The signed distance field only covers the viewport's own rectangle.
+- `SDF_OVERSIZE_120_PERCENT = 1 [SDFOversize]`: The signed distance field is expanded to cover 20% of the viewport's size around the borders.
+- `SDF_OVERSIZE_150_PERCENT = 2 [SDFOversize]`: The signed distance field is expanded to cover 50% of the viewport's size around the borders.
+- `SDF_OVERSIZE_200_PERCENT = 3 [SDFOversize]`: The signed distance field is expanded to cover 100% (double) of the viewport's size around the borders.
+- `SDF_OVERSIZE_MAX = 4 [SDFOversize]`: Represents the size of the `SDFOversize` enum.
+- `SDF_SCALE_100_PERCENT = 0 [SDFScale]`: The signed distance field is rendered at full resolution.
+- `SDF_SCALE_50_PERCENT = 1 [SDFScale]`: The signed distance field is rendered at half the resolution of this viewport.
+- `SDF_SCALE_25_PERCENT = 2 [SDFScale]`: The signed distance field is rendered at a quarter the resolution of this viewport.
+- `SDF_SCALE_MAX = 3 [SDFScale]`: Represents the size of the `SDFScale` enum.
+- `VRS_DISABLED = 0 [VRSMode]`: Variable Rate Shading is disabled.
+- `VRS_TEXTURE = 1 [VRSMode]`: Variable Rate Shading uses a texture. Note, for stereoscopic use a texture atlas with a texture for each view.
+- `VRS_XR = 2 [VRSMode]`: Variable Rate Shading's texture is supplied by the primary `XRInterface`.
+- `VRS_MAX = 3 [VRSMode]`: Represents the size of the `VRSMode` enum.
+- `VRS_UPDATE_DISABLED = 0 [VRSUpdateMode]` *(since 4.3)*: The input texture for variable rate shading will not be processed.
+- `VRS_UPDATE_ONCE = 1 [VRSUpdateMode]` *(since 4.3)*: The input texture for variable rate shading will be processed once.
+- `VRS_UPDATE_ALWAYS = 2 [VRSUpdateMode]` *(since 4.3)*: The input texture for variable rate shading will be processed each frame.
+- `VRS_UPDATE_MAX = 3 [VRSUpdateMode]` *(since 4.3)*: Represents the size of the `VRSUpdateMode` enum.

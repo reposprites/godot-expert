@@ -1,0 +1,11 @@
+# MethodTweener (Godot 4.8)
+
+Inherits: `Tweener`
+
+Interpolates an abstract value and supplies it to a method called over time.
+
+## Methods
+
+- `set_delay(delay: float) -> MethodTweener`: Sets the time in seconds after which the `MethodTweener` will start interpolating. By default there's no delay.
+- `set_ease(ease: int) -> MethodTweener`: Sets the type of used easing from `Tween.EaseType`. If not set, the default easing is used from the `Tween` that contains this Tweener.
+- `set_trans(trans: int) -> MethodTweener`: Sets the type of used transition from `Tween.TransitionType`. If not set, the default transition is used from the `Tween` that contains this Tweener.

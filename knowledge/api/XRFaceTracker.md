@@ -1,0 +1,163 @@
+# XRFaceTracker (Godot 4.8)
+
+Inherits: `XRTracker`
+New in 4.3
+
+A tracked face.
+
+## Properties
+
+- `blend_shapes: PackedFloat32Array = PackedFloat32Array()`: The array of face blend shape weights with indices corresponding to the `BlendShapeEntry` enum.
+- `type: int = 64`
+
+## Methods
+
+- `get_blend_shape(blend_shape: int) -> float const`: Returns the requested face blend shape weight.
+- `set_blend_shape(blend_shape: int, weight: float) -> void`: Sets a face blend shape weight.
+
+## Constants
+
+- `FT_EYE_LOOK_OUT_RIGHT = 0 [BlendShapeEntry]`: Right eye looks outwards.
+- `FT_EYE_LOOK_IN_RIGHT = 1 [BlendShapeEntry]`: Right eye looks inwards.
+- `FT_EYE_LOOK_UP_RIGHT = 2 [BlendShapeEntry]`: Right eye looks upwards.
+- `FT_EYE_LOOK_DOWN_RIGHT = 3 [BlendShapeEntry]`: Right eye looks downwards.
+- `FT_EYE_LOOK_OUT_LEFT = 4 [BlendShapeEntry]`: Left eye looks outwards.
+- `FT_EYE_LOOK_IN_LEFT = 5 [BlendShapeEntry]`: Left eye looks inwards.
+- `FT_EYE_LOOK_UP_LEFT = 6 [BlendShapeEntry]`: Left eye looks upwards.
+- `FT_EYE_LOOK_DOWN_LEFT = 7 [BlendShapeEntry]`: Left eye looks downwards.
+- `FT_EYE_CLOSED_RIGHT = 8 [BlendShapeEntry]`: Closes the right eyelid.
+- `FT_EYE_CLOSED_LEFT = 9 [BlendShapeEntry]`: Closes the left eyelid.
+- `FT_EYE_SQUINT_RIGHT = 10 [BlendShapeEntry]`: Squeezes the right eye socket muscles.
+- `FT_EYE_SQUINT_LEFT = 11 [BlendShapeEntry]`: Squeezes the left eye socket muscles.
+- `FT_EYE_WIDE_RIGHT = 12 [BlendShapeEntry]`: Right eyelid widens beyond relaxed.
+- `FT_EYE_WIDE_LEFT = 13 [BlendShapeEntry]`: Left eyelid widens beyond relaxed.
+- `FT_EYE_DILATION_RIGHT = 14 [BlendShapeEntry]`: Dilates the right eye pupil.
+- `FT_EYE_DILATION_LEFT = 15 [BlendShapeEntry]`: Dilates the left eye pupil.
+- `FT_EYE_CONSTRICT_RIGHT = 16 [BlendShapeEntry]`: Constricts the right eye pupil.
+- `FT_EYE_CONSTRICT_LEFT = 17 [BlendShapeEntry]`: Constricts the left eye pupil.
+- `FT_BROW_PINCH_RIGHT = 18 [BlendShapeEntry]`: Right eyebrow pinches in.
+- `FT_BROW_PINCH_LEFT = 19 [BlendShapeEntry]`: Left eyebrow pinches in.
+- `FT_BROW_LOWERER_RIGHT = 20 [BlendShapeEntry]`: Outer right eyebrow pulls down.
+- `FT_BROW_LOWERER_LEFT = 21 [BlendShapeEntry]`: Outer left eyebrow pulls down.
+- `FT_BROW_INNER_UP_RIGHT = 22 [BlendShapeEntry]`: Inner right eyebrow pulls up.
+- `FT_BROW_INNER_UP_LEFT = 23 [BlendShapeEntry]`: Inner left eyebrow pulls up.
+- `FT_BROW_OUTER_UP_RIGHT = 24 [BlendShapeEntry]`: Outer right eyebrow pulls up.
+- `FT_BROW_OUTER_UP_LEFT = 25 [BlendShapeEntry]`: Outer left eyebrow pulls up.
+- `FT_NOSE_SNEER_RIGHT = 26 [BlendShapeEntry]`: Right side face sneers.
+- `FT_NOSE_SNEER_LEFT = 27 [BlendShapeEntry]`: Left side face sneers.
+- `FT_NASAL_DILATION_RIGHT = 28 [BlendShapeEntry]`: Right side nose canal dilates.
+- `FT_NASAL_DILATION_LEFT = 29 [BlendShapeEntry]`: Left side nose canal dilates.
+- `FT_NASAL_CONSTRICT_RIGHT = 30 [BlendShapeEntry]`: Right side nose canal constricts.
+- `FT_NASAL_CONSTRICT_LEFT = 31 [BlendShapeEntry]`: Left side nose canal constricts.
+- `FT_CHEEK_SQUINT_RIGHT = 32 [BlendShapeEntry]`: Raises the right side cheek.
+- `FT_CHEEK_SQUINT_LEFT = 33 [BlendShapeEntry]`: Raises the left side cheek.
+- `FT_CHEEK_PUFF_RIGHT = 34 [BlendShapeEntry]`: Puffs the right side cheek.
+- `FT_CHEEK_PUFF_LEFT = 35 [BlendShapeEntry]`: Puffs the left side cheek.
+- `FT_CHEEK_SUCK_RIGHT = 36 [BlendShapeEntry]`: Sucks in the right side cheek.
+- `FT_CHEEK_SUCK_LEFT = 37 [BlendShapeEntry]`: Sucks in the left side cheek.
+- `FT_JAW_OPEN = 38 [BlendShapeEntry]`: Opens jawbone.
+- `FT_MOUTH_CLOSED = 39 [BlendShapeEntry]`: Closes the mouth.
+- `FT_JAW_RIGHT = 40 [BlendShapeEntry]`: Pushes jawbone right.
+- `FT_JAW_LEFT = 41 [BlendShapeEntry]`: Pushes jawbone left.
+- `FT_JAW_FORWARD = 42 [BlendShapeEntry]`: Pushes jawbone forward.
+- `FT_JAW_BACKWARD = 43 [BlendShapeEntry]`: Pushes jawbone backward.
+- `FT_JAW_CLENCH = 44 [BlendShapeEntry]`: Flexes jaw muscles.
+- `FT_JAW_MANDIBLE_RAISE = 45 [BlendShapeEntry]`: Raises the jawbone.
+- `FT_LIP_SUCK_UPPER_RIGHT = 46 [BlendShapeEntry]`: Upper right lip part tucks in the mouth.
+- `FT_LIP_SUCK_UPPER_LEFT = 47 [BlendShapeEntry]`: Upper left lip part tucks in the mouth.
+- `FT_LIP_SUCK_LOWER_RIGHT = 48 [BlendShapeEntry]`: Lower right lip part tucks in the mouth.
+- `FT_LIP_SUCK_LOWER_LEFT = 49 [BlendShapeEntry]`: Lower left lip part tucks in the mouth.
+- `FT_LIP_SUCK_CORNER_RIGHT = 50 [BlendShapeEntry]`: Right lip corner folds into the mouth.
+- `FT_LIP_SUCK_CORNER_LEFT = 51 [BlendShapeEntry]`: Left lip corner folds into the mouth.
+- `FT_LIP_FUNNEL_UPPER_RIGHT = 52 [BlendShapeEntry]`: Upper right lip part pushes into a funnel.
+- `FT_LIP_FUNNEL_UPPER_LEFT = 53 [BlendShapeEntry]`: Upper left lip part pushes into a funnel.
+- `FT_LIP_FUNNEL_LOWER_RIGHT = 54 [BlendShapeEntry]`: Lower right lip part pushes into a funnel.
+- `FT_LIP_FUNNEL_LOWER_LEFT = 55 [BlendShapeEntry]`: Lower left lip part pushes into a funnel.
+- `FT_LIP_PUCKER_UPPER_RIGHT = 56 [BlendShapeEntry]`: Upper right lip part pushes outwards.
+- `FT_LIP_PUCKER_UPPER_LEFT = 57 [BlendShapeEntry]`: Upper left lip part pushes outwards.
+- `FT_LIP_PUCKER_LOWER_RIGHT = 58 [BlendShapeEntry]`: Lower right lip part pushes outwards.
+- `FT_LIP_PUCKER_LOWER_LEFT = 59 [BlendShapeEntry]`: Lower left lip part pushes outwards.
+- `FT_MOUTH_UPPER_UP_RIGHT = 60 [BlendShapeEntry]`: Upper right part of the lip pulls up.
+- `FT_MOUTH_UPPER_UP_LEFT = 61 [BlendShapeEntry]`: Upper left part of the lip pulls up.
+- `FT_MOUTH_LOWER_DOWN_RIGHT = 62 [BlendShapeEntry]`: Lower right part of the lip pulls up.
+- `FT_MOUTH_LOWER_DOWN_LEFT = 63 [BlendShapeEntry]`: Lower left part of the lip pulls up.
+- `FT_MOUTH_UPPER_DEEPEN_RIGHT = 64 [BlendShapeEntry]`: Upper right lip part pushes in the cheek.
+- `FT_MOUTH_UPPER_DEEPEN_LEFT = 65 [BlendShapeEntry]`: Upper left lip part pushes in the cheek.
+- `FT_MOUTH_UPPER_RIGHT = 66 [BlendShapeEntry]`: Moves upper lip right.
+- `FT_MOUTH_UPPER_LEFT = 67 [BlendShapeEntry]`: Moves upper lip left.
+- `FT_MOUTH_LOWER_RIGHT = 68 [BlendShapeEntry]`: Moves lower lip right.
+- `FT_MOUTH_LOWER_LEFT = 69 [BlendShapeEntry]`: Moves lower lip left.
+- `FT_MOUTH_CORNER_PULL_RIGHT = 70 [BlendShapeEntry]`: Right lip corner pulls diagonally up and out.
+- `FT_MOUTH_CORNER_PULL_LEFT = 71 [BlendShapeEntry]`: Left lip corner pulls diagonally up and out.
+- `FT_MOUTH_CORNER_SLANT_RIGHT = 72 [BlendShapeEntry]`: Right corner lip slants up.
+- `FT_MOUTH_CORNER_SLANT_LEFT = 73 [BlendShapeEntry]`: Left corner lip slants up.
+- `FT_MOUTH_FROWN_RIGHT = 74 [BlendShapeEntry]`: Right corner lip pulls down.
+- `FT_MOUTH_FROWN_LEFT = 75 [BlendShapeEntry]`: Left corner lip pulls down.
+- `FT_MOUTH_STRETCH_RIGHT = 76 [BlendShapeEntry]`: Mouth corner lip pulls out and down.
+- `FT_MOUTH_STRETCH_LEFT = 77 [BlendShapeEntry]`: Mouth corner lip pulls out and down.
+- `FT_MOUTH_DIMPLE_RIGHT = 78 [BlendShapeEntry]`: Right lip corner is pushed backwards.
+- `FT_MOUTH_DIMPLE_LEFT = 79 [BlendShapeEntry]`: Left lip corner is pushed backwards.
+- `FT_MOUTH_RAISER_UPPER = 80 [BlendShapeEntry]`: Raises and slightly pushes out the upper mouth.
+- `FT_MOUTH_RAISER_LOWER = 81 [BlendShapeEntry]`: Raises and slightly pushes out the lower mouth.
+- `FT_MOUTH_PRESS_RIGHT = 82 [BlendShapeEntry]`: Right side lips press and flatten together vertically.
+- `FT_MOUTH_PRESS_LEFT = 83 [BlendShapeEntry]`: Left side lips press and flatten together vertically.
+- `FT_MOUTH_TIGHTENER_RIGHT = 84 [BlendShapeEntry]`: Right side lips squeeze together horizontally.
+- `FT_MOUTH_TIGHTENER_LEFT = 85 [BlendShapeEntry]`: Left side lips squeeze together horizontally.
+- `FT_TONGUE_OUT = 86 [BlendShapeEntry]`: Tongue visibly sticks out of the mouth.
+- `FT_TONGUE_UP = 87 [BlendShapeEntry]`: Tongue points upwards.
+- `FT_TONGUE_DOWN = 88 [BlendShapeEntry]`: Tongue points downwards.
+- `FT_TONGUE_RIGHT = 89 [BlendShapeEntry]`: Tongue points right.
+- `FT_TONGUE_LEFT = 90 [BlendShapeEntry]`: Tongue points left.
+- `FT_TONGUE_ROLL = 91 [BlendShapeEntry]`: Sides of the tongue funnel, creating a roll.
+- `FT_TONGUE_BLEND_DOWN = 92 [BlendShapeEntry]`: Tongue arches up then down inside the mouth.
+- `FT_TONGUE_CURL_UP = 93 [BlendShapeEntry]`: Tongue arches down then up inside the mouth.
+- `FT_TONGUE_SQUISH = 94 [BlendShapeEntry]`: Tongue squishes together and thickens.
+- `FT_TONGUE_FLAT = 95 [BlendShapeEntry]`: Tongue flattens and thins out.
+- `FT_TONGUE_TWIST_RIGHT = 96 [BlendShapeEntry]`: Tongue tip rotates clockwise, with the rest following gradually.
+- `FT_TONGUE_TWIST_LEFT = 97 [BlendShapeEntry]`: Tongue tip rotates counter-clockwise, with the rest following gradually.
+- `FT_SOFT_PALATE_CLOSE = 98 [BlendShapeEntry]`: Inner mouth throat closes.
+- `FT_THROAT_SWALLOW = 99 [BlendShapeEntry]`: The Adam's apple visibly swallows.
+- `FT_NECK_FLEX_RIGHT = 100 [BlendShapeEntry]`: Right side neck visibly flexes.
+- `FT_NECK_FLEX_LEFT = 101 [BlendShapeEntry]`: Left side neck visibly flexes.
+- `FT_EYE_CLOSED = 102 [BlendShapeEntry]`: Closes both eye lids.
+- `FT_EYE_WIDE = 103 [BlendShapeEntry]`: Widens both eye lids.
+- `FT_EYE_SQUINT = 104 [BlendShapeEntry]`: Squints both eye lids.
+- `FT_EYE_DILATION = 105 [BlendShapeEntry]`: Dilates both pupils.
+- `FT_EYE_CONSTRICT = 106 [BlendShapeEntry]`: Constricts both pupils.
+- `FT_BROW_DOWN_RIGHT = 107 [BlendShapeEntry]`: Pulls the right eyebrow down and in.
+- `FT_BROW_DOWN_LEFT = 108 [BlendShapeEntry]`: Pulls the left eyebrow down and in.
+- `FT_BROW_DOWN = 109 [BlendShapeEntry]`: Pulls both eyebrows down and in.
+- `FT_BROW_UP_RIGHT = 110 [BlendShapeEntry]`: Right brow appears worried.
+- `FT_BROW_UP_LEFT = 111 [BlendShapeEntry]`: Left brow appears worried.
+- `FT_BROW_UP = 112 [BlendShapeEntry]`: Both brows appear worried.
+- `FT_NOSE_SNEER = 113 [BlendShapeEntry]`: Entire face sneers.
+- `FT_NASAL_DILATION = 114 [BlendShapeEntry]`: Both nose canals dilate.
+- `FT_NASAL_CONSTRICT = 115 [BlendShapeEntry]`: Both nose canals constrict.
+- `FT_CHEEK_PUFF = 116 [BlendShapeEntry]`: Puffs both cheeks.
+- `FT_CHEEK_SUCK = 117 [BlendShapeEntry]`: Sucks in both cheeks.
+- `FT_CHEEK_SQUINT = 118 [BlendShapeEntry]`: Raises both cheeks.
+- `FT_LIP_SUCK_UPPER = 119 [BlendShapeEntry]`: Tucks in the upper lips.
+- `FT_LIP_SUCK_LOWER = 120 [BlendShapeEntry]`: Tucks in the lower lips.
+- `FT_LIP_SUCK = 121 [BlendShapeEntry]`: Tucks in both lips.
+- `FT_LIP_FUNNEL_UPPER = 122 [BlendShapeEntry]`: Funnels in the upper lips.
+- `FT_LIP_FUNNEL_LOWER = 123 [BlendShapeEntry]`: Funnels in the lower lips.
+- `FT_LIP_FUNNEL = 124 [BlendShapeEntry]`: Funnels in both lips.
+- `FT_LIP_PUCKER_UPPER = 125 [BlendShapeEntry]`: Upper lip part pushes outwards.
+- `FT_LIP_PUCKER_LOWER = 126 [BlendShapeEntry]`: Lower lip part pushes outwards.
+- `FT_LIP_PUCKER = 127 [BlendShapeEntry]`: Lips push outwards.
+- `FT_MOUTH_UPPER_UP = 128 [BlendShapeEntry]`: Raises the upper lips.
+- `FT_MOUTH_LOWER_DOWN = 129 [BlendShapeEntry]`: Lowers the lower lips.
+- `FT_MOUTH_OPEN = 130 [BlendShapeEntry]`: Mouth opens, revealing teeth.
+- `FT_MOUTH_RIGHT = 131 [BlendShapeEntry]`: Moves mouth right.
+- `FT_MOUTH_LEFT = 132 [BlendShapeEntry]`: Moves mouth left.
+- `FT_MOUTH_SMILE_RIGHT = 133 [BlendShapeEntry]`: Right side of the mouth smiles.
+- `FT_MOUTH_SMILE_LEFT = 134 [BlendShapeEntry]`: Left side of the mouth smiles.
+- `FT_MOUTH_SMILE = 135 [BlendShapeEntry]`: Mouth expresses a smile.
+- `FT_MOUTH_SAD_RIGHT = 136 [BlendShapeEntry]`: Right side of the mouth expresses sadness.
+- `FT_MOUTH_SAD_LEFT = 137 [BlendShapeEntry]`: Left side of the mouth expresses sadness.
+- `FT_MOUTH_SAD = 138 [BlendShapeEntry]`: Mouth expresses sadness.
+- `FT_MOUTH_STRETCH = 139 [BlendShapeEntry]`: Mouth stretches.
+- `FT_MOUTH_DIMPLE = 140 [BlendShapeEntry]`: Lip corners dimple.
+- `FT_MOUTH_TIGHTENER = 141 [BlendShapeEntry]`: Mouth tightens.
+- `FT_MOUTH_PRESS = 142 [BlendShapeEntry]`: Mouth presses together.
+- `FT_MAX = 143 [BlendShapeEntry]`: Represents the size of the `BlendShapeEntry` enum.

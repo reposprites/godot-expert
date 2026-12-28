@@ -1,0 +1,153 @@
+# Generic6DOFJoint3D (Godot 4.8)
+
+Inherits: `Joint3D`
+
+A physics joint that allows for complex movement and rotation between two 3D physics bodies.
+
+## Properties
+
+- `angular_drive_x/torque_limit: float = 3.4028235e+38` *(since 4.8)*: The maximum torque the joint can apply around the X angular axis. Used by both the spring drive and the angular motor; supersedes `angular_motor_x/force_limit` when explicitly set.
+- `angular_drive_y/torque_limit: float = 3.4028235e+38` *(since 4.8)*: The maximum torque the joint can apply around the Y angular axis. Used by both the spring drive and the angular motor; supersedes `angular_motor_y/force_limit` when explicitly set.
+- `angular_drive_z/torque_limit: float = 3.4028235e+38` *(since 4.8)*: The maximum torque the joint can apply around the Z angular axis. Used by both the spring drive and the angular motor; supersedes `angular_motor_z/force_limit` when explicitly set.
+- `angular_limit_x/damping: float = 1.0`: The amount of rotational damping across the X axis.
+- `angular_limit_x/enabled: bool = true`: If `true`, rotation across the X axis is limited.
+- `angular_limit_x/erp: float = 0.5`: When rotating across the X axis, this error tolerance factor defines how much the correction gets slowed down. The lower, the slower.
+- `angular_limit_x/force_limit: float = 0.0`: The maximum amount of force that can occur, when rotating around the X axis.
+- `angular_limit_x/lower_angle: float = 0.0`: The minimum rotation in negative direction to break loose and rotate around the X axis.
+- `angular_limit_x/restitution: float = 0.0`: The amount of rotational restitution across the X axis. The lower, the more restitution occurs.
+- `angular_limit_x/softness: float = 0.5`: The speed of all rotations across the X axis.
+- `angular_limit_x/upper_angle: float = 0.0`: The minimum rotation in positive direction to break loose and rotate around the X axis.
+- `angular_limit_y/damping: float = 1.0`: The amount of rotational damping across the Y axis. The lower, the more damping occurs.
+- `angular_limit_y/enabled: bool = true`: If `true`, rotation across the Y axis is limited.
+- `angular_limit_y/erp: float = 0.5`: When rotating across the Y axis, this error tolerance factor defines how much the correction gets slowed down. The lower, the slower.
+- `angular_limit_y/force_limit: float = 0.0`: The maximum amount of force that can occur, when rotating around the Y axis.
+- `angular_limit_y/lower_angle: float = 0.0`: The minimum rotation in negative direction to break loose and rotate around the Y axis.
+- `angular_limit_y/restitution: float = 0.0`: The amount of rotational restitution across the Y axis. The lower, the more restitution occurs.
+- `angular_limit_y/softness: float = 0.5`: The speed of all rotations across the Y axis.
+- `angular_limit_y/upper_angle: float = 0.0`: The minimum rotation in positive direction to break loose and rotate around the Y axis.
+- `angular_limit_z/damping: float = 1.0`: The amount of rotational damping across the Z axis. The lower, the more damping occurs.
+- `angular_limit_z/enabled: bool = true`: If `true`, rotation across the Z axis is limited.
+- `angular_limit_z/erp: float = 0.5`: When rotating across the Z axis, this error tolerance factor defines how much the correction gets slowed down. The lower, the slower.
+- `angular_limit_z/force_limit: float = 0.0`: The maximum amount of force that can occur, when rotating around the Z axis.
+- `angular_limit_z/lower_angle: float = 0.0`: The minimum rotation in negative direction to break loose and rotate around the Z axis.
+- `angular_limit_z/restitution: float = 0.0`: The amount of rotational restitution across the Z axis. The lower, the more restitution occurs.
+- `angular_limit_z/softness: float = 0.5`: The speed of all rotations across the Z axis.
+- `angular_limit_z/upper_angle: float = 0.0`: The minimum rotation in positive direction to break loose and rotate around the Z axis.
+- `angular_motor_x/enabled: bool = false`: If `true`, a rotating motor at the X axis is enabled.
+- `angular_motor_x/force_limit: float = 300.0` **deprecated** Use `angular_drive_x/torque_limit` instead, which applies in both spring and motor modes.: Maximum acceleration for the motor at the X axis.
+- `angular_motor_x/target_velocity: float = 0.0`: Target speed for the motor at the X axis.
+- `angular_motor_y/enabled: bool = false`: If `true`, a rotating motor at the Y axis is enabled.
+- `angular_motor_y/force_limit: float = 300.0` **deprecated** Use `angular_drive_y/torque_limit` instead, which applies in both spring and motor modes.: Maximum acceleration for the motor at the Y axis.
+- `angular_motor_y/target_velocity: float = 0.0`: Target speed for the motor at the Y axis.
+- `angular_motor_z/enabled: bool = false`: If `true`, a rotating motor at the Z axis is enabled.
+- `angular_motor_z/force_limit: float = 300.0` **deprecated** Use `angular_drive_z/torque_limit` instead, which applies in both spring and motor modes.: Maximum acceleration for the motor at the Z axis.
+- `angular_motor_z/target_velocity: float = 0.0`: Target speed for the motor at the Z axis.
+- `angular_spring_x/damping: float = 0.0`
+- `angular_spring_x/enabled: bool = false`
+- `angular_spring_x/equilibrium_point: float = 0.0`
+- `angular_spring_x/stiffness: float = 0.0`
+- `angular_spring_y/damping: float = 0.0`
+- `angular_spring_y/enabled: bool = false`
+- `angular_spring_y/equilibrium_point: float = 0.0`
+- `angular_spring_y/stiffness: float = 0.0`
+- `angular_spring_z/damping: float = 0.0`
+- `angular_spring_z/enabled: bool = false`
+- `angular_spring_z/equilibrium_point: float = 0.0`
+- `angular_spring_z/stiffness: float = 0.0`
+- `linear_drive_x/force_limit: float = 3.4028235e+38` *(since 4.8)*: The maximum force the joint can apply along the X linear axis. Used by both the spring drive and the linear motor; supersedes `linear_motor_x/force_limit` when explicitly set.
+- `linear_drive_y/force_limit: float = 3.4028235e+38` *(since 4.8)*: The maximum force the joint can apply along the Y linear axis. Used by both the spring drive and the linear motor; supersedes `linear_motor_y/force_limit` when explicitly set.
+- `linear_drive_z/force_limit: float = 3.4028235e+38` *(since 4.8)*: The maximum force the joint can apply along the Z linear axis. Used by both the spring drive and the linear motor; supersedes `linear_motor_z/force_limit` when explicitly set.
+- `linear_limit_x/damping: float = 1.0`: The amount of damping that happens at the X motion.
+- `linear_limit_x/enabled: bool = true`: If `true`, the linear motion across the X axis is limited.
+- `linear_limit_x/lower_distance: float = 0.0`: The minimum difference between the pivot points' X axis.
+- `linear_limit_x/restitution: float = 0.5`: The amount of restitution on the X axis movement. The lower, the more momentum gets lost.
+- `linear_limit_x/softness: float = 0.7`: A factor applied to the movement across the X axis. The lower, the slower the movement.
+- `linear_limit_x/upper_distance: float = 0.0`: The maximum difference between the pivot points' X axis.
+- `linear_limit_y/damping: float = 1.0`: The amount of damping that happens at the Y motion.
+- `linear_limit_y/enabled: bool = true`: If `true`, the linear motion across the Y axis is limited.
+- `linear_limit_y/lower_distance: float = 0.0`: The minimum difference between the pivot points' Y axis.
+- `linear_limit_y/restitution: float = 0.5`: The amount of restitution on the Y axis movement. The lower, the more momentum gets lost.
+- `linear_limit_y/softness: float = 0.7`: A factor applied to the movement across the Y axis. The lower, the slower the movement.
+- `linear_limit_y/upper_distance: float = 0.0`: The maximum difference between the pivot points' Y axis.
+- `linear_limit_z/damping: float = 1.0`: The amount of damping that happens at the Z motion.
+- `linear_limit_z/enabled: bool = true`: If `true`, the linear motion across the Z axis is limited.
+- `linear_limit_z/lower_distance: float = 0.0`: The minimum difference between the pivot points' Z axis.
+- `linear_limit_z/restitution: float = 0.5`: The amount of restitution on the Z axis movement. The lower, the more momentum gets lost.
+- `linear_limit_z/softness: float = 0.7`: A factor applied to the movement across the Z axis. The lower, the slower the movement.
+- `linear_limit_z/upper_distance: float = 0.0`: The maximum difference between the pivot points' Z axis.
+- `linear_motor_x/enabled: bool = false`: If `true`, then there is a linear motor on the X axis. It will attempt to reach the target velocity while staying within the force limits.
+- `linear_motor_x/force_limit: float = 0.0` **deprecated** Use `linear_drive_x/force_limit` instead, which applies in both spring and motor modes.: The maximum force the linear motor can apply on the X axis while trying to reach the target velocity.
+- `linear_motor_x/target_velocity: float = 0.0`: The speed that the linear motor will attempt to reach on the X axis.
+- `linear_motor_y/enabled: bool = false`: If `true`, then there is a linear motor on the Y axis. It will attempt to reach the target velocity while staying within the force limits.
+- `linear_motor_y/force_limit: float = 0.0` **deprecated** Use `linear_drive_y/force_limit` instead, which applies in both spring and motor modes.: The maximum force the linear motor can apply on the Y axis while trying to reach the target velocity.
+- `linear_motor_y/target_velocity: float = 0.0`: The speed that the linear motor will attempt to reach on the Y axis.
+- `linear_motor_z/enabled: bool = false`: If `true`, then there is a linear motor on the Z axis. It will attempt to reach the target velocity while staying within the force limits.
+- `linear_motor_z/force_limit: float = 0.0` **deprecated** Use `linear_drive_z/force_limit` instead, which applies in both spring and motor modes.: The maximum force the linear motor can apply on the Z axis while trying to reach the target velocity.
+- `linear_motor_z/target_velocity: float = 0.0`: The speed that the linear motor will attempt to reach on the Z axis.
+- `linear_spring_x/damping: float = 0.01`
+- `linear_spring_x/enabled: bool = false`
+- `linear_spring_x/equilibrium_point: float = 0.0`
+- `linear_spring_x/stiffness: float = 0.01`
+- `linear_spring_y/damping: float = 0.01`
+- `linear_spring_y/enabled: bool = false`
+- `linear_spring_y/equilibrium_point: float = 0.0`
+- `linear_spring_y/stiffness: float = 0.01`
+- `linear_spring_z/damping: float = 0.01`
+- `linear_spring_z/enabled: bool = false`
+- `linear_spring_z/equilibrium_point: float = 0.0`
+- `linear_spring_z/stiffness: float = 0.01`
+
+## Methods
+
+- `clear_angular_target_rotation() -> void` *(since 4.8)*: Clears the quaternion angular target. After clearing, the joint is driven by `PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT` on each axis as configured.
+- `get_angular_target_rotation() -> Quaternion const` *(since 4.8)*: Returns the joint's current angular target as a body-space quaternion. If no explicit target was set via `set_angular_target_rotation`, the value is derived from `PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT` on backends that support it; other backends return the identity quaternion.
+- `get_flag_x(flag: int) -> bool const`
+- `get_flag_y(flag: int) -> bool const`
+- `get_flag_z(flag: int) -> bool const`
+- `get_param_x(param: int) -> float const`
+- `get_param_y(param: int) -> float const`
+- `get_param_z(param: int) -> float const`
+- `has_target_rotation() -> bool const` *(since 4.8)*: Returns `true` if a quaternion angular target was explicitly set via `set_angular_target_rotation` and has not been cleared. Returns `false` when the joint is driven by `PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT` only.
+- `set_angular_target_rotation(target_rotation: Quaternion) -> void` *(since 4.8)*: Sets the target angular orientation as a body-space quaternion describing the desired orientation of body B relative to body A. Replaces any previously set target and supersedes `PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT` until `clear_angular_target_rotation` is called.
+- `set_flag_x(flag: int, value: bool) -> void`
+- `set_flag_y(flag: int, value: bool) -> void`
+- `set_flag_z(flag: int, value: bool) -> void`
+- `set_param_x(param: int, value: float) -> void`
+- `set_param_y(param: int, value: float) -> void`
+- `set_param_z(param: int, value: float) -> void`
+
+## Constants
+
+- `PARAM_LINEAR_LOWER_LIMIT = 0 [Param]`: The minimum difference between the pivot points' axes.
+- `PARAM_LINEAR_UPPER_LIMIT = 1 [Param]`: The maximum difference between the pivot points' axes.
+- `PARAM_LINEAR_LIMIT_SOFTNESS = 2 [Param]`: A factor applied to the movement across the axes. The lower, the slower the movement.
+- `PARAM_LINEAR_RESTITUTION = 3 [Param]`: The amount of restitution on the axes' movement. The lower, the more momentum gets lost.
+- `PARAM_LINEAR_DAMPING = 4 [Param]`: The amount of damping that happens at the linear motion across the axes.
+- `PARAM_LINEAR_MOTOR_TARGET_VELOCITY = 5 [Param]`: The velocity the linear motor will try to reach.
+- `PARAM_LINEAR_MOTOR_FORCE_LIMIT = 6 [Param]` **deprecated** Use `PARAM_LINEAR_DRIVE_FORCE_LIMIT` instead, which applies in both spring and motor modes.: The maximum force the linear motor will apply while trying to reach the velocity target.
+- `PARAM_LINEAR_SPRING_STIFFNESS = 7 [Param]`
+- `PARAM_LINEAR_SPRING_DAMPING = 8 [Param]`
+- `PARAM_LINEAR_SPRING_EQUILIBRIUM_POINT = 9 [Param]`
+- `PARAM_ANGULAR_LOWER_LIMIT = 10 [Param]`: The minimum rotation in negative direction to break loose and rotate around the axes.
+- `PARAM_ANGULAR_UPPER_LIMIT = 11 [Param]`: The minimum rotation in positive direction to break loose and rotate around the axes.
+- `PARAM_ANGULAR_LIMIT_SOFTNESS = 12 [Param]`: The speed of all rotations across the axes.
+- `PARAM_ANGULAR_DAMPING = 13 [Param]`: The amount of rotational damping across the axes. The lower, the more damping occurs.
+- `PARAM_ANGULAR_RESTITUTION = 14 [Param]`: The amount of rotational restitution across the axes. The lower, the more restitution occurs.
+- `PARAM_ANGULAR_FORCE_LIMIT = 15 [Param]`: The maximum amount of force that can occur, when rotating around the axes.
+- `PARAM_ANGULAR_ERP = 16 [Param]`: When rotating across the axes, this error tolerance factor defines how much the correction gets slowed down. The lower, the slower.
+- `PARAM_ANGULAR_MOTOR_TARGET_VELOCITY = 17 [Param]`: Target speed for the motor at the axes.
+- `PARAM_ANGULAR_MOTOR_FORCE_LIMIT = 18 [Param]` **deprecated** Use `PARAM_ANGULAR_DRIVE_TORQUE_LIMIT` instead, which applies in both spring and motor modes.: Maximum acceleration for the motor at the axes.
+- `PARAM_ANGULAR_SPRING_STIFFNESS = 19 [Param]`
+- `PARAM_ANGULAR_SPRING_DAMPING = 20 [Param]`
+- `PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT = 21 [Param]`
+- `PARAM_LINEAR_DRIVE_FORCE_LIMIT = 22 [Param]` *(since 4.8)*: The maximum force the joint can apply along this linear axis.
+- `PARAM_ANGULAR_DRIVE_TORQUE_LIMIT = 23 [Param]` *(since 4.8)*: The maximum torque the joint can apply around this angular axis.
+- `PARAM_MAX = 24 [Param]`: Represents the size of the `Param` enum.
+- `FLAG_ENABLE_LINEAR_LIMIT = 0 [Flag]`: If enabled, linear motion is possible within the given limits.
+- `FLAG_ENABLE_ANGULAR_LIMIT = 1 [Flag]`: If enabled, rotational motion is possible within the given limits.
+- `FLAG_ENABLE_LINEAR_SPRING = 3 [Flag]`
+- `FLAG_ENABLE_ANGULAR_SPRING = 2 [Flag]`
+- `FLAG_ENABLE_ANGULAR_MOTOR = 4 [Flag]` *(since 4.8)*: If enabled, there is a rotational or angular motor across these axes.
+- `FLAG_ENABLE_MOTOR = 4 [Flag]` **deprecated** Use `FLAG_ENABLE_ANGULAR_MOTOR` instead.: If enabled, there is a rotational or angular motor across these axes.
+- `FLAG_ENABLE_LINEAR_MOTOR = 5 [Flag]`: If enabled, there is a linear motor across these axes.
+- `FLAG_MAX = 6 [Flag]`: Represents the size of the `Flag` enum.

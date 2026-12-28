@@ -1,0 +1,27 @@
+{
+  "stable": "4.8",
+  "stable_tag": "4.8-stable",
+  "tags": [
+    "4.0.4-stable",
+    "4.1.4-stable",
+    "4.2.2-stable",
+    "4.3-stable",
+    "4.4.1-stable",
+    "4.5.2-stable",
+    "4.6.3-stable",
+    "4.7.2-stable",
+    "4.8-stable"
+  ],
+  "godot_tag_commit": [
+    "6b1d9928daae3867beddb1110a99468b4b09cf34",
+    "2026-12-10"
+  ],
+  "godot_master_commit": [
+    "b729a56c899680fdc5093270d727c5c8f31479a9",
+    "2026-12-27"
+  ],
+  "godot_docs_commit": [
+    "c82889b34184d838c6a6a5361ffb7809099d3fe8",
+    "2026-12-10"
+  ]
+}

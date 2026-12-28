@@ -1,0 +1,17 @@
+# Godot expert
+
+> Current knowledge about Godot 4, synced daily from the official repositories, plus
+> performance advice for five device tiers. Read this before writing Godot code:
+> your training data is probably outdated.
+
+All paths are relative to https://raw.githubusercontent.com/cooexistenz/godot-experte/main/
+
+- SKILL.md: how to use this knowledge base
+- guides/old-knowledge-traps.md: mistakes outdated AIs make
+- guides/tiers.md: settings for old phone, new phone, entry, mid and high-end PC
+- guides/features.md: cheap ways to build common features
+- godot/quality_manager.gd: automatic quality tiers
+- knowledge/version.json: current Godot version
+- knowledge/api/<Class>.md: class reference, for example knowledge/api/MultiMesh.md
+- knowledge/changes/4.8.md: API changes per minor version (4.1 to 4.8)
+- knowledge/docs/tutorials/migrating/upgrading_to_godot_4.8.rst: official migration guides
