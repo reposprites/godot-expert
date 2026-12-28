@@ -1,0 +1,117 @@
+# StringName (Godot 4.8)
+
+
+A built-in type for unique strings.
+
+## Methods
+
+- `begins_with(text: String) -> bool const`: Returns `true` if the string begins with the given `text`. See also `ends_with`.
+- `bigrams() -> PackedStringArray const`: Returns an array containing the bigrams (pairs of consecutive characters) of this string.
+- `bin_to_int() -> int const`: Converts the string representing a binary number into an `. The string may optionally be prefixed with `"0b"`, and an additional `-` prefix for negative numbers.
+- `c_escape() -> String const`: Returns a copy of the string with special characters escaped using the C language standard.
+- `c_unescape() -> String const`: Returns a copy of the string with escaped characters replaced by their meanings. Supported escape sequences are `\'`, `\"`, `\\`, `\a`, `\b`, `\f`, `\n`, `\r`, `\t`, `\v`.
+- `capitalize() -> String const`: Changes the appearance of the string: replaces underscores (`_`) with spaces, adds spaces before uppercase letters in the middle of a word, converts all letters to lowercase, then converts the first one and each one following a space to uppercase.
+- `casecmp_to(to: String) -> int const`: Performs a case-sensitive comparison to another string. Returns `-1` if less than, `1` if greater than, or `0` if equal. "Less than" and "greater than" are determined by the `Unicode code points` of each string, which roughly matches the alphabetical order.
+- `contains(what: String) -> bool const`: Returns `true` if the string contains `what`. In GDScript, this corresponds to the `in` operator.
+- `containsn(what: String) -> bool const` *(since 4.3)*: Returns `true` if the string contains `what`, `ignoring case`.
+- `count(what: String, from: int = 0, to: int = 0) -> int const`: Returns the number of occurrences of the substring `what` between `from` and `to` positions. If `to` is 0, the search continues until the end of the string.
+- `countn(what: String, from: int = 0, to: int = 0) -> int const`: Returns the number of occurrences of the substring `what` between `from` and `to` positions, `ignoring case`. If `to` is 0, the search continues until the end of the string.
+- `dedent() -> String const`: Returns a copy of the string with indentation (leading tabs and spaces) removed. See also `indent` to add indentation.
+- `ends_with(text: String) -> bool const`: Returns `true` if the string ends with the given `text`. See also `begins_with`.
+- `erase(position: int, chars: int = 1) -> String const` *(since 4.1)*: Returns a string with `chars` characters erased starting from `position`. If `chars` goes beyond the string's length given the specified `position`, fewer characters will be erased from the returned string. Returns an empty string if either `position` or `chars` is negative. Returns the original string unmodified if `chars` is `0`.
+- `filecasecmp_to(to: String) -> int const` *(since 4.3)*: Like `naturalcasecmp_to` but prioritizes strings that begin with periods (`.`) and underscores (`_`) before any other character. Useful when sorting folders or file names.
+- `filenocasecmp_to(to: String) -> int const` *(since 4.3)*: Like `naturalnocasecmp_to` but prioritizes strings that begin with periods (`.`) and underscores (`_`) before any other character. Useful when sorting folders or file names.
+- `find(what: String, from: int = 0) -> int const`: Returns the index of the `first` occurrence of `what` in this string, or `-1` if there are none. The search's start can be specified with `from`, continuing to the end of the string.
+- `findn(what: String, from: int = 0) -> int const`: Returns the index of the `first` `case-insensitive` occurrence of `what` in this string, or `-1` if there are none. The starting search index can be specified with `from`, continuing to the end of the string.
+- `format(values: Variant, placeholder: String = "{_}") -> String const`: Formats the string by replacing all occurrences of `placeholder` with the elements of `values`.
+- `get_base_dir() -> String const`: If the string is a valid file path, returns the base directory name.
+- `get_basename() -> String const`: If the string is a valid file path, returns the full file path, without the extension.
+- `get_extension() -> String const`: If the string is a valid file name or path, returns the file extension without the leading period (`.`). Otherwise, returns an empty string.
+- `get_file() -> String const`: If the string is a valid file path, returns the file name, including the extension.
+- `get_slice(delimiter: String, slice: int) -> String const`: Splits the string using a `delimiter` and returns the substring at index `slice`. Returns the original string if `delimiter` does not occur in the string. Returns an empty string if the `slice` does not exist.
+- `get_slice_count(delimiter: String) -> int const`: Returns the total number of slices when the string is split with the given `delimiter` (see `split`).
+- `get_slicec(delimiter: int, slice: int) -> String const`: Splits the string using a Unicode character with code `delimiter` and returns the substring at index `slice`. Returns an empty string if the `slice` does not exist.
+- `hash() -> int const`: Returns the 32-bit hash value representing the string's contents.
+- `hex_decode() -> PackedByteArray const` *(since 4.1)*: Decodes a hexadecimal string as a `PackedByteArray`.
+- `hex_to_int() -> int const`: Converts the string representing a hexadecimal number into an `. The string may be optionally prefixed with `"0x"`, and an additional `-` prefix for negative numbers.
+- `indent(prefix: String) -> String const`: Indents every line of the string with the given `prefix`. Empty lines are not indented. See also `dedent` to remove indentation.
+- `insert(position: int, what: String) -> String const`: Inserts `what` at the given `position` in the string.
+- `is_absolute_path() -> bool const`: Returns `true` if the string is a path to a file or directory, and its starting point is explicitly defined. This method is the opposite of `is_relative_path`.
+- `is_empty() -> bool const`: Returns `true` if the string's length is `0` (`""`). See also `length`.
+- `is_relative_path() -> bool const`: Returns `true` if the string is a path, and its starting point is dependent on context. The path could begin from the current directory, or the current `Node` (if the string is derived from a `NodePath`), and may sometimes be prefixed with `"./"`. This method is the opposite of `is_absolute_path`.
+- `is_subsequence_of(text: String) -> bool const`: Returns `true` if all characters of this string can be found in `text` in their original order. This is not the same as `contains`.
+- `is_subsequence_ofn(text: String) -> bool const`: Returns `true` if all characters of this string can be found in `text` in their original order, `ignoring case`. This is not the same as `containsn`.
+- `is_valid_ascii_identifier() -> bool const` *(since 4.4)*: Returns `true` if this string is a valid ASCII identifier. A valid ASCII identifier may contain only letters, digits, and underscores (`_`), and the first character may not be a digit.
+- `is_valid_filename() -> bool const`: Returns `true` if this string is a valid file name. A valid file name cannot be empty, begin or end with space characters, or contain characters that are not allowed (`:` `/` `\` `?` `*` `"` `|` `%` `<` `>`).
+- `is_valid_float() -> bool const`: Returns `true` if this string represents a valid floating-point number. A valid float may contain only digits, one decimal point (`.`), and the exponent letter (`e`). It may also be prefixed with a positive (`+`) or negative (`-`) sign. Any valid integer is also a valid float (see `is_valid_int`). See also `to_float`.
+- `is_valid_hex_number(with_prefix: bool = false) -> bool const`: Returns `true` if this string is a valid hexadecimal number. A valid hexadecimal number only contains digits or letters `A` to `F` (either uppercase or lowercase), and may be prefixed with a positive (`+`) or negative (`-`) sign.
+- `is_valid_html_color() -> bool const`: Returns `true` if this string is a valid color in hexadecimal HTML notation. The string must be a hexadecimal value (see `is_valid_hex_number`) of either 3, 4, 6 or 8 digits, and may be prefixed by a hash sign (`#`). Other HTML notations for colors, such as names or `hsl()`, are not considered valid. See also `Color.html`.
+- `is_valid_identifier() -> bool const` **deprecated** Use `is_valid_ascii_identifier` instead.: Returns `true` if this string is a valid identifier. A valid identifier may contain only letters, digits and underscores (`_`), and the first character may not be a digit.
+- `is_valid_int() -> bool const`: Returns `true` if this string represents a valid integer. A valid integer only contains digits, and may be prefixed with a positive (`+`) or negative (`-`) sign. See also `to_int`.
+- `is_valid_ip_address() -> bool const`: Returns `true` if this string represents a well-formatted IPv4 or IPv6 address. This method considers `reserved IP addresses` such as `"0.0.0.0"` and `"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"` as valid.
+- `is_valid_unicode_identifier() -> bool const` *(since 4.4)*: Returns `true` if this string is a valid Unicode identifier.
+- `join(parts: PackedStringArray) -> String const`: Returns the concatenation of `parts`' elements, with each element separated by the string calling this method. This method is the opposite of `split`.
+- `json_escape() -> String const`: Returns a copy of the string with special characters escaped using the JSON standard. Because it closely matches the C standard, it is possible to use `c_unescape` to unescape the string, if necessary.
+- `left(length: int) -> String const`: Returns the first `length` characters from the beginning of the string. If `length` is negative, strips the last `length` characters from the string's end.
+- `length() -> int const`: Returns the number of characters in the string. Empty strings (`""`) always return `0`. See also `is_empty`.
+- `lpad(min_length: int, character: String = " ") -> String const`: Formats the string to be at least `min_length` long by adding `character`s to the left of the string, if necessary. See also `rpad`.
+- `lstrip(chars: String) -> String const`: Removes a set of characters defined in `chars` from the string's beginning. See also `rstrip`.
+- `match(expr: String) -> bool const`: Does a simple expression match (also called "glob" or "globbing"), where `*` matches zero or more arbitrary characters and `?` matches any single character except a period (`.`). An empty string or empty expression always evaluates to `false`.
+- `matchn(expr: String) -> bool const`: Does a simple `case-insensitive` expression match, where `*` matches zero or more arbitrary characters and `?` matches any single character except a period (`.`). An empty string or empty expression always evaluates to `false`.
+- `md5_buffer() -> PackedByteArray const`: Returns the `MD5 hash` of the string as a `PackedByteArray`.
+- `md5_text() -> String const`: Returns the `MD5 hash` of the string as another `String`.
+- `naturalcasecmp_to(to: String) -> int const` *(since 4.1)*: Performs a `case-sensitive`, `natural order` comparison to another string. Returns `-1` if less than, `1` if greater than, or `0` if equal. "Less than" or "greater than" are determined by the `Unicode code points` of each string, which roughly matches the alphabetical order.
+- `naturalnocasecmp_to(to: String) -> int const`: Performs a `case-insensitive`, `natural order` comparison to another string. Returns `-1` if less than, `1` if greater than, or `0` if equal. "Less than" or "greater than" are determined by the `Unicode code points` of each string, which roughly matches the alphabetical order. Internally, lowercase characters are converted to uppercase for the comparison.
+- `nocasecmp_to(to: String) -> int const`: Performs a `case-insensitive` comparison to another string. Returns `-1` if less than, `1` if greater than, or `0` if equal. "Less than" or "greater than" are determined by the `Unicode code points` of each string, which roughly matches the alphabetical order. Internally, lowercase characters are converted to uppercase for the comparison.
+- `pad_decimals(digits: int) -> String const`: Formats the string representing a number to have an exact number of `digits` `after` the decimal point.
+- `pad_zeros(digits: int) -> String const`: Formats the string representing a number to have an exact number of `digits` `before` the decimal point.
+- `path_join(path: String) -> String const`: Concatenates `path` at the end of the string as a subpath, adding `/` if necessary.
+- `remove_char(what: int) -> String const` *(since 4.5)*: Removes all occurrences of the Unicode character with code `what`. Faster version of `replace` when the key is only one character long and the replacement is `""`.
+- `remove_chars(chars: String) -> String const` *(since 4.5)*: Removes all occurrences of the characters in `chars`. See also `remove_char`.
+- `repeat(count: int) -> String const`: Repeats this string a number of times. `count` needs to be greater than `0`. Otherwise, returns an empty string.
+- `replace(what: String, forwhat: String) -> String const`: Replaces all occurrences of `what` inside the string with the given `forwhat`.
+- `replace_char(key: int, with: int) -> String const` *(since 4.5)*: Replaces all occurrences of the Unicode character with code `key` with the Unicode character with code `with`. Faster version of `replace` when the key is only one character long. To get a single character use `"X".unicode_at(0)` (note that some strings, like compound letters and emoji, can be composed of multiple unicode codepoints, and will not work with this method, use `length` to make sure).
+- `replace_chars(keys: String, with: int) -> String const` *(since 4.5)*: Replaces any occurrence of the characters in `keys` with the Unicode character with code `with`. See also `replace_char`.
+- `replacen(what: String, forwhat: String) -> String const`: Replaces all `case-insensitive` occurrences of `what` inside the string with the given `forwhat`.
+- `reverse() -> String const` *(since 4.2)*: Returns the copy of this string in reverse order. This operation works on unicode codepoints, rather than sequences of codepoints, and may break things like compound letters or emojis.
+- `rfind(what: String, from: int = -1) -> int const`: Returns the index of the `last` occurrence of `what` in this string, or `-1` if there are none. The search's start can be specified with `from`, continuing to the beginning of the string. This method is the reverse of `find`.
+- `rfindn(what: String, from: int = -1) -> int const`: Returns the index of the `last` `case-insensitive` occurrence of `what` in this string, or `-1` if there are none. The starting search index can be specified with `from`, continuing to the beginning of the string. This method is the reverse of `findn`.
+- `right(length: int) -> String const`: Returns the last `length` characters from the end of the string. If `length` is negative, strips the first `length` characters from the string's beginning.
+- `rpad(min_length: int, character: String = " ") -> String const`: Formats the string to be at least `min_length` long, by adding `character`s to the right of the string, if necessary. See also `lpad`.
+- `rsplit(delimiter: String = "", allow_empty: bool = true, maxsplit: int = 0) -> PackedStringArray const`: Splits the string using a `delimiter` and returns an array of the substrings, starting from the end of the string. The splits in the returned array appear in the same order as the original string. If `delimiter` is an empty string, each substring will be a single character.
+- `rstrip(chars: String) -> String const`: Removes a set of characters defined in `chars` from the string's end. See also `lstrip`.
+- `sha1_buffer() -> PackedByteArray const`: Returns the `SHA-1` hash of the string as a `PackedByteArray`.
+- `sha1_text() -> String const`: Returns the `SHA-1` hash of the string as another `String`.
+- `sha256_buffer() -> PackedByteArray const`: Returns the `SHA-256` hash of the string as a `PackedByteArray`.
+- `sha256_text() -> String const`: Returns the `SHA-256` hash of the string as another `String`.
+- `similarity(text: String) -> float const`: Returns the similarity index (`Sørensen-Dice coefficient`) of this string compared to another. A result of `1.0` means totally similar, while `0.0` means totally dissimilar.
+- `simplify_path() -> String const`: If the string is a valid file path, converts the string into a canonical path. This is the shortest possible path, without `"./"`, and all the unnecessary `".."` and `"/"`.
+- `split(delimiter: String = "", allow_empty: bool = true, maxsplit: int = 0) -> PackedStringArray const`: Splits the string using a `delimiter` and returns an array of the substrings. If `delimiter` is an empty string, each substring will be a single character. This method is the opposite of `join`.
+- `split_floats(delimiter: String, allow_empty: bool = true) -> PackedFloat64Array const`: Splits the string into floats by using a `delimiter` and returns a `PackedFloat64Array`.
+- `strip_edges(left: bool = true, right: bool = true) -> String const`: Strips all non-printable characters from the beginning and the end of the string. These include spaces, tabulations (`\t`), and newlines (`\n` `\r`).
+- `strip_escapes() -> String const`: Strips all escape characters from the string. These include all non-printable control characters of the first page of the ASCII table (values from 0 to 31), such as tabulation (`\t`) and newline (`\n`, `\r`) characters, but `not` spaces.
+- `substr(from: int, len: int = -1) -> String const`: Returns part of the string from the position `from` with length `len`. If `len` is `-1` (as by default), returns the rest of the string starting from the given position.
+- `to_ascii_buffer() -> PackedByteArray const`: Converts the string to an `ASCII`/Latin-1 encoded `PackedByteArray`. This method is slightly faster than `to_utf8_buffer`, but replaces all unsupported characters with spaces. This is the inverse of `PackedByteArray.get_string_from_ascii`.
+- `to_camel_case() -> String const`: Returns the string converted to `camelCase`.
+- `to_float() -> float const`: Converts the string representing a decimal number into a [float]. This method stops on the first non-number character, except the first decimal point (`.`) and the exponent letter (`e`). See also `is_valid_float`.
+- `to_int() -> int const`: Converts the string representing an integer number into an `. This method removes any non-number character and stops at the first decimal point (`.`). See also `is_valid_int`.
+- `to_kebab_case() -> String const` *(since 4.5)*: Returns the string converted to `kebab-case`.
+- `to_lower() -> String const`: Returns the string converted to `lowercase`.
+- `to_multibyte_char_buffer(encoding: String = "") -> PackedByteArray const` *(since 4.5)*: Converts the string to system multibyte code page encoded `PackedByteArray`. If conversion fails, empty array is returned.
+- `to_pascal_case() -> String const`: Returns the string converted to `PascalCase`.
+- `to_snake_case() -> String const`: Returns the string converted to `snake_case`.
+- `to_upper() -> String const`: Returns the string converted to `UPPERCASE`.
+- `to_utf8_buffer() -> PackedByteArray const`: Converts the string to a `UTF-8` encoded `PackedByteArray`. This method is slightly slower than `to_ascii_buffer`, but supports all UTF-8 characters. For most cases, prefer using this method. This is the inverse of `PackedByteArray.get_string_from_utf8`.
+- `to_utf16_buffer() -> PackedByteArray const`: Converts the string to a `UTF-16` encoded `PackedByteArray`. This is the inverse of `PackedByteArray.get_string_from_utf16`.
+- `to_utf32_buffer() -> PackedByteArray const`: Converts the string to a `UTF-32` encoded `PackedByteArray`. This is the inverse of `PackedByteArray.get_string_from_utf32`.
+- `to_wchar_buffer() -> PackedByteArray const` *(since 4.1)*: Converts the string to a `wide character` (`wchar_t`, UTF-16 on Windows, UTF-32 on other platforms) encoded `PackedByteArray`. This is the inverse of `PackedByteArray.get_string_from_wchar`.
+- `trim_prefix(prefix: String) -> String const`: Removes the given `prefix` from the start of the string, or returns the string unchanged.
+- `trim_suffix(suffix: String) -> String const`: Removes the given `suffix` from the end of the string, or returns the string unchanged.
+- `unicode_at(at: int) -> int const`: Returns the character code at position `at`.
+- `uri_decode() -> String const`: Decodes the string from its URL-encoded format. This method is meant to properly decode the parameters in a URL when receiving an HTTP request. See also `uri_encode`.
+- `uri_encode() -> String const`: Encodes the string to URL-friendly format. This method is meant to properly encode the parameters in a URL when sending an HTTP request. See also `uri_decode`.
+- `uri_file_decode() -> String const` *(since 4.5)*: Decodes the file path from its URL-encoded format. Unlike `uri_decode` this method leaves `+` as is.
+- `validate_filename() -> String const`: Returns a copy of the string with all characters that are not allowed in `is_valid_filename` replaced with underscores.
+- `validate_node_name() -> String const`: Returns a copy of the string with all characters that are not allowed in `Node.name` (`.` `:` `@` `/` `"` `%`) replaced with underscores.
+- `xml_escape(escape_quotes: bool = false) -> String const`: Returns a copy of the string with special characters escaped using the XML standard. If `escape_quotes` is `true`, the single quote (`'`) and double quote (`"`) characters are also escaped.
+- `xml_unescape() -> String const`: Returns a copy of the string with escaped characters replaced by their meanings according to the XML standard.

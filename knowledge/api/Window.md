@@ -1,0 +1,203 @@
+# Window (Godot 4.8)
+
+Inherits: `Viewport`
+
+Base class for all windows, dialogs, and popups.
+
+## Properties
+
+- `accessibility_description: String = ""` *(since 4.5)*: The human-readable node description that is reported to assistive apps.
+- `accessibility_name: String = ""` *(since 4.5)*: The human-readable node name that is reported to assistive apps.
+- `always_on_top: bool = false`: If `true`, the window will be on top of all other windows. Does not work if `transient` is enabled.
+- `auto_translate: bool` **deprecated** Use `Node.auto_translate_mode` and `Node.can_auto_translate` instead.: Toggles if any text should automatically change to its translated version depending on the current locale.
+- `borderless: bool = false`: If `true`, the window will have no borders.
+- `content_scale_aspect: int = 0`: Specifies how the content's aspect behaves when the `Window` is resized. The base aspect is determined by `content_scale_size`.
+- `content_scale_factor: float = 1.0`: Specifies the base scale of `Window`'s content when its `size` is equal to `content_scale_size`. See also `Viewport.get_stretch_transform`.
+- `content_scale_mode: int = 0`: Specifies how the content is scaled when the `Window` is resized.
+- `content_scale_size: Vector2i = Vector2i(0, 0)`: The content's base size in "virtual" pixels. Not to be confused with `size`, which sets the actual window's physical size in pixels. If set to a value greater than `0` and `content_scale_mode` is set to a value other than `CONTENT_SCALE_MODE_DISABLED`, the `Window`'s content will be scaled when the window is resized to a different size. Higher values will make the content appear `smaller`, as it will be able to fit more of the project in view. On the root `Window`, this is set to match `ProjectSettings.display/window/size/viewport_width` and `ProjectSettings.display/window/size/viewport_height` by default.
+- `content_scale_stretch: int = 0` *(since 4.2)*: The policy to use to determine the final scale factor for 2D elements. This affects how `content_scale_factor` is applied, in addition to the automatic scale factor determined by `content_scale_size`.
+- `current_screen: int`: The screen the window is currently on.
+- `exclude_from_capture: bool = false` *(since 4.4)*: If `true`, the `Window` is excluded from screenshots taken by `DisplayServer.screen_get_image`, `DisplayServer.screen_get_image_rect`, and `DisplayServer.screen_get_pixel`.
+- `exclusive: bool = false`: If `true`, the `Window` will be in exclusive mode. Exclusive windows are always on top of their parent and will block all input going to the parent `Window`.
+- `extend_to_title: bool = false`: If `true`, the `Window` contents is expanded to the full size of the window, window title bar is transparent.
+- `force_native: bool = false` *(since 4.3)*: If `true`, native window will be used regardless of parent viewport and project settings.
+- `fullscreen_shortcut_enabled: bool = false` *(since 4.8)*: If `true`, allows the user to toggle fullscreen mode by pressing the shortcut defined in `ProjectSettings.input/ui_toggle_fullscreen` (`Alt + Enter` by default). This is enabled on the main window according to the `ProjectSettings.display/window/size/enable_toggle_fullscreen_shortcut` project setting.
+- `hdr_output_requested: bool = false` *(since 4.7)*: If `true`, requests HDR output for the `Window`, falling back to SDR if not supported, and automatically switching between HDR and SDR as the window moves between screens, screen capabilities change, or system settings are modified. This will internally force `Viewport.use_hdr_2d` to be enabled on the main `Viewport`. All other `SubViewport` of this `Window` must have their `Viewport.use_hdr_2d` property enabled to produce HDR output.
+- `initial_position: int = 0`: Specifies the initial type of position for the `Window`.
+- `keep_title_visible: bool = false` *(since 4.2)*: If `true`, the `Window` width is expanded to keep the title bar text fully visible.
+- `max_size: Vector2i = Vector2i(0, 0)`: If non-zero, the `Window` can't be resized to be bigger than this size.
+- `maximize_disabled: bool = false` *(since 4.5)*: If `true`, the `Window`'s maximize button is disabled.
+- `min_size: Vector2i = Vector2i(0, 0)`: If non-zero, the `Window` can't be resized to be smaller than this size.
+- `minimize_disabled: bool = false` *(since 4.5)*: If `true`, the `Window`'s minimize button is disabled.
+- `mode: int = 0`: Set's the window's current mode.
+- `mouse_passthrough: bool = false`: If `true`, all mouse events will be passed to the underlying window of the same application. See also `mouse_passthrough_polygon`.
+- `mouse_passthrough_polygon: PackedVector2Array = PackedVector2Array()`: Sets a polygonal region of the window which accepts mouse events. Mouse events outside the region will be passed through.
+- `nonclient_area: Rect2i = Rect2i(0, 0, 0, 0)` *(since 4.6)*: If set, defines the window's custom decoration area which will receive mouse input, even if normal input to the window is blocked (such as when it has an exclusive child opened). See also `nonclient_window_input`.
+- `popup_window: bool = false`: If `true`, the `Window` will be considered a popup. Popups are sub-windows that don't show as separate windows in system's window manager's window list and will send close request when anything is clicked outside of them (unless `exclusive` is enabled).
+- `popup_wm_hint: bool = false` *(since 4.5)*: If `true`, the `Window` will signal to the window manager that it is supposed to be an implementation-defined "popup" (usually a floating, borderless, untileable and immovable child window).
+- `position: Vector2i = Vector2i(0, 0)`: The window's position in pixels.
+- `sharp_corners: bool = false` *(since 4.4)*: If `true`, the `Window` will override the OS window style to display sharp corners.
+- `size: Vector2i = Vector2i(100, 100)`: The window's size in pixels. See also `content_scale_size`, which doesn't set the window's physical size but affects how scaling works relative to the current `content_scale_mode`.
+- `theme: Theme`: The `Theme` resource this node and all its `Control` and `Window` children use. If a child node has its own `Theme` resource set, theme items are merged with child's definitions having higher priority.
+- `theme_type_variation: StringName = &""`: The name of a theme type variation used by this `Window` to look up its own theme items. See `Control.theme_type_variation` for more details.
+- `title: String = ""`: The window's title. If the `Window` is native, title styles set in `Theme` will have no effect. If empty, some dialogs may use a default title.
+- `transient: bool = false`: If `true`, the `Window` is transient, i.e. it's considered a child of another `Window`. The transient window will be destroyed with its transient parent and will return focus to their parent when closed. The transient window is displayed on top of a non-exclusive full-screen parent window. Transient windows can't enter full-screen mode.
+- `transient_to_focused: bool = false` *(since 4.3)*: If `true`, and the `Window` is `transient`, this window will (at the time of becoming visible) become transient to the currently focused window instead of the immediate parent window in the hierarchy. Note that the transient parent is assigned at the time this window becomes visible, so changing it afterwards has no effect until re-shown.
+- `transparent: bool = false`: If `true`, the `Window`'s background can be transparent. This is best used with embedded windows.
+- `unfocusable: bool = false`: If `true`, the `Window` can't be focused nor interacted with. It can still be visible.
+- `unresizable: bool = false`: If `true`, the window can't be resized.
+- `visible: bool = true`: If `true`, the window is visible.
+- `wrap_controls: bool = false`: If `true`, the window's size will automatically update when a child node is added or removed, ignoring `min_size` if the new size is bigger.
+
+## Methods
+
+- `_get_contents_minimum_size() -> Vector2 virtual const` *(since 4.2)*: Virtual method to be implemented by the user. Overrides the value returned by `get_contents_minimum_size`.
+- `add_theme_color_override(name: StringName, color: Color) -> void`: Creates a local override for a theme `Color` with the specified `name`. Local overrides always take precedence when fetching theme items for the control. An override can be removed with `remove_theme_color_override`.
+- `add_theme_constant_override(name: StringName, constant: int) -> void`: Creates a local override for a theme constant with the specified `name`. Local overrides always take precedence when fetching theme items for the control. An override can be removed with `remove_theme_constant_override`.
+- `add_theme_font_override(name: StringName, font: Font) -> void`: Creates a local override for a theme `Font` with the specified `name`. Local overrides always take precedence when fetching theme items for the control. An override can be removed with `remove_theme_font_override`.
+- `add_theme_font_size_override(name: StringName, font_size: int) -> void`: Creates a local override for a theme font size with the specified `name`. Local overrides always take precedence when fetching theme items for the control. An override can be removed with `remove_theme_font_size_override`.
+- `add_theme_icon_override(name: StringName, texture: Texture2D) -> void`: Creates a local override for a theme icon with the specified `name`. Local overrides always take precedence when fetching theme items for the control. An override can be removed with `remove_theme_icon_override`.
+- `add_theme_sound_override(name: StringName, sound: AudioStream) -> void` *(since 4.8)*: Creates a local override for a theme sound with the specified `name`. Local overrides always take precedence when fetching theme items for the control. An override can be removed with `remove_theme_sound_override`.
+- `add_theme_stylebox_override(name: StringName, stylebox: StyleBox) -> void`: Creates a local override for a theme `StyleBox` with the specified `name`. Local overrides always take precedence when fetching theme items for the control. An override can be removed with `remove_theme_stylebox_override`.
+- `begin_bulk_theme_override() -> void`: Prevents `*_theme_*_override` methods from emitting `NOTIFICATION_THEME_CHANGED` until `end_bulk_theme_override` is called.
+- `can_draw() -> bool const`: Returns whether the window is being drawn to the screen.
+- `child_controls_changed() -> void`: Requests an update of the `Window` size to fit underlying `Control` nodes.
+- `end_bulk_theme_override() -> void`: Ends a bulk theme override update. See `begin_bulk_theme_override`.
+- `get_contents_minimum_size() -> Vector2 const`: Returns the combined minimum size from the child `Control` nodes of the window. Use `child_controls_changed` to update it when child nodes have changed.
+- `get_flag(flag: int) -> bool const`: Returns `true` if the `flag` is set.
+- `get_focused_window() -> Window static` *(since 4.5)*: Returns the focused window.
+- `get_layout_direction() -> int const`: Returns layout direction and text writing direction.
+- `get_output_max_linear_value() -> float const` *(since 4.7)*: Returns the maximum value for linear color components that can be displayed in this window, regardless of SDR or HDR output. Returns `1.0` if HDR is not enabled or not supported. The `output_max_linear_value_changed` signal will be emitted whenever this value changes.
+- `get_position_with_decorations() -> Vector2i const`: Returns the window's position including its border.
+- `get_size_with_decorations() -> Vector2i const`: Returns the window's size including its border.
+- `get_theme_color(name: StringName, theme_type: StringName = &"") -> Color const`: Returns a `Color` from the first matching `Theme` in the tree if that `Theme` has a color item with the specified `name` and `theme_type`.
+- `get_theme_constant(name: StringName, theme_type: StringName = &"") -> int const`: Returns a constant from the first matching `Theme` in the tree if that `Theme` has a constant item with the specified `name` and `theme_type`.
+- `get_theme_default_base_scale() -> float const`: Returns the default base scale value from the first matching `Theme` in the tree if that `Theme` has a valid `Theme.default_base_scale` value.
+- `get_theme_default_font() -> Font const`: Returns the default font from the first matching `Theme` in the tree if that `Theme` has a valid `Theme.default_font` value.
+- `get_theme_default_font_size() -> int const`: Returns the default font size value from the first matching `Theme` in the tree if that `Theme` has a valid `Theme.default_font_size` value.
+- `get_theme_font(name: StringName, theme_type: StringName = &"") -> Font const`: Returns a `Font` from the first matching `Theme` in the tree if that `Theme` has a font item with the specified `name` and `theme_type`.
+- `get_theme_font_size(name: StringName, theme_type: StringName = &"") -> int const`: Returns a font size from the first matching `Theme` in the tree if that `Theme` has a font size item with the specified `name` and `theme_type`.
+- `get_theme_icon(name: StringName, theme_type: StringName = &"") -> Texture2D const`: Returns an icon from the first matching `Theme` in the tree if that `Theme` has an icon item with the specified `name` and `theme_type`.
+- `get_theme_sound(name: StringName, theme_type: StringName = &"") -> AudioStream const` *(since 4.8)*: Returns a sound from the first matching `Theme` in the tree if that `Theme` has a sound item with the specified `name` and `theme_type`.
+- `get_theme_stylebox(name: StringName, theme_type: StringName = &"") -> StyleBox const`: Returns a `StyleBox` from the first matching `Theme` in the tree if that `Theme` has a stylebox item with the specified `name` and `theme_type`.
+- `get_window_id() -> int const` *(since 4.1)*: Returns the ID of the window.
+- `grab_focus() -> void`: Causes the window to grab focus, allowing it to receive user input.
+- `has_focus() -> bool const`: Returns `true` if the window is focused.
+- `has_theme_color(name: StringName, theme_type: StringName = &"") -> bool const`: Returns `true` if there is a matching `Theme` in the tree that has a color item with the specified `name` and `theme_type`.
+- `has_theme_color_override(name: StringName) -> bool const`: Returns `true` if there is a local override for a theme `Color` with the specified `name` in this `Control` node.
+- `has_theme_constant(name: StringName, theme_type: StringName = &"") -> bool const`: Returns `true` if there is a matching `Theme` in the tree that has a constant item with the specified `name` and `theme_type`.
+- `has_theme_constant_override(name: StringName) -> bool const`: Returns `true` if there is a local override for a theme constant with the specified `name` in this `Control` node.
+- `has_theme_font(name: StringName, theme_type: StringName = &"") -> bool const`: Returns `true` if there is a matching `Theme` in the tree that has a font item with the specified `name` and `theme_type`.
+- `has_theme_font_override(name: StringName) -> bool const`: Returns `true` if there is a local override for a theme `Font` with the specified `name` in this `Control` node.
+- `has_theme_font_size(name: StringName, theme_type: StringName = &"") -> bool const`: Returns `true` if there is a matching `Theme` in the tree that has a font size item with the specified `name` and `theme_type`.
+- `has_theme_font_size_override(name: StringName) -> bool const`: Returns `true` if there is a local override for a theme font size with the specified `name` in this `Control` node.
+- `has_theme_icon(name: StringName, theme_type: StringName = &"") -> bool const`: Returns `true` if there is a matching `Theme` in the tree that has an icon item with the specified `name` and `theme_type`.
+- `has_theme_icon_override(name: StringName) -> bool const`: Returns `true` if there is a local override for a theme icon with the specified `name` in this `Control` node.
+- `has_theme_sound(name: StringName, theme_type: StringName = &"") -> bool const` *(since 4.8)*: Returns `true` if there is a matching `Theme` in the tree that has a sound item with the specified `name` and `theme_type`.
+- `has_theme_sound_override(name: StringName) -> bool const` *(since 4.8)*: Returns `true` if there is a local override for a theme sound with the specified `name` in this `Control` node.
+- `has_theme_stylebox(name: StringName, theme_type: StringName = &"") -> bool const`: Returns `true` if there is a matching `Theme` in the tree that has a stylebox item with the specified `name` and `theme_type`.
+- `has_theme_stylebox_override(name: StringName) -> bool const`: Returns `true` if there is a local override for a theme `StyleBox` with the specified `name` in this `Control` node.
+- `hide() -> void`: Hides the window. This is not the same as minimized state. Hidden window can't be interacted with and needs to be made visible with `show`.
+- `is_embedded() -> bool const`: Returns `true` if the window is currently embedded in another window.
+- `is_layout_rtl() -> bool const`: Returns `true` if the layout is right-to-left.
+- `is_maximize_allowed() -> bool const`: Returns `true` if the window can be maximized (the maximize button is enabled).
+- `is_using_font_oversampling() -> bool const`: Returns `true` if font oversampling is enabled. See `set_use_font_oversampling`.
+- `move_to_center() -> void` *(since 4.2)*: Centers the window in the current screen. If the window is embedded, it is centered in the embedder `Viewport` instead.
+- `move_to_foreground() -> void` **deprecated** Use `Window.grab_focus` instead.: Causes the window to grab focus, allowing it to receive user input.
+- `popup(rect: Rect2i = Rect2i(0, 0, 0, 0)) -> void`: Shows the `Window` and makes it transient (see `transient`). If `rect` is provided, it will be set as the `Window`'s size. Fails if called on the main window.
+- `popup_centered(minsize: Vector2i = Vector2i(0, 0)) -> void`: Popups the `Window` at the center of the current screen, with optionally given minimum size. If the `Window` is embedded, it will be centered in the parent `Viewport` instead.
+- `popup_centered_clamped(minsize: Vector2i = Vector2i(0, 0), fallback_ratio: float = 0.75) -> void`: Popups the `Window` centered inside its parent `Window`. `fallback_ratio` determines the maximum size of the `Window`, in relation to its parent.
+- `popup_centered_ratio(ratio: float = 0.8) -> void`: If `Window` is embedded, popups the `Window` centered inside its embedder and sets its size as a `ratio` of embedder's size.
+- `popup_exclusive(from_node: Node, rect: Rect2i = Rect2i(0, 0, 0, 0)) -> void` *(since 4.1)*: Attempts to parent this dialog to the last exclusive window relative to `from_node`, and then calls `Window.popup` on it. The dialog must have no current parent, otherwise the method fails.
+- `popup_exclusive_centered(from_node: Node, minsize: Vector2i = Vector2i(0, 0)) -> void` *(since 4.1)*: Attempts to parent this dialog to the last exclusive window relative to `from_node`, and then calls `Window.popup_centered` on it. The dialog must have no current parent, otherwise the method fails.
+- `popup_exclusive_centered_clamped(from_node: Node, minsize: Vector2i = Vector2i(0, 0), fallback_ratio: float = 0.75) -> void` *(since 4.1)*: Attempts to parent this dialog to the last exclusive window relative to `from_node`, and then calls `Window.popup_centered_clamped` on it. The dialog must have no current parent, otherwise the method fails.
+- `popup_exclusive_centered_ratio(from_node: Node, ratio: float = 0.8) -> void` *(since 4.1)*: Attempts to parent this dialog to the last exclusive window relative to `from_node`, and then calls `Window.popup_centered_ratio` on it. The dialog must have no current parent, otherwise the method fails.
+- `popup_exclusive_on_parent(from_node: Node, parent_rect: Rect2i) -> void` *(since 4.1)*: Attempts to parent this dialog to the last exclusive window relative to `from_node`, and then calls `Window.popup_on_parent` on it. The dialog must have no current parent, otherwise the method fails.
+- `popup_on_parent(parent_rect: Rect2i) -> void`: Popups the `Window` with a position shifted by parent `Window`'s position. If the `Window` is embedded, has the same effect as `popup`.
+- `remove_theme_color_override(name: StringName) -> void`: Removes a local override for a theme `Color` with the specified `name` previously added by `add_theme_color_override` or via the Inspector dock.
+- `remove_theme_constant_override(name: StringName) -> void`: Removes a local override for a theme constant with the specified `name` previously added by `add_theme_constant_override` or via the Inspector dock.
+- `remove_theme_font_override(name: StringName) -> void`: Removes a local override for a theme `Font` with the specified `name` previously added by `add_theme_font_override` or via the Inspector dock.
+- `remove_theme_font_size_override(name: StringName) -> void`: Removes a local override for a theme font size with the specified `name` previously added by `add_theme_font_size_override` or via the Inspector dock.
+- `remove_theme_icon_override(name: StringName) -> void`: Removes a local override for a theme icon with the specified `name` previously added by `add_theme_icon_override` or via the Inspector dock.
+- `remove_theme_sound_override(name: StringName) -> void` *(since 4.8)*: Removes a local override for a theme sound with the specified `name` previously added by `add_theme_sound_override` or via the Inspector dock.
+- `remove_theme_stylebox_override(name: StringName) -> void`: Removes a local override for a theme `StyleBox` with the specified `name` previously added by `add_theme_stylebox_override` or via the Inspector dock.
+- `request_attention() -> void`: Tells the OS that the `Window` needs an attention. This makes the window stand out in some way depending on the system, e.g. it might blink on the task bar.
+- `reset_size() -> void`: Resets the size to the minimum size, which is the max of `min_size` and (if `wrap_controls` is enabled) `get_contents_minimum_size`. This is equivalent to calling `set_size(Vector2i())` (or any size below the minimum).
+- `set_flag(flag: int, enabled: bool) -> void`: Sets a specified window flag.
+- `set_ime_active(active: bool) -> void`: If `active` is `true`, enables system's native IME (Input Method Editor).
+- `set_ime_position(position: Vector2i) -> void`: Moves IME to the given position.
+- `set_ime_rect(rect: Rect2i) -> void` *(since 4.8)*: Sets a rectangle which should not be obstructed by the `Input Method Editor` popup.
+- `set_layout_direction(direction: int) -> void`: Sets layout direction and text writing direction. Right-to-left layouts are necessary for certain languages (e.g. Arabic and Hebrew).
+- `set_taskbar_progress_state(state: int) -> void` *(since 4.7)*: Sets the type and state of the progress bar on the taskbar/dock icon of the `Window`. See `DisplayServer.ProgressState` for possible values and how each mode behaves.
+- `set_taskbar_progress_value(value: float) -> void` *(since 4.7)*: Creates a progress bar on the taskbar/dock icon of the `Window` if it does not exist, sets the progress of the icon.
+- `set_unparent_when_invisible(unparent: bool) -> void` *(since 4.1)*: If `unparent` is `true`, the window is automatically unparented when going invisible.
+- `set_use_font_oversampling(enable: bool) -> void`: Enables font oversampling. This makes fonts look better when they are scaled up.
+- `show() -> void`: Makes the `Window` appear. This enables interactions with the `Window` and doesn't change any of its property other than visibility (unlike e.g. `popup`).
+- `start_drag() -> void` *(since 4.4)*: Starts an interactive drag operation on the window, using the current mouse position. Call this method when handling a mouse button being pressed to simulate a pressed event on the window's title bar. Using this method allows the window to participate in space switching, tiling, and other system features.
+- `start_resize(edge: int) -> void` *(since 4.4)*: Starts an interactive resize operation on the window, using the current mouse position. Call this method when handling a mouse button being pressed to simulate a pressed event on the window's edge.
+
+## Signals
+
+- `about_to_popup()`: Emitted right after `popup` call, before the `Window` appears or does anything.
+- `close_requested()`: Emitted when the `Window`'s close button is pressed or when `popup_window` is enabled and user clicks outside the window.
+- `dpi_changed()`: Emitted when the `Window`'s DPI changes as a result of OS-level changes (e.g. moving the window from a Retina display to a lower resolution one).
+- `files_dropped(files: PackedStringArray)`: Emitted when files are dragged from the OS file manager and dropped in the game window. The argument is a list of file paths.
+- `focus_entered()`: Emitted when the `Window` gains focus.
+- `focus_exited()`: Emitted when the `Window` loses its focus.
+- `go_back_requested()`: Emitted when a go back request is sent (e.g. pressing the "Back" button on Android), right after `Node.NOTIFICATION_WM_GO_BACK_REQUEST`.
+- `mouse_entered()`: Emitted when the mouse cursor enters the `Window`'s visible area, that is not occluded behind other `Control`s or windows, provided its `Viewport.gui_disable_input` is `false` and regardless if it's currently focused or not.
+- `mouse_exited()`: Emitted when the mouse cursor leaves the `Window`'s visible area, that is not occluded behind other `Control`s or windows, provided its `Viewport.gui_disable_input` is `false` and regardless if it's currently focused or not.
+- `nonclient_window_input(event: InputEvent)` *(since 4.6)*: Emitted when the mouse event is received by the custom decoration area defined by `nonclient_area`, and normal input to the window is blocked (such as when it has an exclusive child opened). `event`'s position is in the embedder's coordinate system.
+- `output_max_linear_value_changed(output_max_linear_value: float)` *(since 4.7)*: Emitted when the output max linear value returned by `Window.get_output_max_linear_value` has changed. This occurs when HDR output is enabled or disabled and when any HDR output luminance values of the window have changed, such as when the player adjusts their screen brightness setting or moves the window to a different screen. `output_max_linear_value` is the new value.
+- `theme_changed()`: Emitted when the `NOTIFICATION_THEME_CHANGED` notification is sent.
+- `title_changed()` *(since 4.4)*: Emitted when window title bar text is changed.
+- `titlebar_changed()`: Emitted when window title bar decorations are changed, e.g. macOS window enter/exit full screen mode, or extend-to-title flag is changed.
+- `visibility_changed()`: Emitted when `Window` is made visible or disappears.
+- `window_input(event: InputEvent)`: Emitted when the `Window` is currently focused and receives any input, passing the received event as an argument. The event's position, if present, is in the embedder's coordinate system.
+
+## Constants
+
+- `NOTIFICATION_VISIBILITY_CHANGED = 30`: Emitted when `Window`'s visibility changes, right before `visibility_changed`.
+- `NOTIFICATION_THEME_CHANGED = 32`: Sent when the node needs to refresh its theme items. This happens in one of the following cases:
+- `MODE_WINDOWED = 0 [Mode]`: Windowed mode, i.e. `Window` doesn't occupy the whole screen (unless set to the size of the screen).
+- `MODE_MINIMIZED = 1 [Mode]`: Minimized window mode, i.e. `Window` is not visible and available on window manager's window list. Normally happens when the minimize button is pressed.
+- `MODE_MAXIMIZED = 2 [Mode]`: Maximized window mode, i.e. `Window` will occupy whole screen area except task bar and still display its borders. Normally happens when the maximize button is pressed.
+- `MODE_FULLSCREEN = 3 [Mode]`: Full screen mode with full multi-window support.
+- `MODE_EXCLUSIVE_FULLSCREEN = 4 [Mode]`: A single window full screen mode. This mode has less overhead, but only one window can be open on a given screen at a time (opening a child window or application switching will trigger a full screen transition).
+- `FLAG_RESIZE_DISABLED = 0 [Flags]`: The window can't be resized by dragging its resize grip. It's still possible to resize the window using `size`. This flag is ignored for full screen windows. Set with `unresizable`.
+- `FLAG_BORDERLESS = 1 [Flags]`: The window do not have native title bar and other decorations. This flag is ignored for full-screen windows. Set with `borderless`.
+- `FLAG_ALWAYS_ON_TOP = 2 [Flags]`: The window is floating on top of all other windows. This flag is ignored for full-screen windows. Set with `always_on_top`.
+- `FLAG_TRANSPARENT = 3 [Flags]`: The window background can be transparent. Set with `transparent`.
+- `FLAG_NO_FOCUS = 4 [Flags]`: The window can't be focused. No-focus window will ignore all input, except mouse clicks. Set with `unfocusable`.
+- `FLAG_POPUP = 5 [Flags]`: Window is part of menu or `OptionButton` dropdown. This flag can't be changed when the window is visible. An active popup window will exclusively receive all input, without stealing focus from its parent. Popup windows are automatically closed when uses click outside it, or when an application is switched. Popup window must have transient parent set (see `transient`).
+- `FLAG_EXTEND_TO_TITLE = 6 [Flags]`: Window content is expanded to the full size of the window. Unlike borderless window, the frame is left intact and can be used to resize the window, title bar is transparent, but have minimize/maximize/close buttons. Set with `extend_to_title`.
+- `FLAG_MOUSE_PASSTHROUGH = 7 [Flags]`: All mouse events are passed to the underlying window of the same application.
+- `FLAG_SHARP_CORNERS = 8 [Flags]` *(since 4.4)*: Window style is overridden, forcing sharp corners.
+- `FLAG_EXCLUDE_FROM_CAPTURE = 9 [Flags]` *(since 4.4)*: Windows is excluded from screenshots taken by `DisplayServer.screen_get_image`, `DisplayServer.screen_get_image_rect`, and `DisplayServer.screen_get_pixel`.
+- `FLAG_POPUP_WM_HINT = 10 [Flags]` *(since 4.5)*: Signals the window manager that this window is supposed to be an implementation-defined "popup" (usually a floating, borderless, untileable and immovable child window).
+- `FLAG_MINIMIZE_DISABLED = 11 [Flags]` *(since 4.5)*: Window minimize button is disabled.
+- `FLAG_MAXIMIZE_DISABLED = 12 [Flags]` *(since 4.5)*: Window maximize button is disabled.
+- `FLAG_MAX = 13 [Flags]`: Max value of the `Flags`.
+- `CONTENT_SCALE_MODE_DISABLED = 0 [ContentScaleMode]`: The content will not be scaled to match the `Window`'s size (`content_scale_size` is ignored).
+- `CONTENT_SCALE_MODE_CANVAS_ITEMS = 1 [ContentScaleMode]`: The content will be rendered at the target size. This is more performance-expensive than `CONTENT_SCALE_MODE_VIEWPORT`, but provides better results.
+- `CONTENT_SCALE_MODE_VIEWPORT = 2 [ContentScaleMode]`: The content will be rendered at the base size and then scaled to the target size. More performant than `CONTENT_SCALE_MODE_CANVAS_ITEMS`, but results in pixelated image.
+- `CONTENT_SCALE_ASPECT_IGNORE = 0 [ContentScaleAspect]`: The aspect will be ignored. Scaling will simply stretch the content to fit the target size.
+- `CONTENT_SCALE_ASPECT_KEEP = 1 [ContentScaleAspect]`: The content's aspect will be preserved. If the target size has different aspect from the base one, the image will be centered and black bars will appear on left and right sides.
+- `CONTENT_SCALE_ASPECT_KEEP_WIDTH = 2 [ContentScaleAspect]`: The content can be expanded vertically. Scaling horizontally will result in keeping the width ratio and then black bars on left and right sides.
+- `CONTENT_SCALE_ASPECT_KEEP_HEIGHT = 3 [ContentScaleAspect]`: The content can be expanded horizontally. Scaling vertically will result in keeping the height ratio and then black bars on top and bottom sides.
+- `CONTENT_SCALE_ASPECT_EXPAND = 4 [ContentScaleAspect]`: The content's aspect will be preserved. If the target size has different aspect from the base one, the content will stay in the top-left corner and add an extra visible area in the stretched space.
+- `CONTENT_SCALE_STRETCH_FRACTIONAL = 0 [ContentScaleStretch]` *(since 4.2)*: The content will be stretched according to a fractional factor. This fills all the space available in the window, but allows "pixel wobble" to occur due to uneven pixel scaling.
+- `CONTENT_SCALE_STRETCH_INTEGER = 1 [ContentScaleStretch]` *(since 4.2)*: The content will be stretched only according to an integer factor, preserving sharp pixels. This may leave a black background visible on the window's edges depending on the window size.
+- `LAYOUT_DIRECTION_INHERITED = 0 [LayoutDirection]`: Automatic layout direction, determined from the parent window layout direction.
+- `LAYOUT_DIRECTION_APPLICATION_LOCALE = 1 [LayoutDirection]` *(since 4.4)*: Automatic layout direction, determined from the current locale.
+- `LAYOUT_DIRECTION_LTR = 2 [LayoutDirection]`: Left-to-right layout direction.
+- `LAYOUT_DIRECTION_RTL = 3 [LayoutDirection]`: Right-to-left layout direction.
+- `LAYOUT_DIRECTION_SYSTEM_LOCALE = 4 [LayoutDirection]` *(since 4.4)*: Automatic layout direction, determined from the system locale.
+- `LAYOUT_DIRECTION_MAX = 5 [LayoutDirection]` *(since 4.4)*: Represents the size of the `LayoutDirection` enum.
+- `LAYOUT_DIRECTION_LOCALE = 1 [LayoutDirection]` **deprecated** Use `LAYOUT_DIRECTION_APPLICATION_LOCALE` instead.
+- `WINDOW_INITIAL_POSITION_ABSOLUTE = 0 [WindowInitialPosition]`: Initial window position is determined by `position`.
+- `WINDOW_INITIAL_POSITION_CENTER_PRIMARY_SCREEN = 1 [WindowInitialPosition]`: Initial window position is the center of the primary screen.
+- `WINDOW_INITIAL_POSITION_CENTER_MAIN_WINDOW_SCREEN = 2 [WindowInitialPosition]`: Initial window position is the center of the main window screen.
+- `WINDOW_INITIAL_POSITION_CENTER_OTHER_SCREEN = 3 [WindowInitialPosition]`: Initial window position is the center of `current_screen` screen.
+- `WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_MOUSE_FOCUS = 4 [WindowInitialPosition]` *(since 4.1)*: Initial window position is the center of the screen containing the mouse pointer.
+- `WINDOW_INITIAL_POSITION_CENTER_SCREEN_WITH_KEYBOARD_FOCUS = 5 [WindowInitialPosition]` *(since 4.1)*: Initial window position is the center of the screen containing the window with the keyboard focus.

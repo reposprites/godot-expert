@@ -1,0 +1,183 @@
+# AccessibilityServer (Godot 4.8)
+
+Inherits: `Object`
+New in 4.7
+
+A server interface for screen reader support.
+
+## Methods
+
+- `create_element(window_id: int, role: int) -> RID`: Creates a new, empty accessibility element resource.
+- `create_sub_element(parent_rid: RID, role: int, insert_pos: int = -1) -> RID`: Creates a new, empty accessibility sub-element resource. Sub-elements can be used to provide accessibility information for objects which are not `Node`s, such as list items, table cells, or menu items. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the `free_element` method.
+- `create_sub_text_edit_elements(parent_rid: RID, shaped_text: RID, min_height: float, insert_pos: int = -1, is_last_line: bool = false) -> RID`: Creates a new, empty accessibility sub-element from the shaped text buffer. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the `free_element` method.
+- `element_get_meta(id: RID) -> Variant const`: Returns the metadata of the accessibility element `id`.
+- `element_set_meta(id: RID, meta: Variant) -> void`: Sets the metadata of the accessibility element `id` to `meta`.
+- `free_element(id: RID) -> void`: Frees the accessibility element `id` created by `create_element`, `create_sub_element`, or `create_sub_text_edit_elements`.
+- `get_window_root(window_id: int) -> RID const`: Returns the main accessibility element of the OS native window.
+- `has_element(id: RID) -> bool const`: Returns `true` if `id` is a valid accessibility element.
+- `is_supported() -> bool const`: Returns `true` if screen reader is support by this implementation.
+- `set_window_focused(window_id: int, focused: bool) -> void`: Sets the window focused state for assistive apps.
+- `set_window_rect(window_id: int, rect_out: Rect2, rect_in: Rect2) -> void`: Sets window outer (with decorations) and inner (without decorations) bounds for assistive apps.
+- `update_add_action(id: RID, action: int, callable: Callable) -> void`: Adds a callback for the accessibility action (action which can be performed by using a special screen reader command or buttons on the Braille display), and marks this action as supported. The action callback receives one `Variant` argument, which value depends on action type.
+- `update_add_child(id: RID, child_id: RID) -> void`: Adds a child accessibility element.
+- `update_add_custom_action(id: RID, action_id: int, action_description: String) -> void`: Adds support for a custom accessibility action. `action_id` is passed as an argument to the callback of `ACTION_CUSTOM` action.
+- `update_add_related_controls(id: RID, related_id: RID) -> void`: Adds an element that is controlled by this element.
+- `update_add_related_described_by(id: RID, related_id: RID) -> void`: Adds an element that describes this element.
+- `update_add_related_details(id: RID, related_id: RID) -> void`: Adds an element that details this element.
+- `update_add_related_flow_to(id: RID, related_id: RID) -> void`: Adds an element that this element flow into.
+- `update_add_related_labeled_by(id: RID, related_id: RID) -> void`: Adds an element that labels this element.
+- `update_add_related_radio_group(id: RID, related_id: RID) -> void`: Adds an element that is part of the same radio group.
+- `update_set_active_descendant(id: RID, other_id: RID) -> void`: Adds an element that is an active descendant of this element.
+- `update_set_background_color(id: RID, color: Color) -> void`: Sets element background color.
+- `update_set_bounds(id: RID, rect: Rect2) -> void`: Sets element bounding box, relative to the node position.
+- `update_set_braille_label(id: RID, name: String) -> void`: Sets element accessibility label for Braille display.
+- `update_set_braille_role_description(id: RID, description: String) -> void`: Sets element accessibility role description for Braille display.
+- `update_set_checked(id: RID, checekd: bool) -> void`: Sets element checked state.
+- `update_set_classname(id: RID, classname: String) -> void`: Sets element class name.
+- `update_set_color_value(id: RID, color: Color) -> void`: Sets element color value.
+- `update_set_description(id: RID, description: String) -> void`: Sets element accessibility description.
+- `update_set_error_message(id: RID, other_id: RID) -> void`: Sets an element which contains an error message for this element.
+- `update_set_extra_info(id: RID, name: String) -> void`: Sets element accessibility extra information added to the element name.
+- `update_set_flag(id: RID, flag: int, value: bool) -> void`: Sets element flag.
+- `update_set_focus(id: RID) -> void`: Sets currently focused element.
+- `update_set_foreground_color(id: RID, color: Color) -> void`: Sets element foreground color.
+- `update_set_in_page_link_target(id: RID, other_id: RID) -> void`: Sets target element for the link.
+- `update_set_language(id: RID, language: String) -> void`: Sets element text language.
+- `update_set_list_item_count(id: RID, size: int) -> void`: Sets number of items in the list.
+- `update_set_list_item_expanded(id: RID, expanded: bool) -> void`: Sets list/tree item expanded status.
+- `update_set_list_item_index(id: RID, index: int) -> void`: Sets the position of the element in the list.
+- `update_set_list_item_level(id: RID, level: int) -> void`: Sets the hierarchical level of the element in the list.
+- `update_set_list_item_selected(id: RID, selected: bool) -> void`: Sets list/tree item selected status.
+- `update_set_list_orientation(id: RID, vertical: bool) -> void`: Sets the orientation of the list elements.
+- `update_set_live(id: RID, live: int) -> void`: Sets the priority of the live region updates.
+- `update_set_member_of(id: RID, group_id: RID) -> void`: Sets the element to be a member of the group.
+- `update_set_name(id: RID, name: String) -> void`: Sets element accessibility name.
+- `update_set_next_on_line(id: RID, other_id: RID) -> void`: Sets next element on the line.
+- `update_set_num_jump(id: RID, jump: float) -> void`: Sets numeric value jump.
+- `update_set_num_range(id: RID, min: float, max: float) -> void`: Sets numeric value range.
+- `update_set_num_step(id: RID, step: float) -> void`: Sets numeric value step.
+- `update_set_num_value(id: RID, position: float) -> void`: Sets numeric value.
+- `update_set_placeholder(id: RID, placeholder: String) -> void`: Sets placeholder text.
+- `update_set_popup_type(id: RID, popup: int) -> void`: Sets popup type for popup buttons.
+- `update_set_previous_on_line(id: RID, other_id: RID) -> void`: Sets previous element on the line.
+- `update_set_role(id: RID, role: int) -> void`: Sets element accessibility role.
+- `update_set_role_description(id: RID, description: String) -> void`: Sets element accessibility role description text.
+- `update_set_scroll_x(id: RID, position: float) -> void`: Sets scroll bar x position.
+- `update_set_scroll_x_range(id: RID, min: float, max: float) -> void`: Sets scroll bar x range.
+- `update_set_scroll_y(id: RID, position: float) -> void`: Sets scroll bar y position.
+- `update_set_scroll_y_range(id: RID, min: float, max: float) -> void`: Sets scroll bar y range.
+- `update_set_shortcut(id: RID, shortcut: String) -> void`: Sets the list of keyboard shortcuts used by element.
+- `update_set_state_description(id: RID, description: String) -> void`: Sets human-readable description of the current checked state.
+- `update_set_table_cell_position(id: RID, row_index: int, column_index: int) -> void`: Sets cell position in the table.
+- `update_set_table_cell_span(id: RID, row_span: int, column_span: int) -> void`: Sets cell row/column span.
+- `update_set_table_column_count(id: RID, count: int) -> void`: Sets number of columns in the table.
+- `update_set_table_column_index(id: RID, index: int) -> void`: Sets position of the column.
+- `update_set_table_row_count(id: RID, count: int) -> void`: Sets number of rows in the table.
+- `update_set_table_row_index(id: RID, index: int) -> void`: Sets position of the row in the table.
+- `update_set_text_align(id: RID, align: int) -> void`: Sets element text alignment.
+- `update_set_text_decorations(id: RID, underline: bool, strikethrough: bool, overline: bool, color: Color = Color(0, 0, 0, 1)) -> void`: Sets text underline/overline/strikethrough.
+- `update_set_text_orientation(id: RID, vertical: bool) -> void`: Sets text orientation.
+- `update_set_text_selection(id: RID, text_start_id: RID, start_char: int, text_end_id: RID, end_char: int) -> void`: Sets text selection to the text field. `text_start_id` and `text_end_id` should be elements created by `create_sub_text_edit_elements`. Character offsets are relative to the corresponding element.
+- `update_set_tooltip(id: RID, tooltip: String) -> void`: Sets tooltip text.
+- `update_set_transform(id: RID, transform: Transform2D) -> void`: Sets element 2D transform.
+- `update_set_url(id: RID, url: String) -> void`: Sets link URL.
+- `update_set_value(id: RID, value: String) -> void`: Sets element text value.
+
+## Constants
+
+- `ROLE_UNKNOWN = 0 [AccessibilityRole]`: Unknown or custom role.
+- `ROLE_DEFAULT_BUTTON = 1 [AccessibilityRole]`: Default dialog button element.
+- `ROLE_AUDIO = 2 [AccessibilityRole]`: Audio player element.
+- `ROLE_VIDEO = 3 [AccessibilityRole]`: Video player element.
+- `ROLE_STATIC_TEXT = 4 [AccessibilityRole]`: Non-editable text label.
+- `ROLE_CONTAINER = 5 [AccessibilityRole]`: Container element. Elements with this role are used for internal structure and ignored by screen readers.
+- `ROLE_PANEL = 6 [AccessibilityRole]`: Panel container element.
+- `ROLE_BUTTON = 7 [AccessibilityRole]`: Button element.
+- `ROLE_LINK = 8 [AccessibilityRole]`: Link element.
+- `ROLE_CHECK_BOX = 9 [AccessibilityRole]`: Check box element.
+- `ROLE_RADIO_BUTTON = 10 [AccessibilityRole]`: Radio button element.
+- `ROLE_CHECK_BUTTON = 11 [AccessibilityRole]`: Check button element.
+- `ROLE_SCROLL_BAR = 12 [AccessibilityRole]`: Scroll bar element.
+- `ROLE_SCROLL_VIEW = 13 [AccessibilityRole]`: Scroll container element.
+- `ROLE_SPLITTER = 14 [AccessibilityRole]`: Container splitter handle element.
+- `ROLE_SLIDER = 15 [AccessibilityRole]`: Slider element.
+- `ROLE_SPIN_BUTTON = 16 [AccessibilityRole]`: Spin box element.
+- `ROLE_PROGRESS_INDICATOR = 17 [AccessibilityRole]`: Progress indicator element.
+- `ROLE_TEXT_FIELD = 18 [AccessibilityRole]`: Editable text field element.
+- `ROLE_MULTILINE_TEXT_FIELD = 19 [AccessibilityRole]`: Multiline editable text field element.
+- `ROLE_COLOR_PICKER = 20 [AccessibilityRole]`: Color picker element.
+- `ROLE_TABLE = 21 [AccessibilityRole]`: Table element.
+- `ROLE_CELL = 22 [AccessibilityRole]`: Table/tree cell element.
+- `ROLE_ROW = 23 [AccessibilityRole]`: Table/tree row element.
+- `ROLE_ROW_GROUP = 24 [AccessibilityRole]`: Table/tree row group element.
+- `ROLE_ROW_HEADER = 25 [AccessibilityRole]`: Table/tree row header element.
+- `ROLE_COLUMN_HEADER = 26 [AccessibilityRole]`: Table/tree column header element.
+- `ROLE_TREE = 27 [AccessibilityRole]`: Tree view element.
+- `ROLE_TREE_ITEM = 28 [AccessibilityRole]`: Tree view item element.
+- `ROLE_LIST = 29 [AccessibilityRole]`: List element.
+- `ROLE_LIST_ITEM = 30 [AccessibilityRole]`: List item element.
+- `ROLE_LIST_BOX = 31 [AccessibilityRole]`: List view element.
+- `ROLE_LIST_BOX_OPTION = 32 [AccessibilityRole]`: List view item element.
+- `ROLE_TAB_BAR = 33 [AccessibilityRole]`: Tab bar element.
+- `ROLE_TAB = 34 [AccessibilityRole]`: Tab bar item element.
+- `ROLE_TAB_PANEL = 35 [AccessibilityRole]`: Tab panel element.
+- `ROLE_MENU_BAR = 36 [AccessibilityRole]`: Menu bar element.
+- `ROLE_MENU = 37 [AccessibilityRole]`: Popup menu element.
+- `ROLE_MENU_ITEM = 38 [AccessibilityRole]`: Popup menu item element.
+- `ROLE_MENU_ITEM_CHECK_BOX = 39 [AccessibilityRole]`: Popup menu check button item element.
+- `ROLE_MENU_ITEM_RADIO = 40 [AccessibilityRole]`: Popup menu radio button item element.
+- `ROLE_IMAGE = 41 [AccessibilityRole]`: Image element.
+- `ROLE_WINDOW = 42 [AccessibilityRole]`: Window element.
+- `ROLE_TITLE_BAR = 43 [AccessibilityRole]`: Embedded window title bar element.
+- `ROLE_DIALOG = 44 [AccessibilityRole]`: Dialog window element.
+- `ROLE_TOOLTIP = 45 [AccessibilityRole]`: Tooltip element.
+- `ROLE_REGION = 46 [AccessibilityRole]`: Region/landmark element. Screen readers can navigate between regions using landmark navigation.
+- `ROLE_TEXT_RUN = 47 [AccessibilityRole]`: Unifor text run.
+- `POPUP_MENU = 0 [AccessibilityPopupType]`: Popup menu.
+- `POPUP_LIST = 1 [AccessibilityPopupType]`: Popup list.
+- `POPUP_TREE = 2 [AccessibilityPopupType]`: Popup tree view.
+- `POPUP_DIALOG = 3 [AccessibilityPopupType]`: Popup dialog.
+- `FLAG_HIDDEN = 0 [AccessibilityFlags]`: Element is hidden for accessibility tools.
+- `FLAG_MULTISELECTABLE = 1 [AccessibilityFlags]`: Element supports multiple item selection.
+- `FLAG_REQUIRED = 2 [AccessibilityFlags]`: Element require user input.
+- `FLAG_VISITED = 3 [AccessibilityFlags]`: Element is a visited link.
+- `FLAG_BUSY = 4 [AccessibilityFlags]`: Element content is not ready (e.g. loading).
+- `FLAG_MODAL = 5 [AccessibilityFlags]`: Element is modal window.
+- `FLAG_TOUCH_PASSTHROUGH = 6 [AccessibilityFlags]`: Element allows touches to be passed through when a screen reader is in touch exploration mode.
+- `FLAG_READONLY = 7 [AccessibilityFlags]`: Element is text field with selectable but read-only text.
+- `FLAG_DISABLED = 8 [AccessibilityFlags]`: Element is disabled.
+- `FLAG_CLIPS_CHILDREN = 9 [AccessibilityFlags]`: Element clips children.
+- `ACTION_CLICK = 0 [AccessibilityAction]`: Single click action, callback argument is not set.
+- `ACTION_FOCUS = 1 [AccessibilityAction]`: Focus action, callback argument is not set.
+- `ACTION_BLUR = 2 [AccessibilityAction]`: Blur action, callback argument is not set.
+- `ACTION_COLLAPSE = 3 [AccessibilityAction]`: Collapse action, callback argument is not set.
+- `ACTION_EXPAND = 4 [AccessibilityAction]`: Expand action, callback argument is not set.
+- `ACTION_DECREMENT = 5 [AccessibilityAction]`: Decrement action, callback argument is not set.
+- `ACTION_INCREMENT = 6 [AccessibilityAction]`: Increment action, callback argument is not set.
+- `ACTION_HIDE_TOOLTIP = 7 [AccessibilityAction]`: Hide tooltip action, callback argument is not set.
+- `ACTION_SHOW_TOOLTIP = 8 [AccessibilityAction]`: Show tooltip action, callback argument is not set.
+- `ACTION_SET_TEXT_SELECTION = 9 [AccessibilityAction]`: Set text selection action, callback argument is set to `Dictionary` with the following keys:
+- `ACTION_REPLACE_SELECTED_TEXT = 10 [AccessibilityAction]`: Replace text action, callback argument is set to `String` with the replacement text.
+- `ACTION_SCROLL_BACKWARD = 11 [AccessibilityAction]`: Scroll backward action, callback argument is not set.
+- `ACTION_SCROLL_DOWN = 12 [AccessibilityAction]`: Scroll down action, callback argument is set to `AccessibilityScrollUnit`.
+- `ACTION_SCROLL_FORWARD = 13 [AccessibilityAction]`: Scroll forward action, callback argument is not set.
+- `ACTION_SCROLL_LEFT = 14 [AccessibilityAction]`: Scroll left action, callback argument is set to `AccessibilityScrollUnit`.
+- `ACTION_SCROLL_RIGHT = 15 [AccessibilityAction]`: Scroll right action, callback argument is set to `AccessibilityScrollUnit`.
+- `ACTION_SCROLL_UP = 16 [AccessibilityAction]`: Scroll up action, callback argument is set to `AccessibilityScrollUnit`.
+- `ACTION_SCROLL_INTO_VIEW = 17 [AccessibilityAction]`: Scroll into view action, callback argument is set to `AccessibilityScrollHint`.
+- `ACTION_SCROLL_TO_POINT = 18 [AccessibilityAction]`: Scroll to point action, callback argument is set to `Vector2` with the relative point coordinates.
+- `ACTION_SET_SCROLL_OFFSET = 19 [AccessibilityAction]`: Set scroll offset action, callback argument is set to `Vector2` with the scroll offset.
+- `ACTION_SET_VALUE = 20 [AccessibilityAction]`: Set value action, callback argument is set to `String` or number with the new value.
+- `ACTION_SHOW_CONTEXT_MENU = 21 [AccessibilityAction]`: Show context menu action, callback argument is not set.
+- `ACTION_CUSTOM = 22 [AccessibilityAction]`: Custom action, callback argument is set to the integer action ID.
+- `LIVE_OFF = 0 [AccessibilityLiveMode]`: Indicates that updates to the live region should not be presented.
+- `LIVE_POLITE = 1 [AccessibilityLiveMode]`: Indicates that updates to the live region should be presented at the next opportunity (for example at the end of speaking the current sentence).
+- `LIVE_ASSERTIVE = 2 [AccessibilityLiveMode]`: Indicates that updates to the live region have the highest priority and should be presented immediately.
+- `SCROLL_UNIT_ITEM = 0 [AccessibilityScrollUnit]`: The amount by which to scroll. A single item of a list, line of text.
+- `SCROLL_UNIT_PAGE = 1 [AccessibilityScrollUnit]`: The amount by which to scroll. A single page.
+- `SCROLL_HINT_TOP_LEFT = 0 [AccessibilityScrollHint]`: A preferred position for the node scrolled into view. Top-left edge of the scroll container.
+- `SCROLL_HINT_BOTTOM_RIGHT = 1 [AccessibilityScrollHint]`: A preferred position for the node scrolled into view. Bottom-right edge of the scroll container.
+- `SCROLL_HINT_TOP_EDGE = 2 [AccessibilityScrollHint]`: A preferred position for the node scrolled into view. Top edge of the scroll container.
+- `SCROLL_HINT_BOTTOM_EDGE = 3 [AccessibilityScrollHint]`: A preferred position for the node scrolled into view. Bottom edge of the scroll container.
+- `SCROLL_HINT_LEFT_EDGE = 4 [AccessibilityScrollHint]`: A preferred position for the node scrolled into view. Left edge of the scroll container.
+- `SCROLL_HINT_RIGHT_EDGE = 5 [AccessibilityScrollHint]`: A preferred position for the node scrolled into view. Right edge of the scroll container.

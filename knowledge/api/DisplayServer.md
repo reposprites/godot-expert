@@ -1,0 +1,556 @@
+# DisplayServer (Godot 4.8)
+
+Inherits: `Object`
+
+A server interface for low-level window management.
+
+## Methods
+
+- `accessibility_create_element(window_id: int, role: int) -> RID` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Creates a new, empty accessibility element resource.
+- `accessibility_create_sub_element(parent_rid: RID, role: int, insert_pos: int = -1) -> RID` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Creates a new, empty accessibility sub-element resource. Sub-elements can be used to provide accessibility information for objects which are not `Node`s, such as list items, table cells, or menu items. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the `accessibility_free_element` method.
+- `accessibility_create_sub_text_edit_elements(parent_rid: RID, shaped_text: RID, min_height: float, insert_pos: int = -1, is_last_line: bool = false) -> RID` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Creates a new, empty accessibility sub-element from the shaped text buffer. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the `accessibility_free_element` method.
+- `accessibility_element_get_meta(id: RID) -> Variant const` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Returns the metadata of the accessibility element `id`.
+- `accessibility_element_set_meta(id: RID, meta: Variant) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets the metadata of the accessibility element `id` to `meta`.
+- `accessibility_free_element(id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Frees the accessibility element `id` created by `accessibility_create_element`, `accessibility_create_sub_element`, or `accessibility_create_sub_text_edit_elements`.
+- `accessibility_get_window_root(window_id: int) -> RID const` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Returns the main accessibility element of the OS native window.
+- `accessibility_has_element(id: RID) -> bool const` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Returns `true` if `id` is a valid accessibility element.
+- `accessibility_screen_reader_active() -> int const` *(since 4.5)*: Returns `1` if a screen reader, Braille display or other assistive app is active, `0` otherwise. Returns `-1` if status is unknown.
+- `accessibility_set_window_focused(window_id: int, focused: bool) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets the window focused state for assistive apps.
+- `accessibility_set_window_rect(window_id: int, rect_out: Rect2, rect_in: Rect2) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets window outer (with decorations) and inner (without decorations) bounds for assistive apps.
+- `accessibility_should_increase_contrast() -> int const` *(since 4.5)*: Returns `1` if a high-contrast user interface theme should be used, `0` otherwise. Returns `-1` if status is unknown.
+- `accessibility_should_reduce_animation() -> int const` *(since 4.5)*: Returns `1` if flashing, blinking, and other moving content that can cause seizures in users with photosensitive epilepsy should be disabled, `0` otherwise. Returns `-1` if status is unknown.
+- `accessibility_should_reduce_transparency() -> int const` *(since 4.5)*: Returns `1` if background images, transparency, and other features that can reduce the contrast between the foreground and background should be disabled, `0` otherwise. Returns `-1` if status is unknown.
+- `accessibility_update_add_action(id: RID, action: int, callable: Callable) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds a callback for the accessibility action (action which can be performed by using a special screen reader command or buttons on the Braille display), and marks this action as supported. The action callback receives one `Variant` argument, which value depends on action type.
+- `accessibility_update_add_child(id: RID, child_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds a child accessibility element.
+- `accessibility_update_add_custom_action(id: RID, action_id: int, action_description: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds support for a custom accessibility action. `action_id` is passed as an argument to the callback of `ACTION_CUSTOM` action.
+- `accessibility_update_add_related_controls(id: RID, related_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds an element that is controlled by this element.
+- `accessibility_update_add_related_described_by(id: RID, related_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds an element that describes this element.
+- `accessibility_update_add_related_details(id: RID, related_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds an element that details this element.
+- `accessibility_update_add_related_flow_to(id: RID, related_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds an element that this element flow into.
+- `accessibility_update_add_related_labeled_by(id: RID, related_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds an element that labels this element.
+- `accessibility_update_add_related_radio_group(id: RID, related_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds an element that is part of the same radio group.
+- `accessibility_update_set_active_descendant(id: RID, other_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Adds an element that is an active descendant of this element.
+- `accessibility_update_set_background_color(id: RID, color: Color) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element background color.
+- `accessibility_update_set_bounds(id: RID, rect: Rect2) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element bounding box, relative to the node position.
+- `accessibility_update_set_checked(id: RID, checekd: bool) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element checked state.
+- `accessibility_update_set_classname(id: RID, classname: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element class name.
+- `accessibility_update_set_color_value(id: RID, color: Color) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element color value.
+- `accessibility_update_set_description(id: RID, description: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element accessibility description.
+- `accessibility_update_set_error_message(id: RID, other_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets an element which contains an error message for this element.
+- `accessibility_update_set_extra_info(id: RID, name: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element accessibility extra information added to the element name.
+- `accessibility_update_set_flag(id: RID, flag: int, value: bool) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element flag.
+- `accessibility_update_set_focus(id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets currently focused element.
+- `accessibility_update_set_foreground_color(id: RID, color: Color) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element foreground color.
+- `accessibility_update_set_in_page_link_target(id: RID, other_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets target element for the link.
+- `accessibility_update_set_language(id: RID, language: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element text language.
+- `accessibility_update_set_list_item_count(id: RID, size: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets number of items in the list.
+- `accessibility_update_set_list_item_expanded(id: RID, expanded: bool) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets list/tree item expanded status.
+- `accessibility_update_set_list_item_index(id: RID, index: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets the position of the element in the list.
+- `accessibility_update_set_list_item_level(id: RID, level: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets the hierarchical level of the element in the list.
+- `accessibility_update_set_list_item_selected(id: RID, selected: bool) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets list/tree item selected status.
+- `accessibility_update_set_list_orientation(id: RID, vertical: bool) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets the orientation of the list elements.
+- `accessibility_update_set_live(id: RID, live: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets the priority of the live region updates.
+- `accessibility_update_set_member_of(id: RID, group_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets the element to be a member of the group.
+- `accessibility_update_set_name(id: RID, name: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element accessibility name.
+- `accessibility_update_set_next_on_line(id: RID, other_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets next element on the line.
+- `accessibility_update_set_num_jump(id: RID, jump: float) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets numeric value jump.
+- `accessibility_update_set_num_range(id: RID, min: float, max: float) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets numeric value range.
+- `accessibility_update_set_num_step(id: RID, step: float) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets numeric value step.
+- `accessibility_update_set_num_value(id: RID, position: float) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets numeric value.
+- `accessibility_update_set_placeholder(id: RID, placeholder: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets placeholder text.
+- `accessibility_update_set_popup_type(id: RID, popup: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets popup type for popup buttons.
+- `accessibility_update_set_previous_on_line(id: RID, other_id: RID) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets previous element on the line.
+- `accessibility_update_set_role(id: RID, role: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element accessibility role.
+- `accessibility_update_set_role_description(id: RID, description: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element accessibility role description text.
+- `accessibility_update_set_scroll_x(id: RID, position: float) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets scroll bar x position.
+- `accessibility_update_set_scroll_x_range(id: RID, min: float, max: float) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets scroll bar x range.
+- `accessibility_update_set_scroll_y(id: RID, position: float) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets scroll bar y position.
+- `accessibility_update_set_scroll_y_range(id: RID, min: float, max: float) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets scroll bar y range.
+- `accessibility_update_set_shortcut(id: RID, shortcut: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets the list of keyboard shortcuts used by element.
+- `accessibility_update_set_state_description(id: RID, description: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets human-readable description of the current checked state.
+- `accessibility_update_set_table_cell_position(id: RID, row_index: int, column_index: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets cell position in the table.
+- `accessibility_update_set_table_cell_span(id: RID, row_span: int, column_span: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets cell row/column span.
+- `accessibility_update_set_table_column_count(id: RID, count: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets number of columns in the table.
+- `accessibility_update_set_table_column_index(id: RID, index: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets position of the column.
+- `accessibility_update_set_table_row_count(id: RID, count: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets number of rows in the table.
+- `accessibility_update_set_table_row_index(id: RID, index: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets position of the row in the table.
+- `accessibility_update_set_text_align(id: RID, align: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element text alignment.
+- `accessibility_update_set_text_decorations(id: RID, underline: bool, strikethrough: bool, overline: bool) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets text underline/overline/strikethrough.
+- `accessibility_update_set_text_orientation(id: RID, vertical: bool) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets text orientation.
+- `accessibility_update_set_text_selection(id: RID, text_start_id: RID, start_char: int, text_end_id: RID, end_char: int) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets text selection to the text field. `text_start_id` and `text_end_id` should be elements created by `accessibility_create_sub_text_edit_elements`. Character offsets are relative to the corresponding element.
+- `accessibility_update_set_tooltip(id: RID, tooltip: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets tooltip text.
+- `accessibility_update_set_transform(id: RID, transform: Transform2D) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element 2D transform.
+- `accessibility_update_set_url(id: RID, url: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets link URL.
+- `accessibility_update_set_value(id: RID, value: String) -> void` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Sets element text value.
+- `beep() -> void const` *(since 4.4)*: Plays the beep sound from the operative system, if possible. Because it comes from the OS, the beep sound will be audible even if the application is muted. It may also be disabled for the entire OS by the user.
+- `clipboard_get() -> String const`: Returns the user's clipboard as a string if possible.
+- `clipboard_get_image() -> Image const` *(since 4.2)*: Returns the user's clipboard as an image if possible.
+- `clipboard_get_primary() -> String const`: Returns the user's `primary` clipboard as a string if possible. This is the clipboard that is set when the user selects text in any application, rather than when pressing `Ctrl + C`. The clipboard data can then be pasted by clicking the middle mouse button in any application that supports the primary clipboard mechanism.
+- `clipboard_has() -> bool const`: Returns `true` if there is a text content on the user's clipboard.
+- `clipboard_has_image() -> bool const` *(since 4.2)*: Returns `true` if there is an image content on the user's clipboard.
+- `clipboard_set(clipboard: String) -> void`: Sets the user's clipboard content to the given string.
+- `clipboard_set_primary(clipboard_primary: String) -> void`: Sets the user's `primary` clipboard content to the given string. This is the clipboard that is set when the user selects text in any application, rather than when pressing `Ctrl + C`. The clipboard data can then be pasted by clicking the middle mouse button in any application that supports the primary clipboard mechanism.
+- `color_picker(callback: Callable) -> bool` *(since 4.5)*: Displays OS native color picker.
+- `create_status_indicator(icon: Texture2D, tooltip: String, callback: Callable) -> int` *(since 4.3)*: Creates a new application status indicator with the specified icon, tooltip, and activation callback.
+- `cursor_get_shape() -> int const`: Returns the default mouse cursor shape set by `cursor_set_shape`.
+- `cursor_set_custom_image(cursor: Resource, shape: int = 0, hotspot: Vector2 = Vector2(0, 0)) -> void`: Sets a custom mouse cursor image for the given `shape`. This means the user's operating system and mouse cursor theme will no longer influence the mouse cursor's appearance.
+- `cursor_set_shape(shape: int) -> void`: Sets the default mouse cursor shape. The cursor's appearance will vary depending on the user's operating system and mouse cursor theme. See also `cursor_get_shape` and `cursor_set_custom_image`.
+- `delete_status_indicator(id: int) -> void` *(since 4.3)*: Removes the application status indicator.
+- `dialog_input_text(title: String, description: String, existing_text: String, callback: Callable) -> int`: Shows a text input dialog which uses the operating system's native look-and-feel. `callback` should accept a single `String` parameter which contains the text field's contents.
+- `dialog_show(title: String, description: String, buttons: PackedStringArray, callback: Callable) -> int`: Shows a text dialog which uses the operating system's native look-and-feel. `callback` should accept a single ` parameter which corresponds to the index of the pressed button.
+- `enable_for_stealing_focus(process_id: int) -> void`: Allows the `process_id` PID to steal focus from this window. In other words, this disables the operating system's focus stealing protection for the specified PID.
+- `file_dialog_show(title: String, current_directory: String, filename: String, show_hidden: bool, mode: int, filters: PackedStringArray, callback: Callable, parent_window_id: int = 0) -> int` *(since 4.2)*: Displays OS native dialog for selecting files or directories in the file system.
+- `file_dialog_with_options_show(title: String, current_directory: String, root: String, filename: String, show_hidden: bool, mode: int, filters: PackedStringArray, options: Dictionary[], callback: Callable, parent_window_id: int = 0) -> int` *(since 4.3)*: Displays OS native dialog for selecting files or directories in the file system with additional user selectable options.
+- `force_process_and_drop_events() -> void`: Forces window manager processing while ignoring all `InputEvent`s. See also `process_events`.
+- `get_accent_color() -> Color const`: Returns OS theme accent color. Returns `Color(0, 0, 0, 0)`, if accent color is unknown.
+- `get_base_color() -> Color const` *(since 4.3)*: Returns the OS theme base color (default control background). Returns `Color(0, 0, 0, 0)` if the base color is unknown.
+- `get_display_cutouts(screen: int = -1) -> Rect2[] const`: Returns an `Array` of `Rect2`, each of which is the bounding rectangle for a display cutout or notch. These are non-functional areas on edge-to-edge screens used by cameras and sensors. Returns an empty array if the device does not have cutouts. See also `get_display_safe_area`.
+- `get_display_safe_area(screen: int = -1) -> Rect2i const`: Returns the unobscured area of the display where interactive controls should be rendered. See also `get_display_cutouts`.
+- `get_keyboard_focus_screen() -> int const` *(since 4.1)*: Returns the index of the screen containing the window with the keyboard focus, or the primary screen if there's no focused window.
+- `get_name() -> String const`: Returns the name of the `DisplayServer` currently in use. Most operating systems only have a single `DisplayServer`, but Linux has access to more than one `DisplayServer` (currently X11 and Wayland).
+- `get_primary_screen() -> int const`: Returns the index of the primary screen.
+- `get_screen_count() -> int const`: Returns the number of displays available.
+- `get_screen_from_rect(rect: Rect2) -> int const`: Returns the index of the screen that overlaps the most with the given rectangle. Returns `INVALID_SCREEN` if the rectangle doesn't overlap with any screen or has no area.
+- `get_swap_cancel_ok() -> bool`: Returns `true` if positions of `OK` and `Cancel` buttons are swapped in dialogs. This is enabled by default on Windows to follow interface conventions, and be toggled by changing `ProjectSettings.gui/common/swap_cancel_ok`.
+- `get_window_at_screen_position(position: Vector2i) -> int const`: Returns the ID of the window at the specified screen `position` (in pixels). On multi-monitor setups, the screen position is relative to the virtual desktop area. On multi-monitor setups with different screen resolutions or orientations, the origin may be located outside any display like this:
+- `get_window_list() -> PackedInt32Array const`: Returns the list of Godot window IDs belonging to this process.
+- `global_menu_add_check_item(menu_root: String, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: int = 0, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds a new checkable item with text `label` to the global menu with ID `menu_root`.
+- `global_menu_add_icon_check_item(menu_root: String, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: int = 0, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds a new checkable item with text `label` and icon `icon` to the global menu with ID `menu_root`.
+- `global_menu_add_icon_item(menu_root: String, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: int = 0, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds a new item with text `label` and icon `icon` to the global menu with ID `menu_root`.
+- `global_menu_add_icon_radio_check_item(menu_root: String, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: int = 0, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds a new radio-checkable item with text `label` and icon `icon` to the global menu with ID `menu_root`.
+- `global_menu_add_item(menu_root: String, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: int = 0, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds a new item with text `label` to the global menu with ID `menu_root`.
+- `global_menu_add_multistate_item(menu_root: String, label: String, max_states: int, default_state: int, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: int = 0, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds a new item with text `label` to the global menu with ID `menu_root`.
+- `global_menu_add_radio_check_item(menu_root: String, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: int = 0, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds a new radio-checkable item with text `label` to the global menu with ID `menu_root`.
+- `global_menu_add_separator(menu_root: String, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds a separator between items to the global menu with ID `menu_root`. Separators also occupy an index.
+- `global_menu_add_submenu_item(menu_root: String, label: String, submenu: String, index: int = -1) -> int` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Adds an item that will act as a submenu of the global menu `menu_root`. The `submenu` argument is the ID of the global menu root that will be shown when the item is clicked.
+- `global_menu_clear(menu_root: String) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Removes all items from the global menu with ID `menu_root`.
+- `global_menu_get_item_accelerator(menu_root: String, idx: int) -> int const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the accelerator of the item at index `idx`. Accelerators are special combinations of keys that activate the item, no matter which control is focused.
+- `global_menu_get_item_callback(menu_root: String, idx: int) -> Callable const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the callback of the item at index `idx`.
+- `global_menu_get_item_count(menu_root: String) -> int const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns number of items in the global menu with ID `menu_root`.
+- `global_menu_get_item_icon(menu_root: String, idx: int) -> Texture2D const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the icon of the item at index `idx`.
+- `global_menu_get_item_indentation_level(menu_root: String, idx: int) -> int const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the horizontal offset of the item at the given `idx`.
+- `global_menu_get_item_index_from_tag(menu_root: String, tag: Variant) -> int const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the index of the item with the specified `tag`. Indices are automatically assigned to each item by the engine, and cannot be set manually.
+- `global_menu_get_item_index_from_text(menu_root: String, text: String) -> int const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the index of the item with the specified `text`. Indices are automatically assigned to each item by the engine, and cannot be set manually.
+- `global_menu_get_item_key_callback(menu_root: String, idx: int) -> Callable const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the callback of the item accelerator at index `idx`.
+- `global_menu_get_item_max_states(menu_root: String, idx: int) -> int const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns number of states of a multistate item. See `global_menu_add_multistate_item` for details.
+- `global_menu_get_item_state(menu_root: String, idx: int) -> int const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the state of a multistate item. See `global_menu_add_multistate_item` for details.
+- `global_menu_get_item_submenu(menu_root: String, idx: int) -> String const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the submenu ID of the item at index `idx`. See `global_menu_add_submenu_item` for more info on how to add a submenu.
+- `global_menu_get_item_tag(menu_root: String, idx: int) -> Variant const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the metadata of the specified item, which might be of any type. You can set it with `global_menu_set_item_tag`, which provides a simple way of assigning context data to items.
+- `global_menu_get_item_text(menu_root: String, idx: int) -> String const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the text of the item at index `idx`.
+- `global_menu_get_item_tooltip(menu_root: String, idx: int) -> String const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns the tooltip associated with the specified index `idx`.
+- `global_menu_get_system_menu_roots() -> Dictionary const` *(since 4.3)* **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns Dictionary of supported system menu IDs and names.
+- `global_menu_is_item_checkable(menu_root: String, idx: int) -> bool const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns `true` if the item at index `idx` is checkable in some way, i.e. if it has a checkbox or radio button.
+- `global_menu_is_item_checked(menu_root: String, idx: int) -> bool const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns `true` if the item at index `idx` is checked.
+- `global_menu_is_item_disabled(menu_root: String, idx: int) -> bool const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns `true` if the item at index `idx` is disabled. When it is disabled it can't be selected, or its action invoked.
+- `global_menu_is_item_hidden(menu_root: String, idx: int) -> bool const` *(since 4.2)* **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns `true` if the item at index `idx` is hidden.
+- `global_menu_is_item_radio_checkable(menu_root: String, idx: int) -> bool const` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Returns `true` if the item at index `idx` has radio button-style checkability.
+- `global_menu_remove_item(menu_root: String, idx: int) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Removes the item at index `idx` from the global menu `menu_root`.
+- `global_menu_set_item_accelerator(menu_root: String, idx: int, keycode: int) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the accelerator of the item at index `idx`. `keycode` can be a single `Key`, or a combination of `KeyModifierMask`s and `Key`s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+- `global_menu_set_item_callback(menu_root: String, idx: int, callback: Callable) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the callback of the item at index `idx`. Callback is emitted when an item is pressed.
+- `global_menu_set_item_checkable(menu_root: String, idx: int, checkable: bool) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets whether the item at index `idx` has a checkbox. If `false`, sets the type of the item to plain text.
+- `global_menu_set_item_checked(menu_root: String, idx: int, checked: bool) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the checkstate status of the item at index `idx`.
+- `global_menu_set_item_disabled(menu_root: String, idx: int, disabled: bool) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Enables/disables the item at index `idx`. When it is disabled, it can't be selected and its action can't be invoked.
+- `global_menu_set_item_hidden(menu_root: String, idx: int, hidden: bool) -> void` *(since 4.2)* **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Hides/shows the item at index `idx`. When it is hidden, an item does not appear in a menu and its action cannot be invoked.
+- `global_menu_set_item_hover_callbacks(menu_root: String, idx: int, callback: Callable) -> void` *(since 4.2)* **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the callback of the item at index `idx`. The callback is emitted when an item is hovered.
+- `global_menu_set_item_icon(menu_root: String, idx: int, icon: Texture2D) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Replaces the `Texture2D` icon of the specified `idx`.
+- `global_menu_set_item_indentation_level(menu_root: String, idx: int, level: int) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the horizontal offset of the item at the given `idx`.
+- `global_menu_set_item_key_callback(menu_root: String, idx: int, key_callback: Callable) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the callback of the item at index `idx`. Callback is emitted when its accelerator is activated.
+- `global_menu_set_item_max_states(menu_root: String, idx: int, max_states: int) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets number of state of a multistate item. See `global_menu_add_multistate_item` for details.
+- `global_menu_set_item_radio_checkable(menu_root: String, idx: int, checkable: bool) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the type of the item at the specified index `idx` to radio button. If `false`, sets the type of the item to plain text.
+- `global_menu_set_item_state(menu_root: String, idx: int, state: int) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the state of a multistate item. See `global_menu_add_multistate_item` for details.
+- `global_menu_set_item_submenu(menu_root: String, idx: int, submenu: String) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the submenu of the item at index `idx`. The submenu is the ID of a global menu root that would be shown when the item is clicked.
+- `global_menu_set_item_tag(menu_root: String, idx: int, tag: Variant) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the metadata of an item, which may be of any type. You can later get it with `global_menu_get_item_tag`, which provides a simple way of assigning context data to items.
+- `global_menu_set_item_text(menu_root: String, idx: int, text: String) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the text of the item at index `idx`.
+- `global_menu_set_item_tooltip(menu_root: String, idx: int, tooltip: String) -> void` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Sets the `String` tooltip of the item at the specified index `idx`.
+- `global_menu_set_popup_callbacks(menu_root: String, open_callback: Callable, close_callback: Callable) -> void` *(since 4.2)* **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Registers callables to emit when the menu is respectively about to show or closed. Callback methods should have zero arguments.
+- `has_additional_outputs() -> bool const` *(since 4.3)*: Returns `true` if any additional outputs have been registered via `register_additional_output`.
+- `has_feature(feature: int) -> bool const`: Returns `true` if the specified `feature` is supported by the current `DisplayServer`, `false` otherwise.
+- `has_hardware_keyboard() -> bool const` *(since 4.4)*: Returns `true` if a hardware keyboard is connected.
+- `help_set_search_callbacks(search_callback: Callable, action_callback: Callable) -> void` *(since 4.3)*: Sets native help system search callbacks.
+- `hide_toast_notification(id: int) -> void` *(since 4.8)*: Hides the toast notification with `id` returned by `send_toast_notification`.
+- `ime_get_selection() -> Vector2i const`: Returns the text selection in the `Input Method Editor` composition string, with the `Vector2i`'s `x` component being the caret position and `y` being the length of the selection.
+- `ime_get_text() -> String const`: Returns the composition string contained within the `Input Method Editor` window.
+- `is_dark_mode() -> bool const`: Returns `true` if OS is using dark mode.
+- `is_dark_mode_supported() -> bool const`: Returns `true` if OS supports dark mode.
+- `is_in_pip_mode(window_id: int = 0) -> bool` *(since 4.7)*: Returns `true` if the application is in picture-in-picture mode.
+- `is_touchscreen_available() -> bool const`: Returns `true` if touch events are available (Android or iOS), the capability is detected on the Web platform or if `ProjectSettings.input_devices/pointing/emulate_touch_from_mouse` is `true`.
+- `is_window_transparency_available() -> bool const` *(since 4.3)*: Returns `true` if the window background can be made transparent. This method returns `false` if `ProjectSettings.display/window/per_pixel_transparency/allowed` is set to `false`, or if transparency is not supported by the renderer or OS compositor.
+- `keyboard_get_current_layout() -> int const`: Returns active keyboard layout index.
+- `keyboard_get_keycode_from_physical(keycode: int) -> int const`: Converts a physical (US QWERTY) `keycode` to one in the active keyboard layout.
+- `keyboard_get_label_from_physical(keycode: int) -> int const` *(since 4.2)*: Converts a physical (US QWERTY) `keycode` to localized label printed on the key in the active keyboard layout.
+- `keyboard_get_layout_count() -> int const`: Returns the number of keyboard layouts.
+- `keyboard_get_layout_language(index: int) -> String const`: Returns the ISO-639/BCP-47 language code of the keyboard layout at position `index`.
+- `keyboard_get_layout_name(index: int) -> String const`: Returns the localized name of the keyboard layout at position `index`.
+- `keyboard_set_current_layout(index: int) -> void`: Sets the active keyboard layout.
+- `mouse_get_button_state() -> int const`: Returns the current state of mouse buttons (whether each button is pressed) as a bitmask. If multiple mouse buttons are pressed at the same time, the bits are added together. Equivalent to `Input.get_mouse_button_mask`.
+- `mouse_get_mode() -> int const`: Returns the current mouse mode. See also `mouse_set_mode`.
+- `mouse_get_position() -> Vector2i const`: Returns the mouse cursor's current position in screen coordinates.
+- `mouse_set_mode(mouse_mode: int) -> void`: Sets the current mouse mode. See also `mouse_get_mode`.
+- `pip_mode_enter(window_id: int = 0) -> void` *(since 4.7)*: Enters picture-in-picture mode.
+- `pip_mode_set_aspect_ratio(numerator: int, denominator: int, window_id: int = 0) -> void` *(since 4.7)*: Specifies the aspect ratio for picture-in-picture mode.
+- `pip_mode_set_auto_enter_on_background(auto_enter_on_background: bool, window_id: int = 0) -> void` *(since 4.7)*: Specifies whether picture-in-picture mode should be entered automatically when the application goes in the background.
+- `process_events() -> void`: Perform window manager processing, including input flushing. See also `force_process_and_drop_events`, `Input.flush_buffered_events` and `Input.use_accumulated_input`.
+- `register_additional_output(object: Object) -> void` *(since 4.3)*: Registers an `Object` which represents an additional output that will be rendered too, beyond normal windows. The `Object` is only used as an identifier, which can be later passed to `unregister_additional_output`.
+- `screen_get_dpi(screen: int = -1) -> int const`: Returns the dots per inch density of the specified screen. Returns platform specific default value if `screen` is invalid.
+- `screen_get_image(screen: int = -1) -> Image const` *(since 4.1)*: Returns a screenshot of the `screen`. Returns `null` if `screen` is invalid or the `DisplayServer` fails to capture screenshot.
+- `screen_get_image_rect(rect: Rect2i) -> Image const` *(since 4.4)*: Returns a screenshot of the screen region defined by `rect`. Returns `null` if `rect` is outside screen bounds or the `DisplayServer` fails to capture screenshot.
+- `screen_get_max_scale() -> float const`: Returns the greatest scale factor of all screens. See also `screen_get_scale`.
+- `screen_get_orientation(screen: int = -1) -> int const`: Returns the `screen`'s current orientation. See also `screen_set_orientation`. Returns `SCREEN_LANDSCAPE` if `screen` is invalid.
+- `screen_get_pixel(position: Vector2i) -> Color const` *(since 4.1)*: Returns the color of the pixel at the given screen `position`. On multi-monitor setups, the screen position is relative to the virtual desktop area.
+- `screen_get_position(screen: int = -1) -> Vector2i const`: Returns the screen's top-left corner position in pixels. Returns `Vector2i.ZERO` if `screen` is invalid. On multi-monitor setups, the screen position is relative to the virtual desktop area. On multi-monitor setups with different screen resolutions or orientations, the origin might be located outside any display like this:
+- `screen_get_refresh_rate(screen: int = -1) -> float const`: Returns the current refresh rate of the specified screen. When V-Sync is enabled, this returns the maximum framerate the project can effectively reach. Returns `-1.0` if `screen` is invalid or the `DisplayServer` fails to find the refresh rate for the specified screen.
+- `screen_get_scale(screen: int = -1) -> float const`: Returns the scale factor of the specified screen by index. Returns `1.0` if `screen` is invalid. See also `screen_get_max_scale`.
+- `screen_get_size(screen: int = -1) -> Vector2i const`: Returns the screen's size in pixels. See also `screen_get_position` and `screen_get_usable_rect`. Returns `Vector2i.ZERO` if `screen` is invalid.
+- `screen_get_usable_rect(screen: int = -1) -> Rect2i const`: Returns the portion of the screen that is not obstructed by a status bar in pixels. See also `screen_get_size`.
+- `screen_is_kept_on() -> bool const`: Returns `true` if the screen should never be turned off by the operating system's power-saving measures. See also `screen_set_keep_on`.
+- `screen_set_keep_on(enable: bool) -> void`: Sets whether the screen should never be turned off by the operating system's power-saving measures. See also `screen_is_kept_on`.
+- `screen_set_orientation(orientation: int, screen: int = -1) -> void`: Sets the `screen`'s `orientation`. See also `screen_get_orientation`.
+- `send_toast_notification(title: String, text: String, image: Texture2D, callback: Callable) -> int` *(since 4.8)*: Displays a toast notification with `title`, `text`, and optionally `image`. `image` should be square, have a maximum edge length of 512 pixels, and should not exceed 4 MB when encoded as PNG. `callback` should accept two arguments: ` (notification ID) and `NotificationStatus`. Returns the notification ID or `INVALID_NOTIFICATION_ID` if it failed.
+- `set_hardware_keyboard_connection_change_callback(callable: Callable) -> void` *(since 4.5)*: Sets the callback that should be called when a hardware keyboard is connected or disconnected. `callable` should accept a single ` argument indicating whether the keyboard has been connected (`true`) or disconnected (`false`).
+- `set_icon(image: Image) -> void`: Sets the application icon and icons of all windows with an `Image`. To use icons in the operating system's native format, use `set_native_icon` instead.
+- `set_native_icon(filename: String) -> void`: Sets the window icon (usually displayed in the top-left corner) in the operating system's `native` format. The file at `filename` must be in `.ico` format on Windows or `.icns` on macOS. By using specially crafted `.ico` or `.icns` icons, `set_native_icon` allows specifying different icons depending on the size the icon is displayed at. This size is determined by the operating system and user preferences (including the display scale factor). To use icons in other formats, use `set_icon` instead.
+- `set_system_theme_change_callback(callable: Callable) -> void` *(since 4.3)*: Sets the callback that should be called when the system's theme settings are changed. `callable` should accept zero arguments.
+- `show_emoji_and_symbol_picker() -> void const` *(since 4.4)*: Opens system emoji and symbol picker.
+- `status_indicator_get_rect(id: int) -> Rect2 const` *(since 4.3)*: Returns the rectangle for the given status indicator `id` in screen coordinates. If the status indicator is not visible, returns an empty `Rect2`.
+- `status_indicator_set_callback(id: int, callback: Callable) -> void` *(since 4.3)*: Sets the application status indicator activation callback. `callback` should take two arguments: ` mouse button index (one of `MouseButton` values) and `Vector2i` click position in screen coordinates.
+- `status_indicator_set_icon(id: int, icon: Texture2D) -> void` *(since 4.3)*: Sets the application status indicator icon.
+- `status_indicator_set_menu(id: int, menu_rid: RID) -> void` *(since 4.3)*: Sets the application status indicator native popup menu.
+- `status_indicator_set_tooltip(id: int, tooltip: String) -> void` *(since 4.3)*: Sets the application status indicator tooltip.
+- `tablet_get_current_driver() -> String const`: Returns current active tablet driver name.
+- `tablet_get_driver_count() -> int const`: Returns the total number of available tablet drivers.
+- `tablet_get_driver_name(idx: int) -> String const`: Returns the tablet driver name for the given index.
+- `tablet_set_current_driver(name: String) -> void`: Set active tablet driver name.
+- `tts_get_voices() -> Dictionary[] const`: Returns an `Array` of voice information dictionaries.
+- `tts_get_voices_for_language(language: String) -> PackedStringArray const`: Returns a `PackedStringArray` of voice identifiers for the `language`.
+- `tts_is_paused() -> bool const`: Returns `true` if the synthesizer is in a paused state.
+- `tts_is_speaking() -> bool const`: Returns `true` if the synthesizer is generating speech, or have utterance waiting in the queue.
+- `tts_pause() -> void`: Puts the synthesizer into a paused state.
+- `tts_resume() -> void`: Resumes the synthesizer if it was paused.
+- `tts_set_utterance_callback(event: int, callable: Callable) -> void`: Adds a callback, which is called when the utterance has started, finished, canceled or reached a text boundary.
+- `tts_speak(text: String, voice: String, volume: int = 50, pitch: float = 1.0, rate: float = 1.0, utterance_id: int = 0, interrupt: bool = false) -> void`: Adds an utterance to the queue. If `interrupt` is `true`, the queue is cleared first.
+- `tts_stop() -> void`: Stops synthesis in progress and removes all utterances from the queue.
+- `unregister_additional_output(object: Object) -> void` *(since 4.3)*: Unregisters an `Object` representing an additional output, that was registered via `register_additional_output`.
+- `virtual_keyboard_get_height() -> int const`: Returns the on-screen keyboard's height in pixels. Returns `0` if there is no keyboard or if it is currently hidden.
+- `virtual_keyboard_hide() -> void`: Hides the virtual keyboard if it is shown, does nothing otherwise.
+- `virtual_keyboard_show(existing_text: String, position: Rect2 = Rect2(0, 0, 0, 0), type: int = 0, max_length: int = -1, cursor_start: int = -1, cursor_end: int = -1) -> void`: Shows the virtual keyboard if the platform has one.
+- `warp_mouse(position: Vector2i) -> void`: Sets the mouse cursor position to the given `position` relative to an origin at the upper left corner of the currently focused game Window Manager window.
+- `window_can_draw(window_id: int = 0) -> bool const`: Returns `true` if anything can be drawn in the window specified by `window_id`, `false` otherwise. Using the `--disable-render-loop` command line argument or a headless build will return `false`.
+- `window_get_active_popup() -> int const`: Returns ID of the active popup window, or `INVALID_WINDOW_ID` if there is none.
+- `window_get_attached_instance_id(window_id: int = 0) -> int const`: Returns the `Object.get_instance_id` of the `Window` the `window_id` is attached to.
+- `window_get_current_screen(window_id: int = 0) -> int const`: Returns the screen the window specified by `window_id` is currently positioned on. If the screen overlaps multiple displays, the screen where the window's center is located is returned. See also `window_set_current_screen`. Returns `INVALID_SCREEN` if `window_id` is invalid.
+- `window_get_flag(flag: int, window_id: int = 0) -> bool const`: Returns the current value of the given window's `flag`.
+- `window_get_hdr_output_current_max_luminance(window_id: int = 0) -> float const` *(since 4.7)*: When `window_is_hdr_output_enabled` returns `true`, this returns the current maximum luminance in nits (cd/m²) for HDR output by the window specified by `window_id`. If the maximum luminance is being automatically adjusted based on the screen's capabilities, this method will return that value. Otherwise, it will return the value set by `window_set_hdr_output_max_luminance`. This maximum luminance value is used when calculating `window_get_output_max_linear_value`.
+- `window_get_hdr_output_current_reference_luminance(window_id: int = 0) -> float const` *(since 4.7)*: When `window_is_hdr_output_enabled` returns `true`, this returns the current reference white luminance in nits (cd/m²) for HDR output by the window specified by `window_id`. If the reference luminance is being automatically adjusted to match the operating system brightness, this will return that value. Otherwise, it will return the value set by `window_set_hdr_output_reference_luminance`. This reference luminance value is used when calculating `window_get_output_max_linear_value`.
+- `window_get_hdr_output_max_luminance(window_id: int = 0) -> float const` *(since 4.7)*: Returns the maximum luminance in nits (cd/m²) set for HDR output by the window specified by `window_id`. Negative values indicate that the value is being automatically adjusted based on the screen's capabilities. See also `window_get_hdr_output_current_max_luminance`.
+- `window_get_hdr_output_reference_luminance(window_id: int = 0) -> float const` *(since 4.7)*: Returns the reference white luminance in nits (cd/m²) set for HDR output by the window specified by `window_id`. Negative values indicate that the value is being automatically adjusted to match the operating system brightness. See also `window_get_hdr_output_current_reference_luminance`.
+- `window_get_max_size(window_id: int = 0) -> Vector2i const`: Returns the window's maximum size (in pixels). See also `window_set_max_size`.
+- `window_get_min_size(window_id: int = 0) -> Vector2i const`: Returns the window's minimum size (in pixels). See also `window_set_min_size`.
+- `window_get_mode(window_id: int = 0) -> int const`: Returns the mode of the given window.
+- `window_get_native_handle(handle_type: int, window_id: int = 0) -> int const`: Returns internal structure pointers for use in plugins.
+- `window_get_output_max_linear_value(window_id: int = 0) -> float const` *(since 4.7)*: Returns the maximum value for linear color components that can be displayed for the window specified by `window_id`, regardless of SDR or HDR output. Returns `1.0` if HDR is not enabled or not supported. When HDR output is enabled, this is calculated based on `window_get_hdr_output_current_reference_luminance` and `window_get_hdr_output_current_max_luminance`. The `Window.output_max_linear_value_changed` signal will be emitted whenever this value changes. This value is used by tonemapping and other `Environment` effects to ensure that bright colors are presented in the range that can be displayed by this window. Corresponds to `Window.get_output_max_linear_value`.
+- `window_get_popup_safe_rect(window: int) -> Rect2i const`: Returns the bounding box of control, or menu item that was used to open the popup window, in the screen coordinate system.
+- `window_get_position(window_id: int = 0) -> Vector2i const`: Returns the position of the client area of the given window on the screen.
+- `window_get_position_with_decorations(window_id: int = 0) -> Vector2i const`: Returns the position of the given window on the screen including the borders drawn by the operating system. See also `window_get_position`.
+- `window_get_safe_title_margins(window_id: int = 0) -> Vector3i const`: Returns left margins (`x`), right margins (`y`) and height (`z`) of the title that are safe to use (contains no buttons or other elements) when `WINDOW_FLAG_EXTEND_TO_TITLE` flag is set.
+- `window_get_size(window_id: int = 0) -> Vector2i const`: Returns the size of the window specified by `window_id` (in pixels), excluding the borders drawn by the operating system. This is also called the "client area". See also `window_get_size_with_decorations`, `window_set_size` and `window_get_position`.
+- `window_get_size_with_decorations(window_id: int = 0) -> Vector2i const`: Returns the size of the window specified by `window_id` (in pixels), including the borders drawn by the operating system. See also `window_get_size`.
+- `window_get_title_size(title: String, window_id: int = 0) -> Vector2i const` *(since 4.2)*: Returns the estimated window title bar size (including text and window buttons) for the window specified by `window_id` (in pixels). This method does not change the window title.
+- `window_get_vsync_mode(window_id: int = 0) -> int const`: Returns the V-Sync mode of the given window.
+- `window_is_focused(window_id: int = 0) -> bool const` *(since 4.1)*: Returns `true` if the window specified by `window_id` is focused.
+- `window_is_hdr_output_enabled(window_id: int = 0) -> bool const` *(since 4.7)*: Returns `true` if HDR output is currently enabled for the window specified by `window_id`. The returned value may change dynamically based on system settings, screen capabilities, and which screen the window is currently on.
+- `window_is_hdr_output_requested(window_id: int = 0) -> bool const` *(since 4.7)*: Returns `true` if HDR output is requested for the window specified by `window_id`. Corresponds to `Window.hdr_output_requested`.
+- `window_is_hdr_output_supported(window_id: int = 0) -> bool const` *(since 4.7)*: Returns `true` if the window specified by `window_id` supports HDR output. This depends on the platform, screen capabilities, system settings, and the screen the window is currently on.
+- `window_is_maximize_allowed(window_id: int = 0) -> bool const`: Returns `true` if the given window can be maximized (the maximize button is enabled).
+- `window_maximize_on_title_dbl_click() -> bool const`: Returns `true` if double-clicking on a window's title should maximize it.
+- `window_minimize_on_title_dbl_click() -> bool const`: Returns `true` if double-clicking on a window's title should minimize it.
+- `window_move_to_foreground(window_id: int = 0) -> void`: Moves the window specified by `window_id` to the foreground, so that it is visible over other windows.
+- `window_request_attention(window_id: int = 0) -> void`: Makes the window specified by `window_id` request attention, which is materialized by the window title and taskbar entry blinking until the window is focused. This usually has no visible effect if the window is currently focused. The exact behavior varies depending on the operating system.
+- `window_request_hdr_output(enable: bool, window_id: int = 0) -> void` *(since 4.7)*: If `enable` is `true`, HDR output is requested for the window specified by `window_id`. The window will automatically switch between HDR and SDR if it is moved between screens, screen capabilities change, or system settings are modified. This will internally force `Viewport.use_hdr_2d` to be enabled on the main `Viewport`. All other `SubViewport` of the `Window` must have their `Viewport.use_hdr_2d` property enabled to produce HDR output. Corresponds to `Window.hdr_output_requested`.
+- `window_set_color(color: Color) -> void` *(since 4.6)*: Sets the background color of the root window.
+- `window_set_current_screen(screen: int, window_id: int = 0) -> void`: Moves the window specified by `window_id` to the specified `screen`. See also `window_get_current_screen`.
+- `window_set_drop_files_callback(callback: Callable, window_id: int = 0) -> void`: Sets the `callback` that should be called when files are dropped from the operating system's file manager to the window specified by `window_id`. `callback` should take one `PackedStringArray` argument, which is the list of dropped files.
+- `window_set_exclusive(window_id: int, exclusive: bool) -> void`: If set to `true`, this window will always stay on top of its parent window, parent window will ignore input while this window is opened.
+- `window_set_flag(flag: int, enabled: bool, window_id: int = 0) -> void`: Enables or disables the given window's given `flag`.
+- `window_set_hdr_output_max_luminance(max_luminance: float, window_id: int = 0) -> void` *(since 4.7)*: Sets the maximum luminance in nits (cd/m²) for HDR output by the window specified by `window_id`. If `max_luminance` is negative, the window uses the screen's maximum luminance that is reported by the operating system. By default, this luminance is set to `-1.0` for every window. Typically this property should be left at this default value, but may optionally be exposed through in-game settings to allow the player to correct an inaccurate maximum luminance reported by the operating system. See also `window_get_hdr_output_current_max_luminance` and `window_get_hdr_output_max_luminance`.
+- `window_set_hdr_output_reference_luminance(reference_luminance: float, window_id: int = 0) -> void` *(since 4.7)*: Sets the reference white luminance in nits (cd/m²) for HDR output by the window specified by `window_id`. If `reference_luminance` is negative, the window automatically adjusts to the brightness set by the operating system. By default, this luminance is set to `-1.0` for every window. Typically this property should be left at this default value, but may optionally be exposed as an "HDR Brightness" in-game setting to allow the player to adjust the brightness of their game, independently of their device settings. See also `window_get_hdr_output_current_reference_luminance` and `window_get_hdr_output_reference_luminance`.
+- `window_set_icon(icon: Image, window_id: int = 0) -> void` *(since 4.7)*: Sets the window icon (usually displayed in the top-left corner) for the window specified by `window_id`.
+- `window_set_ime_active(active: bool, window_id: int = 0) -> void`: Sets whether `Input Method Editor` should be enabled for the window specified by `window_id`. See also `window_set_ime_position`.
+- `window_set_ime_position(position: Vector2i, window_id: int = 0) -> void`: Sets the position of the `Input Method Editor` popup for the specified `window_id`. Only effective if `window_set_ime_active` was set to `true` for the specified `window_id`.
+- `window_set_ime_rect(rect: Rect2i, window_id: int = 0) -> void` *(since 4.8)*: Sets a rectangle which should not be obstructed by the `Input Method Editor` popup for the specified `window_id`. Only effective if `window_set_ime_active` was set to `true` for the specified `window_id`.
+- `window_set_input_event_callback(callback: Callable, window_id: int = 0) -> void`: Sets the `callback` that should be called when any `InputEvent` is sent to the window specified by `window_id`.
+- `window_set_input_text_callback(callback: Callable, window_id: int = 0) -> void`: Sets the `callback` that should be called when text is entered using the virtual keyboard to the window specified by `window_id`.
+- `window_set_max_size(max_size: Vector2i, window_id: int = 0) -> void`: Sets the maximum size of the window specified by `window_id` in pixels. Normally, the user will not be able to drag the window to make it larger than the specified size. See also `window_get_max_size`.
+- `window_set_min_size(min_size: Vector2i, window_id: int = 0) -> void`: Sets the minimum size for the given window to `min_size` in pixels. Normally, the user will not be able to drag the window to make it smaller than the specified size. See also `window_get_min_size`.
+- `window_set_mode(mode: int, window_id: int = 0) -> void`: Sets window mode for the given window to `mode`.
+- `window_set_mouse_passthrough(region: PackedVector2Array, window_id: int = 0) -> void`: Sets a polygonal region of the window which accepts mouse events. Mouse events outside the region will be passed through.
+- `window_set_popup_safe_rect(window: int, rect: Rect2i) -> void`: Sets the bounding box of control, or menu item that was used to open the popup window, in the screen coordinate system. Clicking this area will not auto-close this popup.
+- `window_set_position(position: Vector2i, window_id: int = 0) -> void`: Sets the position of the given window to `position`. On multi-monitor setups, the screen position is relative to the virtual desktop area. On multi-monitor setups with different screen resolutions or orientations, the origin may be located outside any display like this:
+- `window_set_rect_changed_callback(callback: Callable, window_id: int = 0) -> void`: Sets the `callback` that will be called when the window specified by `window_id` is moved or resized.
+- `window_set_size(size: Vector2i, window_id: int = 0) -> void`: Sets the size of the given window to `size` (in pixels). See also `window_get_size` and `window_get_position`.
+- `window_set_taskbar_progress_state(state: int, window_id: int = 0) -> void` *(since 4.7)*: Sets the type and state of the progress bar on the taskbar/dock icon of the window specified by `window_id`. See `ProgressState` for possible values and how each mode behaves.
+- `window_set_taskbar_progress_value(value: float, window_id: int = 0) -> void` *(since 4.7)*: Creates a progress bar on the taskbar/dock icon of the window specified by `window_id` if it does not exist, sets the progress of the icon.
+- `window_set_title(title: String, window_id: int = 0) -> void`: Sets the title of the given window to `title`.
+- `window_set_transient(window_id: int, parent_window_id: int) -> void`: Sets window transient parent. Transient window will be destroyed with its transient parent and will return focus to their parent when closed. The transient window is displayed on top of a non-exclusive full-screen parent window. Transient windows can't enter full-screen mode.
+- `window_set_vsync_mode(vsync_mode: int, window_id: int = 0) -> void`: Sets the V-Sync mode of the given window. See also `ProjectSettings.display/window/vsync/vsync_mode`.
+- `window_set_window_buttons_offset(offset: Vector2i, window_id: int = 0) -> void`: When `WINDOW_FLAG_EXTEND_TO_TITLE` flag is set, set offset to the center of the first titlebar button.
+- `window_set_window_event_callback(callback: Callable, window_id: int = 0) -> void`: Sets the `callback` that will be called when an event occurs in the window specified by `window_id`.
+- `window_start_drag(window_id: int = 0) -> void` *(since 4.4)*: Starts an interactive drag operation on the window with the given `window_id`, using the current mouse position. Call this method when handling a mouse button being pressed to simulate a pressed event on the window's title bar. Using this method allows the window to participate in space switching, tiling, and other system features.
+- `window_start_resize(edge: int, window_id: int = 0) -> void` *(since 4.4)*: Starts an interactive resize operation on the window with the given `window_id`, using the current mouse position. Call this method when handling a mouse button being pressed to simulate a pressed event on the window's edge.
+
+## Signals
+
+- `orientation_changed(orientation: int)` *(since 4.7)*: Emitted when the screen orientation changes. `orientation` is the new orientation.
+
+## Constants
+
+- `FEATURE_GLOBAL_MENU = 0 [Feature]` **deprecated** Use `NativeMenu` or `PopupMenu` instead.: Display server supports global menu. This allows the application to display its menu items in the operating system's top bar. `macOS`
+- `FEATURE_SUBWINDOWS = 1 [Feature]`: Display server supports multiple windows that can be moved outside of the main window. `Windows, macOS, Linux (X11)`
+- `FEATURE_TOUCHSCREEN = 2 [Feature]`: Display server supports touchscreen input. `Windows, Linux (X11/Wayland), Android, iOS, Web`
+- `FEATURE_MOUSE = 3 [Feature]`: Display server supports mouse input. `Windows, macOS, Linux (X11/Wayland), Android, Web`
+- `FEATURE_MOUSE_WARP = 4 [Feature]`: Display server supports warping mouse coordinates to keep the mouse cursor constrained within an area, but looping when one of the edges is reached. `Windows, macOS, Linux (X11/Wayland)`
+- `FEATURE_CLIPBOARD = 5 [Feature]`: Display server supports setting and getting clipboard data. See also `FEATURE_CLIPBOARD_PRIMARY`. `Windows, macOS, Linux (X11/Wayland), Android, iOS, Web`
+- `FEATURE_VIRTUAL_KEYBOARD = 6 [Feature]`: Display server supports popping up a virtual keyboard when requested to input text without a physical keyboard. `Android, iOS, Web`
+- `FEATURE_CURSOR_SHAPE = 7 [Feature]`: Display server supports setting the mouse cursor shape to be different from the default. `Windows, macOS, Linux (X11/Wayland), Android, Web`
+- `FEATURE_CUSTOM_CURSOR_SHAPE = 8 [Feature]`: Display server supports setting the mouse cursor shape to a custom image. `Windows, macOS, Linux (X11/Wayland), Web`
+- `FEATURE_NATIVE_DIALOG = 9 [Feature]`: Display server supports spawning text dialogs using the operating system's native look-and-feel. See `dialog_show`. `Windows, macOS`
+- `FEATURE_IME = 10 [Feature]`: Display server supports `Input Method Editor`, which is commonly used for inputting Chinese/Japanese/Korean text. This is handled by the operating system, rather than by Godot. `Windows, macOS, Linux (X11)`
+- `FEATURE_WINDOW_TRANSPARENCY = 11 [Feature]`: Display server supports windows can use per-pixel transparency to make windows behind them partially or fully visible. `Windows, macOS, Linux (X11/Wayland), Android`
+- `FEATURE_HIDPI = 12 [Feature]`: Display server supports querying the operating system's display scale factor. This allows automatically detecting the hiDPI display `reliably`, instead of guessing based on the screen resolution and the display's reported DPI (which might be unreliable due to broken monitor EDID). `Windows, Linux (Wayland), macOS`
+- `FEATURE_ICON = 13 [Feature]`: Display server supports changing the window icon (usually displayed in the top-left corner). `Windows, macOS, Linux (X11/Wayland)`
+- `FEATURE_NATIVE_ICON = 14 [Feature]`: Display server supports changing the window icon (usually displayed in the top-left corner). `Windows, macOS`
+- `FEATURE_ORIENTATION = 15 [Feature]`: Display server supports changing the screen orientation. `Android, iOS`
+- `FEATURE_SWAP_BUFFERS = 16 [Feature]`: Display server supports V-Sync status can be changed from the default (which is forced to be enabled platforms not supporting this feature). `Windows, macOS, Linux (X11/Wayland)`
+- `FEATURE_CLIPBOARD_PRIMARY = 18 [Feature]`: Display server supports Primary clipboard can be used. This is a different clipboard from `FEATURE_CLIPBOARD`. `Linux (X11/Wayland)`
+- `FEATURE_TEXT_TO_SPEECH = 19 [Feature]`: Display server supports text-to-speech. See `tts_*` methods. `Windows, macOS, Linux (X11/Wayland), Android, iOS, Web`
+- `FEATURE_EXTEND_TO_TITLE = 20 [Feature]`: Display server supports expanding window content to the title. See `WINDOW_FLAG_EXTEND_TO_TITLE`. `macOS`
+- `FEATURE_SCREEN_CAPTURE = 21 [Feature]` *(since 4.1)*: Display server supports reading screen pixels. See `screen_get_pixel`.
+- `FEATURE_STATUS_INDICATOR = 22 [Feature]` *(since 4.3)*: Display server supports application status indicators.
+- `FEATURE_NATIVE_HELP = 23 [Feature]` *(since 4.3)*: Display server supports native help system search callbacks. See `help_set_search_callbacks`.
+- `FEATURE_NATIVE_DIALOG_INPUT = 24 [Feature]` *(since 4.3)*: Display server supports spawning text input dialogs using the operating system's native look-and-feel. See `dialog_input_text`. `Windows, macOS`
+- `FEATURE_NATIVE_DIALOG_FILE = 25 [Feature]` *(since 4.3)*: Display server supports spawning dialogs for selecting files or directories using the operating system's native look-and-feel. See `file_dialog_show`. `Windows, macOS, Linux (X11/Wayland), Android`
+- `FEATURE_NATIVE_DIALOG_FILE_EXTRA = 26 [Feature]` *(since 4.4)*: The display server supports all features of `FEATURE_NATIVE_DIALOG_FILE`, with the added functionality of Options and native dialog file access to `res://` and `user://` paths. See `file_dialog_show` and `file_dialog_with_options_show`. `Windows, macOS, Linux (X11/Wayland)`
+- `FEATURE_WINDOW_DRAG = 27 [Feature]` *(since 4.4)*: The display server supports initiating window drag and resize operations on demand. See `window_start_drag` and `window_start_resize`.
+- `FEATURE_SCREEN_EXCLUDE_FROM_CAPTURE = 28 [Feature]` *(since 4.4)*: Display server supports `WINDOW_FLAG_EXCLUDE_FROM_CAPTURE` window flag. `Windows, macOS`
+- `FEATURE_WINDOW_EMBEDDING = 29 [Feature]` *(since 4.4)*: Display server supports embedding a window from another process. `Windows, Linux (X11), macOS`
+- `FEATURE_NATIVE_DIALOG_FILE_MIME = 30 [Feature]` *(since 4.4)*: Native file selection dialog supports MIME types as filters.
+- `FEATURE_EMOJI_AND_SYMBOL_PICKER = 31 [Feature]` *(since 4.4)*: Display server supports system emoji and symbol picker. `Windows, macOS`
+- `FEATURE_NATIVE_COLOR_PICKER = 32 [Feature]` *(since 4.5)*: Display server supports native color picker. `Linux (X11/Wayland)`
+- `FEATURE_SELF_FITTING_WINDOWS = 33 [Feature]` *(since 4.5)*: Display server automatically fits popups according to the screen boundaries. Window nodes should not attempt to do that themselves.
+- `FEATURE_ACCESSIBILITY_SCREEN_READER = 34 [Feature]` *(since 4.5)*: Display server supports interaction with screen reader or Braille display. `Linux (X11/Wayland), macOS, Windows`
+- `FEATURE_HDR_OUTPUT = 35 [Feature]` *(since 4.7)*: Display server supports HDR output. `Linux (Wayland), macOS, iOS, visionOS, Windows`
+- `FEATURE_PIP_MODE = 36 [Feature]` *(since 4.7)*: Display server supports putting the application in picture-in-picture mode. `Android`
+- `FEATURE_EMBEDDED = 37 [Feature]` *(since 4.8)*: Display server is embedding windows to another process. `macOS`
+- `ROLE_UNKNOWN = 0 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Unknown or custom role.
+- `ROLE_DEFAULT_BUTTON = 1 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Default dialog button element.
+- `ROLE_AUDIO = 2 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Audio player element.
+- `ROLE_VIDEO = 3 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Video player element.
+- `ROLE_STATIC_TEXT = 4 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Non-editable text label.
+- `ROLE_CONTAINER = 5 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Container element. Elements with this role are used for internal structure and ignored by screen readers.
+- `ROLE_PANEL = 6 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Panel container element.
+- `ROLE_BUTTON = 7 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Button element.
+- `ROLE_LINK = 8 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Link element.
+- `ROLE_CHECK_BOX = 9 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Check box element.
+- `ROLE_RADIO_BUTTON = 10 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Radio button element.
+- `ROLE_CHECK_BUTTON = 11 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Check button element.
+- `ROLE_SCROLL_BAR = 12 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll bar element.
+- `ROLE_SCROLL_VIEW = 13 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll container element.
+- `ROLE_SPLITTER = 14 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Container splitter handle element.
+- `ROLE_SLIDER = 15 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Slider element.
+- `ROLE_SPIN_BUTTON = 16 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Spin box element.
+- `ROLE_PROGRESS_INDICATOR = 17 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Progress indicator element.
+- `ROLE_TEXT_FIELD = 18 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Editable text field element.
+- `ROLE_MULTILINE_TEXT_FIELD = 19 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Multiline editable text field element.
+- `ROLE_COLOR_PICKER = 20 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Color picker element.
+- `ROLE_TABLE = 21 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Table element.
+- `ROLE_CELL = 22 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Table/tree cell element.
+- `ROLE_ROW = 23 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Table/tree row element.
+- `ROLE_ROW_GROUP = 24 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Table/tree row group element.
+- `ROLE_ROW_HEADER = 25 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Table/tree row header element.
+- `ROLE_COLUMN_HEADER = 26 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Table/tree column header element.
+- `ROLE_TREE = 27 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Tree view element.
+- `ROLE_TREE_ITEM = 28 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Tree view item element.
+- `ROLE_LIST = 29 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: List element.
+- `ROLE_LIST_ITEM = 30 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: List item element.
+- `ROLE_LIST_BOX = 31 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: List view element.
+- `ROLE_LIST_BOX_OPTION = 32 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: List view item element.
+- `ROLE_TAB_BAR = 33 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Tab bar element.
+- `ROLE_TAB = 34 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Tab bar item element.
+- `ROLE_TAB_PANEL = 35 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Tab panel element.
+- `ROLE_MENU_BAR = 36 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Menu bar element.
+- `ROLE_MENU = 37 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Popup menu element.
+- `ROLE_MENU_ITEM = 38 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Popup menu item element.
+- `ROLE_MENU_ITEM_CHECK_BOX = 39 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Popup menu check button item element.
+- `ROLE_MENU_ITEM_RADIO = 40 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Popup menu radio button item element.
+- `ROLE_IMAGE = 41 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Image element.
+- `ROLE_WINDOW = 42 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Window element.
+- `ROLE_TITLE_BAR = 43 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Embedded window title bar element.
+- `ROLE_DIALOG = 44 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Dialog window element.
+- `ROLE_TOOLTIP = 45 [AccessibilityRole]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Tooltip element.
+- `ROLE_REGION = 46 [AccessibilityRole]` *(since 4.7)* **deprecated** Use `AccessibilityServer` instead.: Region/landmark element. Screen readers can navigate between regions using landmark navigation.
+- `ROLE_TEXT_RUN = 47 [AccessibilityRole]` *(since 4.7)* **deprecated** Use `AccessibilityServer` instead.: Unifor text run.
+- `POPUP_MENU = 0 [AccessibilityPopupType]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Popup menu.
+- `POPUP_LIST = 1 [AccessibilityPopupType]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Popup list.
+- `POPUP_TREE = 2 [AccessibilityPopupType]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Popup tree view.
+- `POPUP_DIALOG = 3 [AccessibilityPopupType]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Popup dialog.
+- `FLAG_HIDDEN = 0 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element is hidden for accessibility tools.
+- `FLAG_MULTISELECTABLE = 1 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element supports multiple item selection.
+- `FLAG_REQUIRED = 2 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element require user input.
+- `FLAG_VISITED = 3 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element is a visited link.
+- `FLAG_BUSY = 4 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element content is not ready (e.g. loading).
+- `FLAG_MODAL = 5 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element is modal window.
+- `FLAG_TOUCH_PASSTHROUGH = 6 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element allows touches to be passed through when a screen reader is in touch exploration mode.
+- `FLAG_READONLY = 7 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element is text field with selectable but read-only text.
+- `FLAG_DISABLED = 8 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element is disabled.
+- `FLAG_CLIPS_CHILDREN = 9 [AccessibilityFlags]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Element clips children.
+- `ACTION_CLICK = 0 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Single click action, callback argument is not set.
+- `ACTION_FOCUS = 1 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Focus action, callback argument is not set.
+- `ACTION_BLUR = 2 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Blur action, callback argument is not set.
+- `ACTION_COLLAPSE = 3 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Collapse action, callback argument is not set.
+- `ACTION_EXPAND = 4 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Expand action, callback argument is not set.
+- `ACTION_DECREMENT = 5 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Decrement action, callback argument is not set.
+- `ACTION_INCREMENT = 6 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Increment action, callback argument is not set.
+- `ACTION_HIDE_TOOLTIP = 7 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Hide tooltip action, callback argument is not set.
+- `ACTION_SHOW_TOOLTIP = 8 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Show tooltip action, callback argument is not set.
+- `ACTION_SET_TEXT_SELECTION = 9 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Set text selection action, callback argument is set to `Dictionary` with the following keys:
+- `ACTION_REPLACE_SELECTED_TEXT = 10 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Replace text action, callback argument is set to `String` with the replacement text.
+- `ACTION_SCROLL_BACKWARD = 11 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll backward action, callback argument is not set.
+- `ACTION_SCROLL_DOWN = 12 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll down action, callback argument is set to `AccessibilityScrollUnit`.
+- `ACTION_SCROLL_FORWARD = 13 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll forward action, callback argument is not set.
+- `ACTION_SCROLL_LEFT = 14 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll left action, callback argument is set to `AccessibilityScrollUnit`.
+- `ACTION_SCROLL_RIGHT = 15 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll right action, callback argument is set to `AccessibilityScrollUnit`.
+- `ACTION_SCROLL_UP = 16 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll up action, callback argument is set to `AccessibilityScrollUnit`.
+- `ACTION_SCROLL_INTO_VIEW = 17 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll into view action, callback argument is set to `AccessibilityScrollHint`.
+- `ACTION_SCROLL_TO_POINT = 18 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Scroll to point action, callback argument is set to `Vector2` with the relative point coordinates.
+- `ACTION_SET_SCROLL_OFFSET = 19 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Set scroll offset action, callback argument is set to `Vector2` with the scroll offset.
+- `ACTION_SET_VALUE = 20 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Set value action, callback argument is set to `String` or number with the new value.
+- `ACTION_SHOW_CONTEXT_MENU = 21 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Show context menu action, callback argument is not set.
+- `ACTION_CUSTOM = 22 [AccessibilityAction]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Custom action, callback argument is set to the integer action ID.
+- `LIVE_OFF = 0 [AccessibilityLiveMode]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Indicates that updates to the live region should not be presented.
+- `LIVE_POLITE = 1 [AccessibilityLiveMode]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Indicates that updates to the live region should be presented at the next opportunity (for example at the end of speaking the current sentence).
+- `LIVE_ASSERTIVE = 2 [AccessibilityLiveMode]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: Indicates that updates to the live region have the highest priority and should be presented immediately.
+- `SCROLL_UNIT_ITEM = 0 [AccessibilityScrollUnit]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: The amount by which to scroll. A single item of a list, line of text.
+- `SCROLL_UNIT_PAGE = 1 [AccessibilityScrollUnit]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: The amount by which to scroll. A single page.
+- `SCROLL_HINT_TOP_LEFT = 0 [AccessibilityScrollHint]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: A preferred position for the node scrolled into view. Top-left edge of the scroll container.
+- `SCROLL_HINT_BOTTOM_RIGHT = 1 [AccessibilityScrollHint]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: A preferred position for the node scrolled into view. Bottom-right edge of the scroll container.
+- `SCROLL_HINT_TOP_EDGE = 2 [AccessibilityScrollHint]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: A preferred position for the node scrolled into view. Top edge of the scroll container.
+- `SCROLL_HINT_BOTTOM_EDGE = 3 [AccessibilityScrollHint]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: A preferred position for the node scrolled into view. Bottom edge of the scroll container.
+- `SCROLL_HINT_LEFT_EDGE = 4 [AccessibilityScrollHint]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: A preferred position for the node scrolled into view. Left edge of the scroll container.
+- `SCROLL_HINT_RIGHT_EDGE = 5 [AccessibilityScrollHint]` *(since 4.5)* **deprecated** Use `AccessibilityServer` instead.: A preferred position for the node scrolled into view. Right edge of the scroll container.
+- `MOUSE_MODE_VISIBLE = 0 [MouseMode]`: Makes the mouse cursor visible if it is hidden.
+- `MOUSE_MODE_HIDDEN = 1 [MouseMode]`: Makes the mouse cursor hidden if it is visible.
+- `MOUSE_MODE_CAPTURED = 2 [MouseMode]`: Captures the mouse. The mouse will be hidden and its position locked at the center of the window manager's window.
+- `MOUSE_MODE_CONFINED = 3 [MouseMode]`: Confines the mouse cursor to the game window, and make it visible.
+- `MOUSE_MODE_CONFINED_HIDDEN = 4 [MouseMode]`: Confines the mouse cursor to the game window, and make it hidden.
+- `MOUSE_MODE_MAX = 5 [MouseMode]` *(since 4.4)*: Max value of the `MouseMode`.
+- `INVALID_SCREEN = -1` *(since 4.5)*: The ID that refers to a screen that does not exist. This is returned by some `DisplayServer` methods if no screen matches the requested result.
+- `SCREEN_WITH_MOUSE_FOCUS = -4` *(since 4.1)*: Represents the screen containing the mouse pointer.
+- `SCREEN_WITH_KEYBOARD_FOCUS = -3` *(since 4.1)*: Represents the screen containing the window with the keyboard focus.
+- `SCREEN_PRIMARY = -2`: Represents the primary screen.
+- `SCREEN_OF_MAIN_WINDOW = -1`: Represents the screen where the main window is located. This is usually the default value in functions that allow specifying one of several screens.
+- `MAIN_WINDOW_ID = 0`: The ID of the main window spawned by the engine, which can be passed to methods expecting a `window_id`.
+- `INVALID_WINDOW_ID = -1`: The ID that refers to a nonexistent window. This is returned by some `DisplayServer` methods if no window matches the requested result.
+- `INVALID_INDICATOR_ID = -1` *(since 4.3)*: The ID that refers to a nonexistent application status indicator.
+- `INVALID_NOTIFICATION_ID = -1` *(since 4.8)*: The ID that refers to a nonexistent toast notification.
+- `SCREEN_LANDSCAPE = 0 [ScreenOrientation]`: Default landscape orientation.
+- `SCREEN_PORTRAIT = 1 [ScreenOrientation]`: Default portrait orientation.
+- `SCREEN_REVERSE_LANDSCAPE = 2 [ScreenOrientation]`: Reverse landscape orientation (upside down).
+- `SCREEN_REVERSE_PORTRAIT = 3 [ScreenOrientation]`: Reverse portrait orientation (upside down).
+- `SCREEN_SENSOR_LANDSCAPE = 4 [ScreenOrientation]`: Automatic landscape orientation (default or reverse depending on sensor).
+- `SCREEN_SENSOR_PORTRAIT = 5 [ScreenOrientation]`: Automatic portrait orientation (default or reverse depending on sensor).
+- `SCREEN_SENSOR = 6 [ScreenOrientation]`: Automatic landscape or portrait orientation (default or reverse depending on sensor).
+- `SENSOR_ORIENTATION_UNDEFINED = 0 [SensorOrientation]` *(since 4.8)*: Unspecified screen sensor orientation.
+- `SENSOR_ORIENTATION_PORTRAIT = 1 [SensorOrientation]` *(since 4.8)*: Portrait orientation (either standard portrait or reverse portrait).
+- `SENSOR_ORIENTATION_LANDSCAPE = 2 [SensorOrientation]` *(since 4.8)*: Landscape orientation (either standard landscape or reverse landscape).
+- `KEYBOARD_TYPE_DEFAULT = 0 [VirtualKeyboardType]`: Default text virtual keyboard.
+- `KEYBOARD_TYPE_MULTILINE = 1 [VirtualKeyboardType]`: Multiline virtual keyboard.
+- `KEYBOARD_TYPE_NUMBER = 2 [VirtualKeyboardType]`: Virtual number keypad, useful for PIN entry.
+- `KEYBOARD_TYPE_NUMBER_DECIMAL = 3 [VirtualKeyboardType]`: Virtual number keypad, useful for entering fractional numbers.
+- `KEYBOARD_TYPE_PHONE = 4 [VirtualKeyboardType]`: Virtual phone number keypad.
+- `KEYBOARD_TYPE_EMAIL_ADDRESS = 5 [VirtualKeyboardType]`: Virtual keyboard with additional keys to assist with typing email addresses.
+- `KEYBOARD_TYPE_PASSWORD = 6 [VirtualKeyboardType]`: Virtual keyboard for entering a password. On most platforms, this should disable autocomplete and autocapitalization.
+- `KEYBOARD_TYPE_URL = 7 [VirtualKeyboardType]`: Virtual keyboard with additional keys to assist with typing URLs.
+- `CURSOR_ARROW = 0 [CursorShape]`: Arrow cursor shape. This is the default when not pointing anything that overrides the mouse cursor, such as a `LineEdit` or `TextEdit`.
+- `CURSOR_IBEAM = 1 [CursorShape]`: I-beam cursor shape. This is used by default when hovering a control that accepts text input, such as `LineEdit` or `TextEdit`.
+- `CURSOR_POINTING_HAND = 2 [CursorShape]`: Pointing hand cursor shape. This is used by default when hovering a `LinkButton` or a URL tag in a `RichTextLabel`.
+- `CURSOR_CROSS = 3 [CursorShape]`: Crosshair cursor. This is intended to be displayed when the user needs precise aim over an element, such as a rectangle selection tool or a color picker.
+- `CURSOR_WAIT = 4 [CursorShape]`: Wait cursor. On most cursor themes, this displays a spinning icon `besides` the arrow. Intended to be used for non-blocking operations (when the user can do something else at the moment). See also `CURSOR_BUSY`.
+- `CURSOR_BUSY = 5 [CursorShape]`: Wait cursor. On most cursor themes, this `replaces` the arrow with a spinning icon. Intended to be used for blocking operations (when the user can't do anything else at the moment). See also `CURSOR_WAIT`.
+- `CURSOR_DRAG = 6 [CursorShape]`: Dragging hand cursor. This is displayed during drag-and-drop operations. See also `CURSOR_CAN_DROP`.
+- `CURSOR_CAN_DROP = 7 [CursorShape]`: "Can drop" cursor. This is displayed during drag-and-drop operations if hovering over a `Control` that can accept the drag-and-drop event. On most cursor themes, this displays a dragging hand with an arrow symbol besides it. See also `CURSOR_DRAG`.
+- `CURSOR_FORBIDDEN = 8 [CursorShape]`: Forbidden cursor. This is displayed during drag-and-drop operations if the hovered `Control` can't accept the drag-and-drop event.
+- `CURSOR_VSIZE = 9 [CursorShape]`: Vertical resize cursor. Intended to be displayed when the hovered `Control` can be vertically resized using the mouse. See also `CURSOR_VSPLIT`.
+- `CURSOR_HSIZE = 10 [CursorShape]`: Horizontal resize cursor. Intended to be displayed when the hovered `Control` can be horizontally resized using the mouse. See also `CURSOR_HSPLIT`.
+- `CURSOR_BDIAGSIZE = 11 [CursorShape]`: Secondary diagonal resize cursor (top-right/bottom-left). Intended to be displayed when the hovered `Control` can be resized on both axes at once using the mouse.
+- `CURSOR_FDIAGSIZE = 12 [CursorShape]`: Main diagonal resize cursor (top-left/bottom-right). Intended to be displayed when the hovered `Control` can be resized on both axes at once using the mouse.
+- `CURSOR_MOVE = 13 [CursorShape]`: Move cursor. Intended to be displayed when the hovered `Control` can be moved using the mouse.
+- `CURSOR_VSPLIT = 14 [CursorShape]`: Vertical split cursor. This is displayed when hovering a `Control` with splits that can be vertically resized using the mouse, such as `VSplitContainer`. On some cursor themes, this cursor may have the same appearance as `CURSOR_VSIZE`.
+- `CURSOR_HSPLIT = 15 [CursorShape]`: Horizontal split cursor. This is displayed when hovering a `Control` with splits that can be horizontally resized using the mouse, such as `HSplitContainer`. On some cursor themes, this cursor may have the same appearance as `CURSOR_HSIZE`.
+- `CURSOR_HELP = 16 [CursorShape]`: Help cursor. On most cursor themes, this displays a question mark icon instead of the mouse cursor. Intended to be used when the user has requested help on the next element that will be clicked.
+- `CURSOR_MAX = 17 [CursorShape]`: Represents the size of the `CursorShape` enum.
+- `FILE_DIALOG_MODE_OPEN_FILE = 0 [FileDialogMode]` *(since 4.2)*: The native file dialog allows selecting one, and only one file.
+- `FILE_DIALOG_MODE_OPEN_FILES = 1 [FileDialogMode]` *(since 4.2)*: The native file dialog allows selecting multiple files.
+- `FILE_DIALOG_MODE_OPEN_DIR = 2 [FileDialogMode]` *(since 4.2)*: The native file dialog only allows selecting a directory, disallowing the selection of any file.
+- `FILE_DIALOG_MODE_OPEN_ANY = 3 [FileDialogMode]` *(since 4.2)*: The native file dialog allows selecting one file or directory.
+- `FILE_DIALOG_MODE_SAVE_FILE = 4 [FileDialogMode]` *(since 4.2)*: The native file dialog will warn when a file exists.
+- `WINDOW_MODE_WINDOWED = 0 [WindowMode]`: Windowed mode, i.e. `Window` doesn't occupy the whole screen (unless set to the size of the screen).
+- `WINDOW_MODE_MINIMIZED = 1 [WindowMode]`: Minimized window mode, i.e. `Window` is not visible and available on window manager's window list. Normally happens when the minimize button is pressed.
+- `WINDOW_MODE_MAXIMIZED = 2 [WindowMode]`: Maximized window mode, i.e. `Window` will occupy whole screen area except task bar and still display its borders. Normally happens when the maximize button is pressed.
+- `WINDOW_MODE_FULLSCREEN = 3 [WindowMode]`: Full screen mode with full multi-window support.
+- `WINDOW_MODE_EXCLUSIVE_FULLSCREEN = 4 [WindowMode]`: A single window full screen mode. This mode has less overhead, but only one window can be open on a given screen at a time (opening a child window or application switching will trigger a full screen transition).
+- `PROGRESS_STATE_NOPROGRESS = 0 [ProgressState]` *(since 4.7)*: Stops displaying progress and returns the button to its normal state.
+- `PROGRESS_STATE_INDETERMINATE = 1 [ProgressState]` *(since 4.7)*: The progress indicator shows an indeterminate progress.
+- `PROGRESS_STATE_NORMAL = 2 [ProgressState]` *(since 4.7)*: The progress indicator shows progress normally.
+- `PROGRESS_STATE_ERROR = 3 [ProgressState]` *(since 4.7)*: The progress indicator shows that an error has occurred.
+- `PROGRESS_STATE_PAUSED = 4 [ProgressState]` *(since 4.7)*: The progress indicator shows it was paused.
+- `WINDOW_FLAG_RESIZE_DISABLED = 0 [WindowFlags]`: The window can't be resized by dragging its resize grip. It's still possible to resize the window using `window_set_size`. This flag is ignored for full screen windows.
+- `WINDOW_FLAG_BORDERLESS = 1 [WindowFlags]`: The window do not have native title bar and other decorations. This flag is ignored for full-screen windows.
+- `WINDOW_FLAG_ALWAYS_ON_TOP = 2 [WindowFlags]`: The window is floating on top of all other windows. This flag is ignored for full-screen windows.
+- `WINDOW_FLAG_TRANSPARENT = 3 [WindowFlags]`: The window background can be transparent.
+- `WINDOW_FLAG_NO_FOCUS = 4 [WindowFlags]`: The window can't be focused. No-focus window will ignore all input, except mouse clicks.
+- `WINDOW_FLAG_POPUP = 5 [WindowFlags]`: Window is part of menu or `OptionButton` dropdown. This flag can't be changed when the window is visible. An active popup window will exclusively receive all input, without stealing focus from its parent. Popup windows are automatically closed when uses click outside it, or when an application is switched. Popup window must have transient parent set (see `window_set_transient`).
+- `WINDOW_FLAG_EXTEND_TO_TITLE = 6 [WindowFlags]`: Window content is expanded to the full size of the window. Unlike borderless window, the frame is left intact and can be used to resize the window, title bar is transparent, but have minimize/maximize/close buttons.
+- `WINDOW_FLAG_MOUSE_PASSTHROUGH = 7 [WindowFlags]`: All mouse events are passed to the underlying window of the same application.
+- `WINDOW_FLAG_SHARP_CORNERS = 8 [WindowFlags]` *(since 4.4)*: Window style is overridden, forcing sharp corners.
+- `WINDOW_FLAG_EXCLUDE_FROM_CAPTURE = 9 [WindowFlags]` *(since 4.4)*: Window is excluded from screenshots taken by `screen_get_image`, `screen_get_image_rect`, and `screen_get_pixel`.
+- `WINDOW_FLAG_POPUP_WM_HINT = 10 [WindowFlags]` *(since 4.5)*: Signals the window manager that this window is supposed to be an implementation-defined "popup" (usually a floating, borderless, untileable and immovable child window).
+- `WINDOW_FLAG_MINIMIZE_DISABLED = 11 [WindowFlags]` *(since 4.5)*: Window minimize button is disabled.
+- `WINDOW_FLAG_MAXIMIZE_DISABLED = 12 [WindowFlags]` *(since 4.5)*: Window maximize button is disabled.
+- `WINDOW_FLAG_MAX = 13 [WindowFlags]`: Represents the size of the `WindowFlags` enum.
+- `WINDOW_EVENT_MOUSE_ENTER = 0 [WindowEvent]`: Sent when the mouse pointer enters the window.
+- `WINDOW_EVENT_MOUSE_EXIT = 1 [WindowEvent]`: Sent when the mouse pointer exits the window.
+- `WINDOW_EVENT_FOCUS_IN = 2 [WindowEvent]`: Sent when the window grabs focus.
+- `WINDOW_EVENT_FOCUS_OUT = 3 [WindowEvent]`: Sent when the window loses focus.
+- `WINDOW_EVENT_CLOSE_REQUEST = 4 [WindowEvent]`: Sent when the user has attempted to close the window (e.g. close button is pressed).
+- `WINDOW_EVENT_GO_BACK_REQUEST = 5 [WindowEvent]`: Sent when the device "Back" button is pressed.
+- `WINDOW_EVENT_DPI_CHANGE = 6 [WindowEvent]`: Sent when the window is moved to the display with different DPI, or display DPI is changed.
+- `WINDOW_EVENT_TITLEBAR_CHANGE = 7 [WindowEvent]`: Sent when the window title bar decoration is changed (e.g. `WINDOW_FLAG_EXTEND_TO_TITLE` is set or window entered/exited full screen mode).
+- `WINDOW_EVENT_FORCE_CLOSE = 8 [WindowEvent]` *(since 4.5)*: Sent when the window has been forcibly closed by the display server. The window will immediately hide and clean any internal rendering references.
+- `WINDOW_EVENT_OUTPUT_MAX_LINEAR_VALUE_CHANGED = 9 [WindowEvent]` *(since 4.7)*: Sent when the output max linear value returned by `Window.get_output_max_linear_value` has changed.
+- `WINDOW_EDGE_TOP_LEFT = 0 [WindowResizeEdge]` *(since 4.4)*: Top-left edge of a window.
+- `WINDOW_EDGE_TOP = 1 [WindowResizeEdge]` *(since 4.4)*: Top edge of a window.
+- `WINDOW_EDGE_TOP_RIGHT = 2 [WindowResizeEdge]` *(since 4.4)*: Top-right edge of a window.
+- `WINDOW_EDGE_LEFT = 3 [WindowResizeEdge]` *(since 4.4)*: Left edge of a window.
+- `WINDOW_EDGE_RIGHT = 4 [WindowResizeEdge]` *(since 4.4)*: Right edge of a window.
+- `WINDOW_EDGE_BOTTOM_LEFT = 5 [WindowResizeEdge]` *(since 4.4)*: Bottom-left edge of a window.
+- `WINDOW_EDGE_BOTTOM = 6 [WindowResizeEdge]` *(since 4.4)*: Bottom edge of a window.
+- `WINDOW_EDGE_BOTTOM_RIGHT = 7 [WindowResizeEdge]` *(since 4.4)*: Bottom-right edge of a window.
+- `WINDOW_EDGE_MAX = 8 [WindowResizeEdge]` *(since 4.4)*: Represents the size of the `WindowResizeEdge` enum.
+- `NOTIFICATION_ACTIVATED = 0 [NotificationStatus]` *(since 4.8)*: User activates a toast notification through a click or touch.
+- `NOTIFICATION_DISMISSED = 1 [NotificationStatus]` *(since 4.8)*: A toast notification expires or is explicitly dismissed by the user.
+- `NOTIFICATION_FAILED = 2 [NotificationStatus]` *(since 4.8)*: Attempts to raise a toast notification failed.
+- `VSYNC_DISABLED = 0 [VSyncMode]`: No vertical synchronization, which means the engine will display frames as fast as possible (tearing may be visible). Framerate is unlimited (regardless of `Engine.max_fps`).
+- `VSYNC_ENABLED = 1 [VSyncMode]`: Default vertical synchronization mode, the image is displayed only on vertical blanking intervals (no tearing is visible). Framerate is limited by the monitor refresh rate (regardless of `Engine.max_fps`).
+- `VSYNC_ADAPTIVE = 2 [VSyncMode]`: Behaves like `VSYNC_DISABLED` when the framerate drops below the screen's refresh rate to reduce stuttering (tearing may be visible). Otherwise, vertical synchronization is enabled to avoid tearing. Framerate is limited by the monitor refresh rate (regardless of `Engine.max_fps`). Behaves like `VSYNC_ENABLED` when using the Compatibility rendering method.
+- `VSYNC_MAILBOX = 3 [VSyncMode]`: Displays the most recent image in the queue on vertical blanking intervals, while rendering to the other images (no tearing is visible). Framerate is unlimited (regardless of `Engine.max_fps`).
+- `DISPLAY_HANDLE = 0 [HandleType]`: Display handle:
+- `WINDOW_HANDLE = 1 [HandleType]`: Window handle:
+- `WINDOW_VIEW = 2 [HandleType]`: Window view:
+- `OPENGL_CONTEXT = 3 [HandleType]`: OpenGL context (only with the Compatibility renderer):
+- `EGL_DISPLAY = 4 [HandleType]` *(since 4.4)*: - Windows: `EGLDisplay` for the window (ANGLE).
+- `EGL_CONFIG = 5 [HandleType]` *(since 4.4)*: - Windows: `EGLConfig` for the window (ANGLE).
+- `GLX_VISUALID = 6 [HandleType]` *(since 4.7)*: The GLX `VisualID` for the window.
+- `GLX_FBCONFIG = 7 [HandleType]` *(since 4.7)*: The `GLXFBConfig` for the window.
+- `TTS_UTTERANCE_STARTED = 0 [TTSUtteranceEvent]`: Utterance has begun to be spoken.
+- `TTS_UTTERANCE_ENDED = 1 [TTSUtteranceEvent]`: Utterance was successfully finished.
+- `TTS_UTTERANCE_CANCELED = 2 [TTSUtteranceEvent]`: Utterance was canceled, or TTS service was unable to process it.
+- `TTS_UTTERANCE_BOUNDARY = 3 [TTSUtteranceEvent]`: Utterance reached a word or sentence boundary.

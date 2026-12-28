@@ -1,0 +1,702 @@
+# @GlobalScope (Godot 4.8)
+
+
+Global scope constants and functions.
+
+## Properties
+
+- `AccessibilityServer: AccessibilityServer` *(since 4.7)*: The `AccessibilityServer` singleton.
+- `AudioServer: AudioServer`: The `AudioServer` singleton.
+- `CameraServer: CameraServer`: The `CameraServer` singleton.
+- `ClassDB: ClassDB`: The `ClassDB` singleton.
+- `DisplayServer: DisplayServer`: The `DisplayServer` singleton.
+- `EditorInterface: EditorInterface` *(since 4.2)*: The `EditorInterface` singleton.
+- `Engine: Engine`: The `Engine` singleton.
+- `EngineDebugger: EngineDebugger`: The `EngineDebugger` singleton.
+- `GDExtensionManager: GDExtensionManager`: The `GDExtensionManager` singleton.
+- `GDScriptLanguageProtocol: GDScriptLanguageProtocol` *(since 4.7)*: The `GDScriptLanguageProtocol` singleton.
+- `Geometry2D: Geometry2D`: The `Geometry2D` singleton.
+- `Geometry3D: Geometry3D`: The `Geometry3D` singleton.
+- `IP: IP`: The `IP` singleton.
+- `Input: Input`: The `Input` singleton.
+- `InputMap: InputMap`: The `InputMap` singleton.
+- `JavaClassWrapper: JavaClassWrapper`: The `JavaClassWrapper` singleton.
+- `JavaScriptBridge: JavaScriptBridge`: The `JavaScriptBridge` singleton.
+- `Marshalls: Marshalls`: The `Marshalls` singleton.
+- `NativeMenu: NativeMenu` *(since 4.3)*: The `NativeMenu` singleton.
+- `NavigationMeshGenerator: NavigationMeshGenerator`: The `NavigationMeshGenerator` singleton.
+- `NavigationServer2D: NavigationServer2D`: The `NavigationServer2D` singleton.
+- `NavigationServer2DManager: NavigationServer2DManager` *(since 4.6)*: The `NavigationServer2DManager` singleton.
+- `NavigationServer3D: NavigationServer3D`: The `NavigationServer3D` singleton.
+- `NavigationServer3DManager: NavigationServer3DManager` *(since 4.6)*: The `NavigationServer3DManager` singleton.
+- `OS: OS`: The `OS` singleton.
+- `Performance: Performance`: The `Performance` singleton.
+- `PhysicsServer2D: PhysicsServer2D`: The `PhysicsServer2D` singleton.
+- `PhysicsServer2DManager: PhysicsServer2DManager`: The `PhysicsServer2DManager` singleton.
+- `PhysicsServer3D: PhysicsServer3D`: The `PhysicsServer3D` singleton.
+- `PhysicsServer3DManager: PhysicsServer3DManager`: The `PhysicsServer3DManager` singleton.
+- `ProjectSettings: ProjectSettings`: The `ProjectSettings` singleton.
+- `RenderingServer: RenderingServer`: The `RenderingServer` singleton.
+- `ResourceLoader: ResourceLoader`: The `ResourceLoader` singleton.
+- `ResourceSaver: ResourceSaver`: The `ResourceSaver` singleton.
+- `ResourceUID: ResourceUID`: The `ResourceUID` singleton.
+- `TextServerManager: TextServerManager`: The `TextServerManager` singleton.
+- `TextureStreaming: TextureStreaming` *(since 4.8)*: The `TextureStreaming` singleton.
+- `ThemeDB: ThemeDB`: The `ThemeDB` singleton.
+- `Time: Time`: The `Time` singleton.
+- `TranslationServer: TranslationServer`: The `TranslationServer` singleton.
+- `WorkerThreadPool: WorkerThreadPool`: The `WorkerThreadPool` singleton.
+- `XRServer: XRServer`: The `XRServer` singleton.
+
+## Methods
+
+- `abs(x: Variant) -> Variant`: Returns the absolute value of a `Variant` parameter `x` (i.e. non-negative value). Supported types: `, [float], `Vector2`, `Vector2i`, `Vector3`, `Vector3i`, `Vector4`, `Vector4i`.
+- `absf(x: float) -> float`: Returns the absolute value of float parameter `x` (i.e. positive value).
+- `absi(x: int) -> int`: Returns the absolute value of int parameter `x` (i.e. positive value).
+- `acos(x: float) -> float`: Returns the arc cosine of `x` in radians. Use to get the angle of cosine `x`. `x` will be clamped between `-1.0` and `1.0` (inclusive), in order to prevent `acos` from returning `@GDScript.NAN`.
+- `acosh(x: float) -> float` *(since 4.2)*: Returns the hyperbolic arc (also called inverse) cosine of `x`, returning a value in radians. Use it to get the angle from an angle's cosine in hyperbolic space if `x` is larger or equal to 1. For values of `x` lower than 1, it will return 0, in order to prevent `acosh` from returning `@GDScript.NAN`.
+- `angle_difference(from: float, to: float) -> float` *(since 4.2)*: Returns the difference between the two angles (in radians), in the range of `[-PI, +PI]`. When `from` and `to` are opposite, returns `-PI` if `from` is smaller than `to`, or `PI` otherwise.
+- `asin(x: float) -> float`: Returns the arc sine of `x` in radians. Use to get the angle of sine `x`. `x` will be clamped between `-1.0` and `1.0` (inclusive), in order to prevent `asin` from returning `@GDScript.NAN`.
+- `asinh(x: float) -> float` *(since 4.2)*: Returns the hyperbolic arc (also called inverse) sine of `x`, returning a value in radians. Use it to get the angle from an angle's sine in hyperbolic space.
+- `atan(x: float) -> float`: Returns the arc tangent of `x` in radians. Use it to get the angle from an angle's tangent in trigonometry.
+- `atan2(y: float, x: float) -> float`: Returns the arc tangent of `y/x` in radians. Use to get the angle of tangent `y/x`. To compute the value, the method takes into account the sign of both arguments in order to determine the quadrant.
+- `atanh(x: float) -> float` *(since 4.2)*: Returns the hyperbolic arc (also called inverse) tangent of `x`, returning a value in radians. Use it to get the angle from an angle's tangent in hyperbolic space if `x` is between -1 and 1 (non-inclusive).
+- `bezier_derivative(start: float, control_1: float, control_2: float, end: float, t: float) -> float`: Returns the derivative at the given `t` on a one-dimensional `Bézier curve` defined by the given `control_1`, `control_2`, and `end` points.
+- `bezier_interpolate(start: float, control_1: float, control_2: float, end: float, t: float) -> float`: Returns the point at the given `t` on a one-dimensional `Bézier curve` defined by the given `control_1`, `control_2`, and `end` points.
+- `bytes_to_var(bytes: PackedByteArray) -> Variant`: Decodes a byte array back to a `Variant` value, without decoding objects.
+- `bytes_to_var_with_objects(bytes: PackedByteArray) -> Variant`: Decodes a byte array back to a `Variant` value. Decoding objects is allowed.
+- `ceil(x: Variant) -> Variant`: Rounds `x` upward (towards positive infinity), returning the smallest whole number that is not less than `x`. Supported types: `, [float], `Vector2`, `Vector2i`, `Vector3`, `Vector3i`, `Vector4`, `Vector4i`.
+- `ceilf(x: float) -> float`: Rounds `x` upward (towards positive infinity), returning the smallest whole number that is not less than `x`.
+- `ceili(x: float) -> int`: Rounds `x` upward (towards positive infinity), returning the smallest whole number that is not less than `x`.
+- `clamp(value: Variant, min: Variant, max: Variant) -> Variant`: Clamps the `value`, returning a `Variant` not less than `min` and not more than `max`. Any values that can be compared with the less than and greater than operators will work.
+- `clampf(value: float, min: float, max: float) -> float`: Clamps the `value`, returning a [float] not less than `min` and not more than `max`.
+- `clampi(value: int, min: int, max: int) -> int`: Clamps the `value`, returning an ` not less than `min` and not more than `max`.
+- `cos(angle_rad: float) -> float`: Returns the cosine of angle `angle_rad` in radians.
+- `cosh(x: float) -> float`: Returns the hyperbolic cosine of `x` in radians.
+- `cubic_interpolate(from: float, to: float, pre: float, post: float, weight: float) -> float`: Cubic interpolates between two values by the factor defined in `weight` with `pre` and `post` values.
+- `cubic_interpolate_angle(from: float, to: float, pre: float, post: float, weight: float) -> float`: Cubic interpolates between two rotation values with shortest path by the factor defined in `weight` with `pre` and `post` values. See also `lerp_angle`.
+- `cubic_interpolate_angle_in_time(from: float, to: float, pre: float, post: float, weight: float, to_t: float, pre_t: float, post_t: float) -> float`: Cubic interpolates between two rotation values with shortest path by the factor defined in `weight` with `pre` and `post` values. See also `lerp_angle`.
+- `cubic_interpolate_in_time(from: float, to: float, pre: float, post: float, weight: float, to_t: float, pre_t: float, post_t: float) -> float`: Cubic interpolates between two values by the factor defined in `weight` with `pre` and `post` values.
+- `db_to_linear(db: float) -> float`: Converts from decibels to linear energy (audio).
+- `deg_to_rad(deg: float) -> float`: Converts an angle expressed in degrees to radians.
+- `ease(x: float, curve: float) -> float`: Returns an "eased" value of `x` based on an easing function defined with `curve`. This easing function is based on an exponent. The `curve` can be any floating-point number, with specific values leading to the following behaviors:
+- `error_string(error: int) -> String`: Returns a human-readable name for the given `Error` code.
+- `exp(x: float) -> float`: The natural exponential function. It raises the mathematical constant `e` to the power of `x` and returns it.
+- `floor(x: Variant) -> Variant`: Rounds `x` downward (towards negative infinity), returning the largest whole number that is not more than `x`. Supported types: `, [float], `Vector2`, `Vector2i`, `Vector3`, `Vector3i`, `Vector4`, `Vector4i`.
+- `floorf(x: float) -> float`: Rounds `x` downward (towards negative infinity), returning the largest whole number that is not more than `x`.
+- `floori(x: float) -> int`: Rounds `x` downward (towards negative infinity), returning the largest whole number that is not more than `x`.
+- `fmod(x: float, y: float) -> float`: Returns the floating-point remainder of `x` divided by `y`, keeping the sign of `x`.
+- `fposmod(x: float, y: float) -> float`: Returns the floating-point modulus of `x` divided by `y`, wrapping equally in positive and negative.
+- `hash(variable: Variant) -> int`: Returns the integer hash of the passed `variable`.
+- `instance_from_id(instance_id: int) -> Object`: Returns the `Object` that corresponds to `instance_id`. All Objects have a unique instance ID. See also `Object.get_instance_id`.
+- `inverse_lerp(from: float, to: float, weight: float) -> float`: Returns an interpolation or extrapolation factor considering the range specified in `from` and `to`, and the interpolated value specified in `weight`. The returned value will be between `0.0` and `1.0` if `weight` is between `from` and `to` (inclusive). If `weight` is located outside this range, then an extrapolation factor will be returned (return value lower than `0.0` or greater than `1.0`). Use `clamp` on the result of `inverse_lerp` if this is not desired.
+- `is_equal_approx(a: float, b: float) -> bool`: Returns `true` if `a` and `b` are approximately equal to each other.
+- `is_finite(x: float) -> bool`: Returns whether `x` is a finite value, i.e. it is not `@GDScript.NAN`, positive infinity, or negative infinity. See also `is_inf` and `is_nan`.
+- `is_inf(x: float) -> bool`: Returns `true` if `x` is either positive infinity or negative infinity. See also `is_finite` and `is_nan`.
+- `is_instance_id_valid(id: int) -> bool`: Returns `true` if the Object that corresponds to `id` is a valid object (e.g. has not been deleted from memory). All Objects have a unique instance ID.
+- `is_instance_valid(instance: Variant) -> bool`: Returns `true` if `instance` is a valid Object (e.g. has not been deleted from memory).
+- `is_nan(x: float) -> bool`: Returns `true` if `x` is a NaN ("Not a Number" or invalid) value. This method is needed as `@GDScript.NAN` is not equal to itself, which means `x == NAN` can't be used to check whether a value is a NaN.
+- `is_same(a: Variant, b: Variant) -> bool`: Returns `true`, for value types, if `a` and `b` share the same value. Returns `true`, for reference types, if the references of `a` and `b` are the same.
+- `is_zero_approx(x: float) -> bool`: Returns `true` if `x` is zero or almost zero. The comparison is done using a tolerance calculation with a small internal epsilon.
+- `lerp(from: Variant, to: Variant, weight: Variant) -> Variant`: Linearly interpolates between two values by the factor defined in `weight`. To perform interpolation, `weight` should be between `0.0` and `1.0` (inclusive). However, values outside this range are allowed and can be used to perform `extrapolation`. If this is not desired, use `clampf` to limit `weight`.
+- `lerp_angle(from: float, to: float, weight: float) -> float`: Linearly interpolates between two angles (in radians) by a `weight` value between 0.0 and 1.0.
+- `lerpf(from: float, to: float, weight: float) -> float`: Linearly interpolates between two values by the factor defined in `weight`. To perform interpolation, `weight` should be between `0.0` and `1.0` (inclusive). However, values outside this range are allowed and can be used to perform `extrapolation`. If this is not desired, use `clampf` on the result of this function.
+- `linear_to_db(lin: float) -> float`: Converts from linear energy to decibels (audio). Since volume is not normally linear, this can be used to implement volume sliders that behave as expected.
+- `log(x: float) -> float`: Returns the `natural logarithm` of `x` (base `e`, with `e` being approximately 2.71828). This is the amount of time needed to reach a certain level of continuous growth.
+- `max() -> Variant vararg`: Returns the maximum of the given numeric values. This function can take any number of arguments.
+- `maxf(a: float, b: float) -> float`: Returns the maximum of two [float] values.
+- `maxi(a: int, b: int) -> int`: Returns the maximum of two ` values.
+- `min() -> Variant vararg`: Returns the minimum of the given numeric values. This function can take any number of arguments.
+- `minf(a: float, b: float) -> float`: Returns the minimum of two [float] values.
+- `mini(a: int, b: int) -> int`: Returns the minimum of two ` values.
+- `move_toward(from: float, to: float, delta: float) -> float`: Moves `from` toward `to` by the `delta` amount. Will not go past `to`.
+- `nearest_po2(value: int) -> int`: Returns the smallest integer power of 2 that is greater than or equal to `value`.
+- `pingpong(value: float, length: float) -> float`: Wraps `value` between `0` and the `length`. If the limit is reached, the next value the function returns is decreased to the `0` side or increased to the `length` side (like a triangle wave). If `length` is less than zero, it becomes positive.
+- `posmod(x: int, y: int) -> int`: Returns the integer modulus of `x` divided by `y` that wraps equally in positive and negative.
+- `pow(base: float, exp: float) -> float`: Returns the result of `base` raised to the power of `exp`.
+- `print() -> void vararg`: Converts one or more arguments of any type to string in the best way possible and prints them to the console.
+- `print_rich() -> void vararg`: Converts one or more arguments of any type to string in the best way possible and prints them to the console.
+- `print_verbose() -> void vararg`: If verbose mode is enabled (`OS.is_stdout_verbose` returning `true`), converts one or more arguments of any type to string in the best way possible and prints them to the console.
+- `printerr() -> void vararg`: Prints one or more arguments to strings in the best way possible to standard error line.
+- `printraw() -> void vararg`: Prints one or more arguments to strings in the best way possible to the OS terminal. Unlike `print`, no newline is automatically added at the end.
+- `prints() -> void vararg`: Prints one or more arguments to the console with a space between each argument.
+- `printt() -> void vararg`: Prints one or more arguments to the console with a tab between each argument.
+- `push_error() -> void vararg`: Pushes an error message to Godot's built-in debugger and to the OS terminal.
+- `push_warning() -> void vararg`: Pushes a warning message to Godot's built-in debugger and to the OS terminal.
+- `rad_to_deg(rad: float) -> float`: Converts an angle expressed in radians to degrees.
+- `rand_from_seed(seed: int) -> PackedInt64Array`: Given a `seed`, returns a `PackedInt64Array` of size `2`, where its first element is the randomized ` value, and the second element is the same as `seed`. Passing the same `seed` consistently returns the same array.
+- `randf() -> float`: Returns a random floating-point value between `0.0` and `1.0` (inclusive).
+- `randf_range(from: float, to: float) -> float`: Returns a random floating-point value between `from` and `to` (inclusive).
+- `randfn(mean: float, deviation: float) -> float`: Returns a `normally-distributed`, pseudo-random floating-point value from the specified `mean` and a standard `deviation`. This is also known as a Gaussian distribution.
+- `randi() -> int`: Returns a random unsigned 32-bit integer. Use remainder to obtain a random value in the interval `[0, N - 1]` (where N is smaller than 2^32).
+- `randi_range(from: int, to: int) -> int`: Returns a random signed 32-bit integer between `from` and `to` (inclusive). If `to` is lesser than `from`, they are swapped.
+- `randomize() -> void`: Randomizes the seed (or the internal state) of the random number generator. The current implementation uses a number based on the device's time.
+- `remap(value: float, istart: float, istop: float, ostart: float, ostop: float) -> float`: Maps a `value` from range `` to `[ostart, ostop]`. See also `lerp` and `inverse_lerp`. If `value` is outside ``, then the resulting value will also be outside `[ostart, ostop]`. If this is not desired, use `clamp` on the result of this function.
+- `rid_allocate_id() -> int`: Allocates a unique ID which can be used by the implementation to construct an RID. This is used mainly from native extensions to implement servers.
+- `rid_from_int64(base: int) -> RID`: Creates an RID from a `base`. This is used mainly from native extensions to build servers.
+- `rotate_toward(from: float, to: float, delta: float) -> float` *(since 4.2)*: Rotates `from` toward `to` by the `delta` amount. Will not go past `to`.
+- `round(x: Variant) -> Variant`: Rounds `x` to the nearest whole number, with halfway cases rounded away from 0. Supported types: `, [float], `Vector2`, `Vector2i`, `Vector3`, `Vector3i`, `Vector4`, `Vector4i`.
+- `roundf(x: float) -> float`: Rounds `x` to the nearest whole number, with halfway cases rounded away from 0.
+- `roundi(x: float) -> int`: Rounds `x` to the nearest whole number, with halfway cases rounded away from 0.
+- `seed(base: int) -> void`: Sets the seed for the random number generator to `base`. Setting the seed manually can ensure consistent, repeatable results for most random functions.
+- `sign(x: Variant) -> Variant`: Returns the same type of `Variant` as `x`, with `-1` for negative values, `1` for positive values, and `0` for zeros. For `nan` values it returns 0.
+- `signf(x: float) -> float`: Returns `-1.0` if `x` is negative, `1.0` if `x` is positive, and `0.0` if `x` is zero. For `nan` values of `x` it returns 0.0.
+- `signi(x: int) -> int`: Returns `-1` if `x` is negative, `1` if `x` is positive, and `0` if `x` is zero.
+- `sin(angle_rad: float) -> float`: Returns the sine of angle `angle_rad` in radians.
+- `sinh(x: float) -> float`: Returns the hyperbolic sine of `x`.
+- `smoothstep(from: float, to: float, x: float) -> float`: Returns a smooth cubic Hermite interpolation between `0` and `1`.
+- `snapped(x: Variant, step: Variant) -> Variant`: Returns the multiple of `step` that is the closest to `x`. This can also be used to round a floating-point number to an arbitrary number of decimals.
+- `snappedf(x: float, step: float) -> float`: Returns the multiple of `step` that is the closest to `x`. This can also be used to round a floating-point number to an arbitrary number of decimals.
+- `snappedi(x: float, step: int) -> int`: Returns the multiple of `step` that is the closest to `x`.
+- `sqrt(x: float) -> float`: Returns the square root of `x`, where `x` is a non-negative number.
+- `step_decimals(x: float) -> int`: Returns the position of the first non-zero digit, after the decimal point. Note that the maximum return value is 10, which is a design decision in the implementation.
+- `str() -> String vararg`: Converts one or more arguments of any `Variant` type to a `String` in the best way possible.
+- `str_to_var(string: String) -> Variant`: Converts a formatted `string` that was returned by `var_to_str` to the original `Variant`.
+- `tan(angle_rad: float) -> float`: Returns the tangent of angle `angle_rad` in radians.
+- `tanh(x: float) -> float`: Returns the hyperbolic tangent of `x`.
+- `type_convert(variant: Variant, type: int) -> Variant` *(since 4.2)*: Converts the given `variant` to the given `type`, using the `Variant.Type` values. This method is generous with how it handles types, it can automatically convert between array types, convert numeric `String`s to `, and converting most things to `String`.
+- `type_string(type: int) -> String` *(since 4.2)*: Returns a human-readable name of the given `type`, using the `Variant.Type` values.
+- `typeof(variable: Variant) -> int`: Returns the internal type of the given `variable`, using the `Variant.Type` values.
+- `var_to_bytes(variable: Variant) -> PackedByteArray`: Encodes a `Variant` value to a byte array, without encoding objects. Deserialization can be done with `bytes_to_var`.
+- `var_to_bytes_with_objects(variable: Variant) -> PackedByteArray`: Encodes a `Variant` value to a byte array. Encoding objects is allowed (and can potentially include executable code). Deserialization can be done with `bytes_to_var_with_objects`.
+- `var_to_str(variable: Variant) -> String`: Converts a `Variant` `variable` to a formatted `String` that can then be parsed using `str_to_var`.
+- `weakref(obj: Variant) -> Variant`: Returns a `WeakRef` instance holding a weak reference to `obj`. Returns an empty `WeakRef` instance if `obj` is `null`. Prints an error and returns `null` if `obj` is neither `Object`-derived nor `null`.
+- `wrap(value: Variant, min: Variant, max: Variant) -> Variant`: Wraps the `Variant` `value` between `min` and `max`. `min` is `inclusive` while `max` is `exclusive`. This can be used for creating loop-like behavior or infinite surfaces.
+- `wrapf(value: float, min: float, max: float) -> float`: Wraps the float `value` between `min` and `max`. `min` is `inclusive` while `max` is `exclusive`. This can be used for creating loop-like behavior or infinite surfaces.
+- `wrapi(value: int, min: int, max: int) -> int`: Wraps the integer `value` between `min` and `max`. `min` is `inclusive` while `max` is `exclusive`. This can be used for creating loop-like behavior or infinite surfaces.
+
+## Constants
+
+- `SIDE_LEFT = 0 [Side]`: Left side, usually used for `Control` or `StyleBox`-derived classes.
+- `SIDE_TOP = 1 [Side]`: Top side, usually used for `Control` or `StyleBox`-derived classes.
+- `SIDE_RIGHT = 2 [Side]`: Right side, usually used for `Control` or `StyleBox`-derived classes.
+- `SIDE_BOTTOM = 3 [Side]`: Bottom side, usually used for `Control` or `StyleBox`-derived classes.
+- `CORNER_TOP_LEFT = 0 [Corner]`: Top-left corner.
+- `CORNER_TOP_RIGHT = 1 [Corner]`: Top-right corner.
+- `CORNER_BOTTOM_RIGHT = 2 [Corner]`: Bottom-right corner.
+- `CORNER_BOTTOM_LEFT = 3 [Corner]`: Bottom-left corner.
+- `VERTICAL = 1 [Orientation]`: General vertical alignment, usually used for `Separator`, `ScrollBar`, `Slider`, etc.
+- `HORIZONTAL = 0 [Orientation]`: General horizontal alignment, usually used for `Separator`, `ScrollBar`, `Slider`, etc.
+- `CLOCKWISE = 0 [ClockDirection]`: Clockwise rotation. Used by some methods (e.g. `Image.rotate_90`).
+- `COUNTERCLOCKWISE = 1 [ClockDirection]`: Counter-clockwise rotation. Used by some methods (e.g. `Image.rotate_90`).
+- `HORIZONTAL_ALIGNMENT_LEFT = 0 [HorizontalAlignment]`: Horizontal left alignment, usually for text-derived classes.
+- `HORIZONTAL_ALIGNMENT_CENTER = 1 [HorizontalAlignment]`: Horizontal center alignment, usually for text-derived classes.
+- `HORIZONTAL_ALIGNMENT_RIGHT = 2 [HorizontalAlignment]`: Horizontal right alignment, usually for text-derived classes.
+- `HORIZONTAL_ALIGNMENT_FILL = 3 [HorizontalAlignment]`: Expand row to fit width, usually for text-derived classes.
+- `VERTICAL_ALIGNMENT_TOP = 0 [VerticalAlignment]`: Vertical top alignment, usually for text-derived classes.
+- `VERTICAL_ALIGNMENT_CENTER = 1 [VerticalAlignment]`: Vertical center alignment, usually for text-derived classes.
+- `VERTICAL_ALIGNMENT_BOTTOM = 2 [VerticalAlignment]`: Vertical bottom alignment, usually for text-derived classes.
+- `VERTICAL_ALIGNMENT_FILL = 3 [VerticalAlignment]`: Expand rows to fit height, usually for text-derived classes.
+- `INLINE_ALIGNMENT_TOP_TO = 0 [InlineAlignment]`: Aligns the top of the inline object (e.g. image, table) to the position of the text specified by `INLINE_ALIGNMENT_TO_*` constant.
+- `INLINE_ALIGNMENT_CENTER_TO = 1 [InlineAlignment]`: Aligns the center of the inline object (e.g. image, table) to the position of the text specified by `INLINE_ALIGNMENT_TO_*` constant.
+- `INLINE_ALIGNMENT_BASELINE_TO = 3 [InlineAlignment]`: Aligns the baseline (user defined) of the inline object (e.g. image, table) to the position of the text specified by `INLINE_ALIGNMENT_TO_*` constant.
+- `INLINE_ALIGNMENT_BOTTOM_TO = 2 [InlineAlignment]`: Aligns the bottom of the inline object (e.g. image, table) to the position of the text specified by `INLINE_ALIGNMENT_TO_*` constant.
+- `INLINE_ALIGNMENT_TO_TOP = 0 [InlineAlignment]`: Aligns the position of the inline object (e.g. image, table) specified by `INLINE_ALIGNMENT_*_TO` constant to the top of the text.
+- `INLINE_ALIGNMENT_TO_CENTER = 4 [InlineAlignment]`: Aligns the position of the inline object (e.g. image, table) specified by `INLINE_ALIGNMENT_*_TO` constant to the center of the text.
+- `INLINE_ALIGNMENT_TO_BASELINE = 8 [InlineAlignment]`: Aligns the position of the inline object (e.g. image, table) specified by `INLINE_ALIGNMENT_*_TO` constant to the baseline of the text.
+- `INLINE_ALIGNMENT_TO_BOTTOM = 12 [InlineAlignment]`: Aligns inline object (e.g. image, table) to the bottom of the text.
+- `INLINE_ALIGNMENT_TOP = 0 [InlineAlignment]`: Aligns top of the inline object (e.g. image, table) to the top of the text. Equivalent to `INLINE_ALIGNMENT_TOP_TO | INLINE_ALIGNMENT_TO_TOP`.
+- `INLINE_ALIGNMENT_CENTER = 5 [InlineAlignment]`: Aligns center of the inline object (e.g. image, table) to the center of the text. Equivalent to `INLINE_ALIGNMENT_CENTER_TO | INLINE_ALIGNMENT_TO_CENTER`.
+- `INLINE_ALIGNMENT_BOTTOM = 14 [InlineAlignment]`: Aligns bottom of the inline object (e.g. image, table) to the bottom of the text. Equivalent to `INLINE_ALIGNMENT_BOTTOM_TO | INLINE_ALIGNMENT_TO_BOTTOM`.
+- `INLINE_ALIGNMENT_IMAGE_MASK = 3 [InlineAlignment]`: A bit mask for `INLINE_ALIGNMENT_*_TO` alignment constants.
+- `INLINE_ALIGNMENT_TEXT_MASK = 12 [InlineAlignment]`: A bit mask for `INLINE_ALIGNMENT_TO_*` alignment constants.
+- `EULER_ORDER_XYZ = 0 [EulerOrder]`: Specifies that Euler angles should be in intrinsic XYZ order. When composing, the rotations happen around the local X, Y, and Z axes, in that order. When decomposing, the order is reversed, first Z, then Y, and X last.
+- `EULER_ORDER_XZY = 1 [EulerOrder]`: Specifies that Euler angles should be in intrinsic XZY order. When composing, the rotations happen around the local X, Z, and Y axes, in that order. When decomposing, the order is reversed, first Y, then Z, and X last.
+- `EULER_ORDER_YXZ = 2 [EulerOrder]`: Specifies that Euler angles should be in intrinsic YXZ order. When composing, the rotations happen around the local Y, X, and Z axes, in that order. When decomposing, the order is reversed, first Z, then X, and Y last.
+- `EULER_ORDER_YZX = 3 [EulerOrder]`: Specifies that Euler angles should be in intrinsic YZX order. When composing, the rotations happen around the local Y, Z, and X axes, in that order. When decomposing, the order is reversed, first X, then Z, and Y last.
+- `EULER_ORDER_ZXY = 4 [EulerOrder]`: Specifies that Euler angles should be in intrinsic ZXY order. When composing, the rotations happen around the local Z, X, and Y axes, in that order. When decomposing, the order is reversed, first Y, then X, and Z last.
+- `EULER_ORDER_ZYX = 5 [EulerOrder]`: Specifies that Euler angles should be in intrinsic ZYX order. When composing, the rotations happen around the local Z, Y, and X axes, in that order. When decomposing, the order is reversed, first X, then Y, and Z last.
+- `KEY_NONE = 0 [Key]`: Enum value which doesn't correspond to any key. This is used to initialize `Key` properties with a generic state.
+- `KEY_SPECIAL = 4194304 [Key]`: Keycodes with this bit applied are non-printable.
+- `KEY_ESCAPE = 4194305 [Key]`: Escape key.
+- `KEY_TAB = 4194306 [Key]`: Tab key.
+- `KEY_BACKTAB = 4194307 [Key]`: Shift + Tab key.
+- `KEY_BACKSPACE = 4194308 [Key]`: Backspace key.
+- `KEY_ENTER = 4194309 [Key]`: Return key (on the main keyboard).
+- `KEY_KP_ENTER = 4194310 [Key]`: Enter key on the numeric keypad.
+- `KEY_INSERT = 4194311 [Key]`: Insert key.
+- `KEY_DELETE = 4194312 [Key]`: Delete key.
+- `KEY_PAUSE = 4194313 [Key]`: Pause key.
+- `KEY_PRINT = 4194314 [Key]`: Print Screen key.
+- `KEY_SYSREQ = 4194315 [Key]`: System Request key.
+- `KEY_CLEAR = 4194316 [Key]`: Clear key.
+- `KEY_HOME = 4194317 [Key]`: Home key.
+- `KEY_END = 4194318 [Key]`: End key.
+- `KEY_LEFT = 4194319 [Key]`: Left arrow key.
+- `KEY_UP = 4194320 [Key]`: Up arrow key.
+- `KEY_RIGHT = 4194321 [Key]`: Right arrow key.
+- `KEY_DOWN = 4194322 [Key]`: Down arrow key.
+- `KEY_PAGEUP = 4194323 [Key]`: Page Up key.
+- `KEY_PAGEDOWN = 4194324 [Key]`: Page Down key.
+- `KEY_SHIFT = 4194325 [Key]`: Shift key.
+- `KEY_CTRL = 4194326 [Key]`: Control key.
+- `KEY_META = 4194327 [Key]`: Meta key.
+- `KEY_ALT = 4194328 [Key]`: Alt key.
+- `KEY_CAPSLOCK = 4194329 [Key]`: Caps Lock key.
+- `KEY_NUMLOCK = 4194330 [Key]`: Num Lock key.
+- `KEY_SCROLLLOCK = 4194331 [Key]`: Scroll Lock key.
+- `KEY_F1 = 4194332 [Key]`: F1 key.
+- `KEY_F2 = 4194333 [Key]`: F2 key.
+- `KEY_F3 = 4194334 [Key]`: F3 key.
+- `KEY_F4 = 4194335 [Key]`: F4 key.
+- `KEY_F5 = 4194336 [Key]`: F5 key.
+- `KEY_F6 = 4194337 [Key]`: F6 key.
+- `KEY_F7 = 4194338 [Key]`: F7 key.
+- `KEY_F8 = 4194339 [Key]`: F8 key.
+- `KEY_F9 = 4194340 [Key]`: F9 key.
+- `KEY_F10 = 4194341 [Key]`: F10 key.
+- `KEY_F11 = 4194342 [Key]`: F11 key.
+- `KEY_F12 = 4194343 [Key]`: F12 key.
+- `KEY_F13 = 4194344 [Key]`: F13 key.
+- `KEY_F14 = 4194345 [Key]`: F14 key.
+- `KEY_F15 = 4194346 [Key]`: F15 key.
+- `KEY_F16 = 4194347 [Key]`: F16 key.
+- `KEY_F17 = 4194348 [Key]`: F17 key.
+- `KEY_F18 = 4194349 [Key]`: F18 key.
+- `KEY_F19 = 4194350 [Key]`: F19 key.
+- `KEY_F20 = 4194351 [Key]`: F20 key.
+- `KEY_F21 = 4194352 [Key]`: F21 key.
+- `KEY_F22 = 4194353 [Key]`: F22 key.
+- `KEY_F23 = 4194354 [Key]`: F23 key.
+- `KEY_F24 = 4194355 [Key]`: F24 key.
+- `KEY_F25 = 4194356 [Key]`: F25 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F26 = 4194357 [Key]`: F26 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F27 = 4194358 [Key]`: F27 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F28 = 4194359 [Key]`: F28 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F29 = 4194360 [Key]`: F29 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F30 = 4194361 [Key]`: F30 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F31 = 4194362 [Key]`: F31 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F32 = 4194363 [Key]`: F32 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F33 = 4194364 [Key]`: F33 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F34 = 4194365 [Key]`: F34 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_F35 = 4194366 [Key]`: F35 key. Only supported on macOS and Linux due to a Windows limitation.
+- `KEY_KP_MULTIPLY = 4194433 [Key]`: Multiply (*) key on the numeric keypad.
+- `KEY_KP_DIVIDE = 4194434 [Key]`: Divide (/) key on the numeric keypad.
+- `KEY_KP_SUBTRACT = 4194435 [Key]`: Subtract (-) key on the numeric keypad.
+- `KEY_KP_PERIOD = 4194436 [Key]`: Period (.) key on the numeric keypad.
+- `KEY_KP_ADD = 4194437 [Key]`: Add (+) key on the numeric keypad.
+- `KEY_KP_0 = 4194438 [Key]`: Number 0 on the numeric keypad.
+- `KEY_KP_1 = 4194439 [Key]`: Number 1 on the numeric keypad.
+- `KEY_KP_2 = 4194440 [Key]`: Number 2 on the numeric keypad.
+- `KEY_KP_3 = 4194441 [Key]`: Number 3 on the numeric keypad.
+- `KEY_KP_4 = 4194442 [Key]`: Number 4 on the numeric keypad.
+- `KEY_KP_5 = 4194443 [Key]`: Number 5 on the numeric keypad.
+- `KEY_KP_6 = 4194444 [Key]`: Number 6 on the numeric keypad.
+- `KEY_KP_7 = 4194445 [Key]`: Number 7 on the numeric keypad.
+- `KEY_KP_8 = 4194446 [Key]`: Number 8 on the numeric keypad.
+- `KEY_KP_9 = 4194447 [Key]`: Number 9 on the numeric keypad.
+- `KEY_MENU = 4194370 [Key]`: Context menu key.
+- `KEY_HYPER = 4194371 [Key]`: Hyper key. (On Linux/X11 only).
+- `KEY_HELP = 4194373 [Key]`: Help key.
+- `KEY_BACK = 4194376 [Key]`: Back key.
+- `KEY_FORWARD = 4194377 [Key]`: Forward key.
+- `KEY_STOP = 4194378 [Key]`: Media stop key.
+- `KEY_REFRESH = 4194379 [Key]`: Refresh key.
+- `KEY_VOLUMEDOWN = 4194380 [Key]`: Volume down key.
+- `KEY_VOLUMEMUTE = 4194381 [Key]`: Mute volume key.
+- `KEY_VOLUMEUP = 4194382 [Key]`: Volume up key.
+- `KEY_MEDIAPLAY = 4194388 [Key]`: Media play key.
+- `KEY_MEDIASTOP = 4194389 [Key]`: Media stop key.
+- `KEY_MEDIAPREVIOUS = 4194390 [Key]`: Previous song key.
+- `KEY_MEDIANEXT = 4194391 [Key]`: Next song key.
+- `KEY_MEDIARECORD = 4194392 [Key]`: Media record key.
+- `KEY_HOMEPAGE = 4194393 [Key]`: Home page key.
+- `KEY_FAVORITES = 4194394 [Key]`: Favorites key.
+- `KEY_SEARCH = 4194395 [Key]`: Search key.
+- `KEY_STANDBY = 4194396 [Key]`: Standby key.
+- `KEY_OPENURL = 4194397 [Key]`: Open URL / Launch Browser key.
+- `KEY_LAUNCHMAIL = 4194398 [Key]`: Launch Mail key.
+- `KEY_LAUNCHMEDIA = 4194399 [Key]`: Launch Media key.
+- `KEY_LAUNCH0 = 4194400 [Key]`: Launch Shortcut 0 key.
+- `KEY_LAUNCH1 = 4194401 [Key]`: Launch Shortcut 1 key.
+- `KEY_LAUNCH2 = 4194402 [Key]`: Launch Shortcut 2 key.
+- `KEY_LAUNCH3 = 4194403 [Key]`: Launch Shortcut 3 key.
+- `KEY_LAUNCH4 = 4194404 [Key]`: Launch Shortcut 4 key.
+- `KEY_LAUNCH5 = 4194405 [Key]`: Launch Shortcut 5 key.
+- `KEY_LAUNCH6 = 4194406 [Key]`: Launch Shortcut 6 key.
+- `KEY_LAUNCH7 = 4194407 [Key]`: Launch Shortcut 7 key.
+- `KEY_LAUNCH8 = 4194408 [Key]`: Launch Shortcut 8 key.
+- `KEY_LAUNCH9 = 4194409 [Key]`: Launch Shortcut 9 key.
+- `KEY_LAUNCHA = 4194410 [Key]`: Launch Shortcut A key.
+- `KEY_LAUNCHB = 4194411 [Key]`: Launch Shortcut B key.
+- `KEY_LAUNCHC = 4194412 [Key]`: Launch Shortcut C key.
+- `KEY_LAUNCHD = 4194413 [Key]`: Launch Shortcut D key.
+- `KEY_LAUNCHE = 4194414 [Key]`: Launch Shortcut E key.
+- `KEY_LAUNCHF = 4194415 [Key]`: Launch Shortcut F key.
+- `KEY_GLOBE = 4194416 [Key]`: "Globe" key on Mac / iPad keyboard.
+- `KEY_KEYBOARD = 4194417 [Key]`: "On-screen keyboard" key on iPad keyboard.
+- `KEY_JIS_EISU = 4194418 [Key]`: 英数 key on Mac keyboard.
+- `KEY_JIS_KANA = 4194419 [Key]`: かな key on Mac keyboard.
+- `KEY_UNKNOWN = 8388607 [Key]`: Unknown key.
+- `KEY_SPACE = 32 [Key]`: Space key.
+- `KEY_EXCLAM = 33 [Key]`: Exclamation mark (`!`) key.
+- `KEY_QUOTEDBL = 34 [Key]`: Double quotation mark (`"`) key.
+- `KEY_NUMBERSIGN = 35 [Key]`: Number sign or `hash` (`#`) key.
+- `KEY_DOLLAR = 36 [Key]`: Dollar sign (`$`) key.
+- `KEY_PERCENT = 37 [Key]`: Percent sign (`%`) key.
+- `KEY_AMPERSAND = 38 [Key]`: Ampersand (`&`) key.
+- `KEY_APOSTROPHE = 39 [Key]`: Apostrophe (`'`) key.
+- `KEY_PARENLEFT = 40 [Key]`: Left parenthesis (`(`) key.
+- `KEY_PARENRIGHT = 41 [Key]`: Right parenthesis (`)`) key.
+- `KEY_ASTERISK = 42 [Key]`: Asterisk (`*`) key.
+- `KEY_PLUS = 43 [Key]`: Plus (`+`) key.
+- `KEY_COMMA = 44 [Key]`: Comma (`,`) key.
+- `KEY_MINUS = 45 [Key]`: Minus (`-`) key.
+- `KEY_PERIOD = 46 [Key]`: Period (`.`) key.
+- `KEY_SLASH = 47 [Key]`: Slash (`/`) key.
+- `KEY_0 = 48 [Key]`: Number 0 key.
+- `KEY_1 = 49 [Key]`: Number 1 key.
+- `KEY_2 = 50 [Key]`: Number 2 key.
+- `KEY_3 = 51 [Key]`: Number 3 key.
+- `KEY_4 = 52 [Key]`: Number 4 key.
+- `KEY_5 = 53 [Key]`: Number 5 key.
+- `KEY_6 = 54 [Key]`: Number 6 key.
+- `KEY_7 = 55 [Key]`: Number 7 key.
+- `KEY_8 = 56 [Key]`: Number 8 key.
+- `KEY_9 = 57 [Key]`: Number 9 key.
+- `KEY_COLON = 58 [Key]`: Colon (`:`) key.
+- `KEY_SEMICOLON = 59 [Key]`: Semicolon (`;`) key.
+- `KEY_LESS = 60 [Key]`: Less-than sign (`<`) key.
+- `KEY_EQUAL = 61 [Key]`: Equal sign (`=`) key.
+- `KEY_GREATER = 62 [Key]`: Greater-than sign (`>`) key.
+- `KEY_QUESTION = 63 [Key]`: Question mark (`?`) key.
+- `KEY_AT = 64 [Key]`: At sign (`@`) key.
+- `KEY_A = 65 [Key]`: A key.
+- `KEY_B = 66 [Key]`: B key.
+- `KEY_C = 67 [Key]`: C key.
+- `KEY_D = 68 [Key]`: D key.
+- `KEY_E = 69 [Key]`: E key.
+- `KEY_F = 70 [Key]`: F key.
+- `KEY_G = 71 [Key]`: G key.
+- `KEY_H = 72 [Key]`: H key.
+- `KEY_I = 73 [Key]`: I key.
+- `KEY_J = 74 [Key]`: J key.
+- `KEY_K = 75 [Key]`: K key.
+- `KEY_L = 76 [Key]`: L key.
+- `KEY_M = 77 [Key]`: M key.
+- `KEY_N = 78 [Key]`: N key.
+- `KEY_O = 79 [Key]`: O key.
+- `KEY_P = 80 [Key]`: P key.
+- `KEY_Q = 81 [Key]`: Q key.
+- `KEY_R = 82 [Key]`: R key.
+- `KEY_S = 83 [Key]`: S key.
+- `KEY_T = 84 [Key]`: T key.
+- `KEY_U = 85 [Key]`: U key.
+- `KEY_V = 86 [Key]`: V key.
+- `KEY_W = 87 [Key]`: W key.
+- `KEY_X = 88 [Key]`: X key.
+- `KEY_Y = 89 [Key]`: Y key.
+- `KEY_Z = 90 [Key]`: Z key.
+- `KEY_BRACKETLEFT = 91 [Key]`: Left bracket (`[`) key.
+- `KEY_BACKSLASH = 92 [Key]`: Backslash (`\`) key.
+- `KEY_BRACKETRIGHT = 93 [Key]`: Right bracket (`]`) key.
+- `KEY_ASCIICIRCUM = 94 [Key]`: Caret (`^`) key.
+- `KEY_UNDERSCORE = 95 [Key]`: Underscore (`_`) key.
+- `KEY_QUOTELEFT = 96 [Key]`: Backtick (``) key.
+- `KEY_BRACELEFT = 123 [Key]`: Left brace (`{`) key.
+- `KEY_BAR = 124 [Key]`: Vertical bar or `pipe` (`|`) key.
+- `KEY_BRACERIGHT = 125 [Key]`: Right brace (`}`) key.
+- `KEY_ASCIITILDE = 126 [Key]`: Tilde (`~`) key.
+- `KEY_YEN = 165 [Key]`: Yen symbol (`¥`) key.
+- `KEY_SECTION = 167 [Key]`: Section sign (`§`) key.
+- `KEY_CODE_MASK = 8388607 [KeyModifierMask]`: Bit mask with all bits enabled except for modifier keys. Apply it to remove modifiers.
+- `KEY_MODIFIER_MASK = 2130706432 [KeyModifierMask]`: Bit mask with all modifier bits enabled. Apply it to isolate modifiers.
+- `KEY_MASK_CMD_OR_CTRL = 16777216 [KeyModifierMask]`: Automatically remapped to `KEY_META` on macOS and `KEY_CTRL` on other platforms, this mask is never set in the actual events, and should be used for key mapping only.
+- `KEY_MASK_SHIFT = 33554432 [KeyModifierMask]`: Shift key mask.
+- `KEY_MASK_ALT = 67108864 [KeyModifierMask]`: Alt or Option (on macOS) key mask.
+- `KEY_MASK_META = 134217728 [KeyModifierMask]`: Command (on macOS) or Meta/Windows key mask.
+- `KEY_MASK_CTRL = 268435456 [KeyModifierMask]`: Control key mask.
+- `KEY_MASK_KPAD = 536870912 [KeyModifierMask]`: Keypad key mask.
+- `KEY_MASK_GROUP_SWITCH = 1073741824 [KeyModifierMask]`: Group Switch key mask.
+- `KEY_LOCATION_UNSPECIFIED = 0 [KeyLocation]` *(since 4.3)*: Used for keys which only appear once, or when a comparison doesn't need to differentiate the `LEFT` and `RIGHT` versions.
+- `KEY_LOCATION_LEFT = 1 [KeyLocation]` *(since 4.3)*: A key which is to the left of its twin.
+- `KEY_LOCATION_RIGHT = 2 [KeyLocation]` *(since 4.3)*: A key which is to the right of its twin.
+- `MOUSE_BUTTON_NONE = 0 [MouseButton]`: Enum value which doesn't correspond to any mouse button. This is used to initialize `MouseButton` properties with a generic state.
+- `MOUSE_BUTTON_LEFT = 1 [MouseButton]`: Primary mouse button, usually assigned to the left button.
+- `MOUSE_BUTTON_RIGHT = 2 [MouseButton]`: Secondary mouse button, usually assigned to the right button.
+- `MOUSE_BUTTON_MIDDLE = 3 [MouseButton]`: Middle mouse button.
+- `MOUSE_BUTTON_WHEEL_UP = 4 [MouseButton]`: Mouse wheel scrolling up.
+- `MOUSE_BUTTON_WHEEL_DOWN = 5 [MouseButton]`: Mouse wheel scrolling down.
+- `MOUSE_BUTTON_WHEEL_LEFT = 6 [MouseButton]`: Mouse wheel left button (only present on some mice).
+- `MOUSE_BUTTON_WHEEL_RIGHT = 7 [MouseButton]`: Mouse wheel right button (only present on some mice).
+- `MOUSE_BUTTON_XBUTTON1 = 8 [MouseButton]`: Extra mouse button 1. This is sometimes present, usually to the sides of the mouse.
+- `MOUSE_BUTTON_XBUTTON2 = 9 [MouseButton]`: Extra mouse button 2. This is sometimes present, usually to the sides of the mouse.
+- `MOUSE_BUTTON_MASK_LEFT = 1 [MouseButtonMask]`: Primary mouse button mask, usually for the left button.
+- `MOUSE_BUTTON_MASK_RIGHT = 2 [MouseButtonMask]`: Secondary mouse button mask, usually for the right button.
+- `MOUSE_BUTTON_MASK_MIDDLE = 4 [MouseButtonMask]`: Middle mouse button mask.
+- `MOUSE_BUTTON_MASK_MB_XBUTTON1 = 128 [MouseButtonMask]`: Extra mouse button 1 mask.
+- `MOUSE_BUTTON_MASK_MB_XBUTTON2 = 256 [MouseButtonMask]`: Extra mouse button 2 mask.
+- `JOY_BUTTON_INVALID = -1 [JoyButton]`: An invalid game controller button.
+- `JOY_BUTTON_A = 0 [JoyButton]`: Game controller SDL button A. Corresponds to the bottom action button: Sony Cross, Xbox A, Nintendo B.
+- `JOY_BUTTON_B = 1 [JoyButton]`: Game controller SDL button B. Corresponds to the right action button: Sony Circle, Xbox B, Nintendo A.
+- `JOY_BUTTON_X = 2 [JoyButton]`: Game controller SDL button X. Corresponds to the left action button: Sony Square, Xbox X, Nintendo Y.
+- `JOY_BUTTON_Y = 3 [JoyButton]`: Game controller SDL button Y. Corresponds to the top action button: Sony Triangle, Xbox Y, Nintendo X.
+- `JOY_BUTTON_BACK = 4 [JoyButton]`: Game controller SDL back button. Corresponds to the Sony Select, Xbox Back, Nintendo - button.
+- `JOY_BUTTON_GUIDE = 5 [JoyButton]`: Game controller SDL guide button. Corresponds to the Sony PS, Xbox Home button.
+- `JOY_BUTTON_START = 6 [JoyButton]`: Game controller SDL start button. Corresponds to the Sony Options, Xbox Menu, Nintendo + button.
+- `JOY_BUTTON_LEFT_STICK = 7 [JoyButton]`: Game controller SDL left stick button. Corresponds to the Sony L3, Xbox L/LS button.
+- `JOY_BUTTON_RIGHT_STICK = 8 [JoyButton]`: Game controller SDL right stick button. Corresponds to the Sony R3, Xbox R/RS button.
+- `JOY_BUTTON_LEFT_SHOULDER = 9 [JoyButton]`: Game controller SDL left shoulder button. Corresponds to the Sony L1, Xbox LB button.
+- `JOY_BUTTON_RIGHT_SHOULDER = 10 [JoyButton]`: Game controller SDL right shoulder button. Corresponds to the Sony R1, Xbox RB button.
+- `JOY_BUTTON_DPAD_UP = 11 [JoyButton]`: Game controller D-pad up button.
+- `JOY_BUTTON_DPAD_DOWN = 12 [JoyButton]`: Game controller D-pad down button.
+- `JOY_BUTTON_DPAD_LEFT = 13 [JoyButton]`: Game controller D-pad left button.
+- `JOY_BUTTON_DPAD_RIGHT = 14 [JoyButton]`: Game controller D-pad right button.
+- `JOY_BUTTON_MISC1 = 15 [JoyButton]`: Game controller SDL miscellaneous button. Corresponds to Xbox share button, PS5 microphone button, Nintendo Switch capture button.
+- `JOY_BUTTON_PADDLE1 = 16 [JoyButton]`: Game controller SDL paddle 1 button.
+- `JOY_BUTTON_PADDLE2 = 17 [JoyButton]`: Game controller SDL paddle 2 button.
+- `JOY_BUTTON_PADDLE3 = 18 [JoyButton]`: Game controller SDL paddle 3 button.
+- `JOY_BUTTON_PADDLE4 = 19 [JoyButton]`: Game controller SDL paddle 4 button.
+- `JOY_BUTTON_TOUCHPAD = 20 [JoyButton]`: Game controller SDL touchpad button.
+- `JOY_BUTTON_MISC2 = 21 [JoyButton]` *(since 4.7)*: Game controller SDL miscellaneous button. Used by Nintendo Switch 2 Pro Controller and Horipad Steam controllers.
+- `JOY_BUTTON_MISC3 = 22 [JoyButton]` *(since 4.7)*: Game controller SDL miscellaneous button.
+- `JOY_BUTTON_MISC4 = 23 [JoyButton]` *(since 4.7)*: Game controller SDL miscellaneous button.
+- `JOY_BUTTON_MISC5 = 24 [JoyButton]` *(since 4.7)*: Game controller SDL miscellaneous button.
+- `JOY_BUTTON_MISC6 = 25 [JoyButton]` *(since 4.7)*: Game controller SDL miscellaneous button.
+- `JOY_BUTTON_SDL_MAX = 26 [JoyButton]`: The number of SDL game controller buttons.
+- `JOY_BUTTON_MAX = 128 [JoyButton]`: The maximum number of game controller buttons supported by the engine. The actual limit may be lower on specific platforms:
+- `JOY_AXIS_INVALID = -1 [JoyAxis]`: An invalid game controller axis.
+- `JOY_AXIS_LEFT_X = 0 [JoyAxis]`: Game controller left joystick x-axis.
+- `JOY_AXIS_LEFT_Y = 1 [JoyAxis]`: Game controller left joystick y-axis.
+- `JOY_AXIS_RIGHT_X = 2 [JoyAxis]`: Game controller right joystick x-axis.
+- `JOY_AXIS_RIGHT_Y = 3 [JoyAxis]`: Game controller right joystick y-axis.
+- `JOY_AXIS_TRIGGER_LEFT = 4 [JoyAxis]`: Game controller left trigger axis.
+- `JOY_AXIS_TRIGGER_RIGHT = 5 [JoyAxis]`: Game controller right trigger axis.
+- `JOY_AXIS_SDL_MAX = 6 [JoyAxis]`: The number of SDL game controller axes.
+- `JOY_AXIS_MAX = 10 [JoyAxis]`: The maximum number of game controller axes: OpenVR supports up to 5 Joysticks making a total of 10 axes.
+- `MIDI_MESSAGE_NONE = 0 [MIDIMessage]`: Does not correspond to any MIDI message. This is the default value of `InputEventMIDI.message`.
+- `MIDI_MESSAGE_NOTE_OFF = 8 [MIDIMessage]`: MIDI message sent when a note is released.
+- `MIDI_MESSAGE_NOTE_ON = 9 [MIDIMessage]`: MIDI message sent when a note is pressed.
+- `MIDI_MESSAGE_AFTERTOUCH = 10 [MIDIMessage]`: MIDI message sent to indicate a change in pressure while a note is being pressed down, also called aftertouch.
+- `MIDI_MESSAGE_CONTROL_CHANGE = 11 [MIDIMessage]`: MIDI message sent when a controller value changes. In a MIDI device, a controller is any input that doesn't play notes. These may include sliders for volume, balance, and panning, as well as switches and pedals. See the `General MIDI specification` for a small list.
+- `MIDI_MESSAGE_PROGRAM_CHANGE = 12 [MIDIMessage]`: MIDI message sent when the MIDI device changes its current instrument (also called `program` or `preset`).
+- `MIDI_MESSAGE_CHANNEL_PRESSURE = 13 [MIDIMessage]`: MIDI message sent to indicate a change in pressure for the whole channel. Some MIDI devices may send this instead of `MIDI_MESSAGE_AFTERTOUCH`.
+- `MIDI_MESSAGE_PITCH_BEND = 14 [MIDIMessage]`: MIDI message sent when the value of the pitch bender changes, usually a wheel on the MIDI device.
+- `MIDI_MESSAGE_SYSTEM_EXCLUSIVE = 240 [MIDIMessage]`: MIDI system exclusive (SysEx) message. This type of message is not standardized and it's highly dependent on the MIDI device sending it.
+- `MIDI_MESSAGE_QUARTER_FRAME = 241 [MIDIMessage]`: MIDI message sent every quarter frame to keep connected MIDI devices synchronized. Related to `MIDI_MESSAGE_TIMING_CLOCK`.
+- `MIDI_MESSAGE_SONG_POSITION_POINTER = 242 [MIDIMessage]`: MIDI message sent to jump onto a new position in the current sequence or song.
+- `MIDI_MESSAGE_SONG_SELECT = 243 [MIDIMessage]`: MIDI message sent to select a sequence or song to play.
+- `MIDI_MESSAGE_TUNE_REQUEST = 246 [MIDIMessage]`: MIDI message sent to request a tuning calibration. Used on analog synthesizers. Most modern MIDI devices do not need this message.
+- `MIDI_MESSAGE_TIMING_CLOCK = 248 [MIDIMessage]`: MIDI message sent 24 times after `MIDI_MESSAGE_QUARTER_FRAME`, to keep connected MIDI devices synchronized.
+- `MIDI_MESSAGE_START = 250 [MIDIMessage]`: MIDI message sent to start the current sequence or song from the beginning.
+- `MIDI_MESSAGE_CONTINUE = 251 [MIDIMessage]`: MIDI message sent to resume from the point the current sequence or song was paused.
+- `MIDI_MESSAGE_STOP = 252 [MIDIMessage]`: MIDI message sent to pause the current sequence or song.
+- `MIDI_MESSAGE_ACTIVE_SENSING = 254 [MIDIMessage]`: MIDI message sent repeatedly while the MIDI device is idle, to tell the receiver that the connection is alive. Most MIDI devices do not send this message.
+- `MIDI_MESSAGE_SYSTEM_RESET = 255 [MIDIMessage]`: MIDI message sent to reset a MIDI device to its default state, as if it was just turned on. It should not be sent when the MIDI device is being turned on.
+- `OK = 0 [Error]`: Methods that return `Error` return `OK` when no error occurred.
+- `FAILED = 1 [Error]`: Generic error.
+- `ERR_UNAVAILABLE = 2 [Error]`: Unavailable error.
+- `ERR_UNCONFIGURED = 3 [Error]`: Unconfigured error.
+- `ERR_UNAUTHORIZED = 4 [Error]`: Unauthorized error.
+- `ERR_PARAMETER_RANGE_ERROR = 5 [Error]`: Parameter range error.
+- `ERR_OUT_OF_MEMORY = 6 [Error]`: Out of memory (OOM) error.
+- `ERR_FILE_NOT_FOUND = 7 [Error]`: File: Not found error.
+- `ERR_FILE_BAD_DRIVE = 8 [Error]`: File: Bad drive error.
+- `ERR_FILE_BAD_PATH = 9 [Error]`: File: Bad path error.
+- `ERR_FILE_NO_PERMISSION = 10 [Error]`: File: No permission error.
+- `ERR_FILE_ALREADY_IN_USE = 11 [Error]`: File: Already in use error.
+- `ERR_FILE_CANT_OPEN = 12 [Error]`: File: Can't open error.
+- `ERR_FILE_CANT_WRITE = 13 [Error]`: File: Can't write error.
+- `ERR_FILE_CANT_READ = 14 [Error]`: File: Can't read error.
+- `ERR_FILE_UNRECOGNIZED = 15 [Error]`: File: Unrecognized error.
+- `ERR_FILE_CORRUPT = 16 [Error]`: File: Corrupt error.
+- `ERR_FILE_MISSING_DEPENDENCIES = 17 [Error]`: File: Missing dependencies error.
+- `ERR_FILE_EOF = 18 [Error]`: File: End of file (EOF) error.
+- `ERR_CANT_OPEN = 19 [Error]`: Can't open error.
+- `ERR_CANT_CREATE = 20 [Error]`: Can't create error.
+- `ERR_QUERY_FAILED = 21 [Error]`: Query failed error.
+- `ERR_ALREADY_IN_USE = 22 [Error]`: Already in use error.
+- `ERR_LOCKED = 23 [Error]`: Locked error.
+- `ERR_TIMEOUT = 24 [Error]`: Timeout error.
+- `ERR_CANT_CONNECT = 25 [Error]`: Can't connect error.
+- `ERR_CANT_RESOLVE = 26 [Error]`: Can't resolve error.
+- `ERR_CONNECTION_ERROR = 27 [Error]`: Connection error.
+- `ERR_CANT_ACQUIRE_RESOURCE = 28 [Error]`: Can't acquire resource error.
+- `ERR_CANT_FORK = 29 [Error]`: Can't fork process error.
+- `ERR_INVALID_DATA = 30 [Error]`: Invalid data error.
+- `ERR_INVALID_PARAMETER = 31 [Error]`: Invalid parameter error.
+- `ERR_ALREADY_EXISTS = 32 [Error]`: Already exists error.
+- `ERR_DOES_NOT_EXIST = 33 [Error]`: Does not exist error.
+- `ERR_DATABASE_CANT_READ = 34 [Error]`: Database: Read error.
+- `ERR_DATABASE_CANT_WRITE = 35 [Error]`: Database: Write error.
+- `ERR_COMPILATION_FAILED = 36 [Error]`: Compilation failed error.
+- `ERR_METHOD_NOT_FOUND = 37 [Error]`: Method not found error.
+- `ERR_LINK_FAILED = 38 [Error]`: Linking failed error.
+- `ERR_SCRIPT_FAILED = 39 [Error]`: Script failed error.
+- `ERR_CYCLIC_LINK = 40 [Error]`: Cycling link (import cycle) error.
+- `ERR_INVALID_DECLARATION = 41 [Error]`: Invalid declaration error.
+- `ERR_DUPLICATE_SYMBOL = 42 [Error]`: Duplicate symbol error.
+- `ERR_PARSE_ERROR = 43 [Error]`: Parse error.
+- `ERR_BUSY = 44 [Error]`: Busy error.
+- `ERR_SKIP = 45 [Error]`: Skip error.
+- `ERR_HELP = 46 [Error]`: Help error. Used internally when passing `--version` or `--help` as executable options.
+- `ERR_BUG = 47 [Error]`: Bug error, caused by an implementation issue in the method.
+- `ERR_PRINTER_ON_FIRE = 48 [Error]`: Printer on fire error (this is an easter egg, no built-in methods return this error code).
+- `PROPERTY_HINT_NONE = 0 [PropertyHint]`: The property has no hint for the editor. However, the hint string is still read, which can be used to specify a suffix for a property that has no range limit (see `PROPERTY_HINT_RANGE`'s description).
+- `PROPERTY_HINT_RANGE = 1 [PropertyHint]`: Hints that an `, [float], or packed/typed `Array` property containing ` or [float] types should be within a range specified via the hint string `"min,max"` or `"min,max,step"`. The hint string can optionally include `"or_greater"` and/or `"or_less"` to allow manual input going respectively above the max or below the min values.
+- `PROPERTY_HINT_ENUM = 2 [PropertyHint]`: Hints that an `, `String`, or `StringName` property is an enumerated value to pick in a list specified via a hint string.
+- `PROPERTY_HINT_ENUM_SUGGESTION = 3 [PropertyHint]`: Hints that a `String` or `StringName` property can be an enumerated value to pick in a list specified via a hint string such as `"Hello,Something,Else"`. See `PROPERTY_HINT_ENUM` for details.
+- `PROPERTY_HINT_EXP_EASING = 4 [PropertyHint]`: Hints that a [float] property should be edited using a curve editor showing an exponential easing function. The hint string can include `"attenuation"` to flip the curve horizontally and/or `"positive_only"` to exclude in/out easing and limit values to be greater than or equal to zero. This displays differently to a property that uses `PROPERTY_HINT_RANGE` with the `"exp"` keyword, as it's edited with a slider instead of a curve editor.
+- `PROPERTY_HINT_LINK = 5 [PropertyHint]`: Hints that a vector property should allow its components to be linked. For example, this allows `Vector2.x` and `Vector2.y` to be edited together. This hint is supported on `Vector2`, `Vector2i`, `Vector3`, `Vector3i`, `Vector4`, and `Vector4i`. The hint string can be used to specify a suffix indicating each value's unit with the `"suffix:px/s"` syntax.
+- `PROPERTY_HINT_FLAGS = 6 [PropertyHint]`: Hints that an ` property is a bitmask with named bit flags.
+- `PROPERTY_HINT_LAYERS_2D_RENDER = 7 [PropertyHint]`: Hints that an ` property is a bitmask using the optionally named 2D render layers.
+- `PROPERTY_HINT_LAYERS_2D_PHYSICS = 8 [PropertyHint]`: Hints that an ` property is a bitmask using the optionally named 2D physics layers.
+- `PROPERTY_HINT_LAYERS_2D_NAVIGATION = 9 [PropertyHint]`: Hints that an ` property is a bitmask using the optionally named 2D navigation layers.
+- `PROPERTY_HINT_LAYERS_3D_RENDER = 10 [PropertyHint]`: Hints that an ` property is a bitmask using the optionally named 3D render layers.
+- `PROPERTY_HINT_LAYERS_3D_PHYSICS = 11 [PropertyHint]`: Hints that an ` property is a bitmask using the optionally named 3D physics layers.
+- `PROPERTY_HINT_LAYERS_3D_NAVIGATION = 12 [PropertyHint]`: Hints that an ` property is a bitmask using the optionally named 3D navigation layers.
+- `PROPERTY_HINT_LAYERS_AVOIDANCE = 37 [PropertyHint]` *(since 4.1)*: Hints that an integer property is a bitmask using the optionally named avoidance layers.
+- `PROPERTY_HINT_FILE = 13 [PropertyHint]`: Hints that a `String` property is a path to a file. Editing it will show a file dialog for picking the path. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. By default the file will be stored as UID whenever available. You can use `ResourceUID` methods to convert it back to path. For storing a raw path, use `PROPERTY_HINT_FILE_PATH`.
+- `PROPERTY_HINT_DIR = 14 [PropertyHint]`: Hints that a `String` property is a path to a directory. Editing it will show a file dialog for picking the path.
+- `PROPERTY_HINT_GLOBAL_FILE = 15 [PropertyHint]`: Hints that a `String` property is an absolute path to a file outside the project folder. Editing it will show a file dialog for picking the path. The hint string can be a set of filters with wildcards, like `"*.png,*.jpg"`.
+- `PROPERTY_HINT_GLOBAL_DIR = 16 [PropertyHint]`: Hints that a `String` property is an absolute path to a directory outside the project folder. Editing it will show a file dialog for picking the path.
+- `PROPERTY_HINT_RESOURCE_TYPE = 17 [PropertyHint]`: Hints that a property is an instance of a `Resource`-derived type, optionally specified via the hint string (e.g. `"Texture2D"`). Editing it will show a popup menu of valid resource types to instantiate.
+- `PROPERTY_HINT_MULTILINE_TEXT = 18 [PropertyHint]`: Hints that a `String` property is text with line breaks. Editing it will show a text input field where line breaks can be typed.
+- `PROPERTY_HINT_EXPRESSION = 19 [PropertyHint]`: Hints that a `String` property is an `Expression`.
+- `PROPERTY_HINT_PLACEHOLDER_TEXT = 20 [PropertyHint]`: Hints that a `String` property should show a placeholder text on its input field, if empty. The hint string is the placeholder text to use.
+- `PROPERTY_HINT_COLOR_NO_ALPHA = 21 [PropertyHint]`: Hints that a `Color` property should be edited without affecting its transparency (`Color.a` is not editable).
+- `PROPERTY_HINT_OBJECT_ID = 22 [PropertyHint]`: Hints that the property's value is an object encoded as object ID, with its type specified in the hint string. Used by the debugger.
+- `PROPERTY_HINT_TYPE_STRING = 23 [PropertyHint]`: If a property is `String`, hints that the property represents a particular type (class). This allows to select a type from the create dialog. The property will store the selected type as a string.
+- `PROPERTY_HINT_NODE_PATH_TO_EDITED_NODE = 24 [PropertyHint]` **deprecated** This hint is not used by the engine.
+- `PROPERTY_HINT_OBJECT_TOO_BIG = 25 [PropertyHint]`: Hints that an object is too big to be sent via the debugger.
+- `PROPERTY_HINT_NODE_PATH_VALID_TYPES = 26 [PropertyHint]`: Hints that the hint string specifies valid node types for property of type `NodePath`.
+- `PROPERTY_HINT_SAVE_FILE = 27 [PropertyHint]`: Hints that a `String` property is a path to a file. Editing it will show a file dialog for picking the path for the file to be saved at. The dialog has access to the project's directory. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. See also `FileDialog.filters`.
+- `PROPERTY_HINT_GLOBAL_SAVE_FILE = 28 [PropertyHint]`: Hints that a `String` property is a path to a file. Editing it will show a file dialog for picking the path for the file to be saved at. The dialog has access to the entire filesystem. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. See also `FileDialog.filters`.
+- `PROPERTY_HINT_INT_IS_OBJECTID = 29 [PropertyHint]` **deprecated** This hint is not used by the engine.
+- `PROPERTY_HINT_INT_IS_POINTER = 30 [PropertyHint]`: Hints that an ` property is a pointer. Used by GDExtension.
+- `PROPERTY_HINT_ARRAY_TYPE = 31 [PropertyHint]`: Hints that a property is an `Array` with the stored type specified in the hint string. The hint string contains the type of the array (e.g. `"String"`).
+- `PROPERTY_HINT_DICTIONARY_TYPE = 38 [PropertyHint]` *(since 4.4)*: Hints that a property is a `Dictionary` with the stored types specified in the hint string. The hint string contains the key and value types separated by a semicolon (e.g. `"int;String"`).
+- `PROPERTY_HINT_LOCALE_ID = 32 [PropertyHint]`: Hints that a string property is a locale code. Editing it will show a locale dialog for picking language and country.
+- `PROPERTY_HINT_LOCALIZABLE_STRING = 33 [PropertyHint]`: Hints that a dictionary property is string translation map. Dictionary keys are locale codes and, values are translated strings.
+- `PROPERTY_HINT_NODE_TYPE = 34 [PropertyHint]`: Hints that a property is an instance of a `Node`-derived type, optionally specified via the hint string (e.g. `"Node2D"`). Editing it will show a dialog for picking a node from the scene.
+- `PROPERTY_HINT_HIDE_QUATERNION_EDIT = 35 [PropertyHint]`: Hints that a quaternion property should disable the temporary euler editor.
+- `PROPERTY_HINT_PASSWORD = 36 [PropertyHint]`: Hints that a string property is a password, and every character is replaced with the secret character.
+- `PROPERTY_HINT_TOOL_BUTTON = 39 [PropertyHint]` *(since 4.4)*: Hints that a `Callable` property should be displayed as a clickable button. When the button is pressed, the callable is called. The hint string specifies the button text and optionally an icon from the `"EditorIcons"` theme type.
+- `PROPERTY_HINT_ONESHOT = 40 [PropertyHint]` *(since 4.4)*: Hints that a property will be changed on its own after setting, such as `AudioStreamPlayer.playing` or `GPUParticles3D.emitting`.
+- `PROPERTY_HINT_GROUP_ENABLE = 42 [PropertyHint]` *(since 4.5)*: Hints that a boolean property will enable the feature associated with the group that it occurs in. The property will be displayed as a checkbox on the group header. Only works within a group or subgroup.
+- `PROPERTY_HINT_INPUT_NAME = 43 [PropertyHint]` *(since 4.5)*: Hints that a `String` or `StringName` property is the name of an input action. This allows the selection of any action name from the Input Map in the Project Settings. The hint string may contain two options separated by commas:
+- `PROPERTY_HINT_FILE_PATH = 44 [PropertyHint]` *(since 4.5)*: Like `PROPERTY_HINT_FILE`, but the property is stored as a raw path, not UID. That means the reference will be broken if you move the file. Consider using `PROPERTY_HINT_FILE` when possible.
+- `PROPERTY_HINT_AUDIO_BUS = 45 [PropertyHint]` *(since 4.8)*: Hints that a `String` or `StringName` property is the name of an audio bus. This allows the selection of predefined bus names registered with the audio server.
+- `PROPERTY_HINT_MAX = 46 [PropertyHint]`: Represents the size of the `PropertyHint` enum.
+- `PROPERTY_USAGE_NONE = 0 [PropertyUsageFlags]`: The property is not stored, and does not display in the editor. This is the default for non-exported properties.
+- `PROPERTY_USAGE_STORAGE = 2 [PropertyUsageFlags]`: The property is serialized and saved in the scene file (default for exported properties).
+- `PROPERTY_USAGE_EDITOR = 4 [PropertyUsageFlags]`: The property is shown in the `EditorInspector` (default for exported properties).
+- `PROPERTY_USAGE_INTERNAL = 8 [PropertyUsageFlags]`: The property is excluded from the class reference.
+- `PROPERTY_USAGE_CHECKABLE = 16 [PropertyUsageFlags]`: The property can be checked in the `EditorInspector`.
+- `PROPERTY_USAGE_CHECKED = 32 [PropertyUsageFlags]`: The property is checked in the `EditorInspector`.
+- `PROPERTY_USAGE_GROUP = 64 [PropertyUsageFlags]`: Used to group properties together in the editor. See `EditorInspector`.
+- `PROPERTY_USAGE_CATEGORY = 128 [PropertyUsageFlags]`: Used to categorize properties together in the editor.
+- `PROPERTY_USAGE_SUBGROUP = 256 [PropertyUsageFlags]`: Used to group properties together in the editor in a subgroup (under a group). See `EditorInspector`.
+- `PROPERTY_USAGE_CLASS_IS_BITFIELD = 512 [PropertyUsageFlags]`: The property is a bitfield, i.e. it contains multiple flags represented as bits.
+- `PROPERTY_USAGE_NO_INSTANCE_STATE = 1024 [PropertyUsageFlags]`: The property does not save its state in `PackedScene`.
+- `PROPERTY_USAGE_RESTART_IF_CHANGED = 2048 [PropertyUsageFlags]`: Editing the property prompts the user for restarting the editor.
+- `PROPERTY_USAGE_SCRIPT_VARIABLE = 4096 [PropertyUsageFlags]`: The property is a script variable. `PROPERTY_USAGE_SCRIPT_VARIABLE` can be used to distinguish between exported script variables from built-in variables (which don't have this usage flag). By default, `PROPERTY_USAGE_SCRIPT_VARIABLE` is `not` applied to variables that are created by overriding `Object._get_property_list` in a script.
+- `PROPERTY_USAGE_STORE_IF_NULL = 8192 [PropertyUsageFlags]`: The property value of type `Object` will be stored even if its value is `null`.
+- `PROPERTY_USAGE_UPDATE_ALL_IF_MODIFIED = 16384 [PropertyUsageFlags]`: If this property is modified, all inspector fields will be refreshed.
+- `PROPERTY_USAGE_SCRIPT_DEFAULT_VALUE = 32768 [PropertyUsageFlags]` **deprecated** This flag is not used by the engine.
+- `PROPERTY_USAGE_CLASS_IS_ENUM = 65536 [PropertyUsageFlags]`: The property is a variable of enum type, i.e. it only takes named integer constants from its associated enumeration.
+- `PROPERTY_USAGE_NIL_IS_VARIANT = 131072 [PropertyUsageFlags]`: If property has `nil` as default value, its type will be `Variant`.
+- `PROPERTY_USAGE_ARRAY = 262144 [PropertyUsageFlags]`: The property is the element count of a property array, i.e. a list of groups of related properties. Properties defined with this usage also need a specific `class_name` field in the form of `label,prefix`. The field may also include additional comma-separated options:
+- `PROPERTY_USAGE_ALWAYS_DUPLICATE = 524288 [PropertyUsageFlags]`: When duplicating a resource with `Resource.duplicate`, and this flag is set on a property of that resource, the property should always be duplicated, regardless of the `subresources` bool parameter.
+- `PROPERTY_USAGE_NEVER_DUPLICATE = 1048576 [PropertyUsageFlags]`: When duplicating a resource with `Resource.duplicate`, and this flag is set on a property of that resource, the property should never be duplicated, regardless of the `subresources` bool parameter.
+- `PROPERTY_USAGE_HIGH_END_GFX = 2097152 [PropertyUsageFlags]`: The property is only shown in the editor if modern renderers are supported (the Compatibility rendering method is excluded).
+- `PROPERTY_USAGE_NODE_PATH_FROM_SCENE_ROOT = 4194304 [PropertyUsageFlags]`: The `NodePath` property will always be relative to the scene's root. Mostly useful for local resources.
+- `PROPERTY_USAGE_RESOURCE_NOT_PERSISTENT = 8388608 [PropertyUsageFlags]`: Use when a resource is created on the fly, i.e. the getter will always return a different instance. `ResourceSaver` needs this information to properly save such resources.
+- `PROPERTY_USAGE_KEYING_INCREMENTS = 16777216 [PropertyUsageFlags]`: Inserting an animation key frame of this property will automatically increment the value, allowing to easily keyframe multiple values in a row.
+- `PROPERTY_USAGE_DEFERRED_SET_RESOURCE = 33554432 [PropertyUsageFlags]` **deprecated** This flag is not used by the engine.
+- `PROPERTY_USAGE_EDITOR_INSTANTIATE_OBJECT = 67108864 [PropertyUsageFlags]`: When this property is a `Resource` and base object is a `Node`, a resource instance will be automatically created whenever the node is created in the editor.
+- `PROPERTY_USAGE_EDITOR_BASIC_SETTING = 134217728 [PropertyUsageFlags]`: The property is considered a basic setting and will appear even when advanced mode is disabled. Used for project settings.
+- `PROPERTY_USAGE_READ_ONLY = 268435456 [PropertyUsageFlags]`: The property is read-only in the `EditorInspector`.
+- `PROPERTY_USAGE_SECRET = 536870912 [PropertyUsageFlags]` *(since 4.1)*: An export preset property with this flag contains confidential information and is stored separately from the rest of the export preset configuration.
+- `PROPERTY_USAGE_DEFAULT = 6 [PropertyUsageFlags]`: Default usage (storage and editor).
+- `PROPERTY_USAGE_NO_EDITOR = 2 [PropertyUsageFlags]`: Default usage but without showing the property in the editor (storage).
+- `METHOD_FLAG_NORMAL = 1 [MethodFlags]`: Flag for a normal method.
+- `METHOD_FLAG_EDITOR = 2 [MethodFlags]`: Flag for an editor method.
+- `METHOD_FLAG_CONST = 4 [MethodFlags]`: Flag for a constant method.
+- `METHOD_FLAG_VIRTUAL = 8 [MethodFlags]`: Flag for a virtual method.
+- `METHOD_FLAG_VARARG = 16 [MethodFlags]`: Flag for a method with a variable number of arguments.
+- `METHOD_FLAG_STATIC = 32 [MethodFlags]`: Flag for a static method.
+- `METHOD_FLAG_OBJECT_CORE = 64 [MethodFlags]`: Used internally. Allows to not dump core virtual methods (such as `Object._notification`) to the JSON API.
+- `METHOD_FLAG_VIRTUAL_REQUIRED = 128 [MethodFlags]` *(since 4.4)*: Flag for a virtual method that is required. In GDScript, this flag is set for abstract functions.
+- `METHOD_FLAGS_DEFAULT = 1 [MethodFlags]`: Default method flags (normal).
+- `UINT8_MAX = 255` *(since 4.7)*: Maximum value of an 8-bit unsigned integer.
+- `UINT16_MAX = 65535` *(since 4.7)*: Maximum value of a 16-bit unsigned integer.
+- `UINT32_MAX = 4294967295` *(since 4.7)*: Maximum value of a 32-bit unsigned integer.
+- `INT8_MIN = -128` *(since 4.7)*: Minimum value of an 8-bit signed integer.
+- `INT8_MAX = 127` *(since 4.7)*: Maximum value of an 8-bit signed integer.
+- `INT16_MIN = -32768` *(since 4.7)*: Minimum value of a 16-bit signed integer.
+- `INT16_MAX = 32767` *(since 4.7)*: Maximum value of a 16-bit signed integer.
+- `INT32_MIN = -2147483648` *(since 4.7)*: Minimum value of a 32-bit signed integer.
+- `INT32_MAX = 2147483647` *(since 4.7)*: Maximum value of a 32-bit signed integer.
+- `INT64_MIN = -9223372036854775808` *(since 4.7)*: Minimum value of a 64-bit signed integer.
+- `INT64_MAX = 9223372036854775807` *(since 4.7)*: Maximum value of a 64-bit signed integer.
+- `TYPE_NIL = 0 [Variant.Type]`: Variable is `null`.
+- `TYPE_BOOL = 1 [Variant.Type]`: Variable is of type `.
+- `TYPE_INT = 2 [Variant.Type]`: Variable is of type `.
+- `TYPE_FLOAT = 3 [Variant.Type]`: Variable is of type [float].
+- `TYPE_STRING = 4 [Variant.Type]`: Variable is of type `String`.
+- `TYPE_VECTOR2 = 5 [Variant.Type]`: Variable is of type `Vector2`.
+- `TYPE_VECTOR2I = 6 [Variant.Type]`: Variable is of type `Vector2i`.
+- `TYPE_RECT2 = 7 [Variant.Type]`: Variable is of type `Rect2`.
+- `TYPE_RECT2I = 8 [Variant.Type]`: Variable is of type `Rect2i`.
+- `TYPE_VECTOR3 = 9 [Variant.Type]`: Variable is of type `Vector3`.
+- `TYPE_VECTOR3I = 10 [Variant.Type]`: Variable is of type `Vector3i`.
+- `TYPE_TRANSFORM2D = 11 [Variant.Type]`: Variable is of type `Transform2D`.
+- `TYPE_VECTOR4 = 12 [Variant.Type]`: Variable is of type `Vector4`.
+- `TYPE_VECTOR4I = 13 [Variant.Type]`: Variable is of type `Vector4i`.
+- `TYPE_PLANE = 14 [Variant.Type]`: Variable is of type `Plane`.
+- `TYPE_QUATERNION = 15 [Variant.Type]`: Variable is of type `Quaternion`.
+- `TYPE_AABB = 16 [Variant.Type]`: Variable is of type `AABB`.
+- `TYPE_BASIS = 17 [Variant.Type]`: Variable is of type `Basis`.
+- `TYPE_TRANSFORM3D = 18 [Variant.Type]`: Variable is of type `Transform3D`.
+- `TYPE_PROJECTION = 19 [Variant.Type]`: Variable is of type `Projection`.
+- `TYPE_COLOR = 20 [Variant.Type]`: Variable is of type `Color`.
+- `TYPE_STRING_NAME = 21 [Variant.Type]`: Variable is of type `StringName`.
+- `TYPE_NODE_PATH = 22 [Variant.Type]`: Variable is of type `NodePath`.
+- `TYPE_RID = 23 [Variant.Type]`: Variable is of type `RID`.
+- `TYPE_OBJECT = 24 [Variant.Type]`: Variable is of type `Object`.
+- `TYPE_CALLABLE = 25 [Variant.Type]`: Variable is of type `Callable`.
+- `TYPE_SIGNAL = 26 [Variant.Type]`: Variable is of type `Signal`.
+- `TYPE_DICTIONARY = 27 [Variant.Type]`: Variable is of type `Dictionary`.
+- `TYPE_ARRAY = 28 [Variant.Type]`: Variable is of type `Array`.
+- `TYPE_PACKED_BYTE_ARRAY = 29 [Variant.Type]`: Variable is of type `PackedByteArray`.
+- `TYPE_PACKED_INT32_ARRAY = 30 [Variant.Type]`: Variable is of type `PackedInt32Array`.
+- `TYPE_PACKED_INT64_ARRAY = 31 [Variant.Type]`: Variable is of type `PackedInt64Array`.
+- `TYPE_PACKED_FLOAT32_ARRAY = 32 [Variant.Type]`: Variable is of type `PackedFloat32Array`.
+- `TYPE_PACKED_FLOAT64_ARRAY = 33 [Variant.Type]`: Variable is of type `PackedFloat64Array`.
+- `TYPE_PACKED_STRING_ARRAY = 34 [Variant.Type]`: Variable is of type `PackedStringArray`.
+- `TYPE_PACKED_VECTOR2_ARRAY = 35 [Variant.Type]`: Variable is of type `PackedVector2Array`.
+- `TYPE_PACKED_VECTOR3_ARRAY = 36 [Variant.Type]`: Variable is of type `PackedVector3Array`.
+- `TYPE_PACKED_COLOR_ARRAY = 37 [Variant.Type]`: Variable is of type `PackedColorArray`.
+- `TYPE_PACKED_VECTOR4_ARRAY = 38 [Variant.Type]` *(since 4.3)*: Variable is of type `PackedVector4Array`.
+- `TYPE_MAX = 39 [Variant.Type]`: Represents the size of the `Variant.Type` enum.
+- `OP_EQUAL = 0 [Variant.Operator]`: Equality operator (`==`).
+- `OP_NOT_EQUAL = 1 [Variant.Operator]`: Inequality operator (`!=`).
+- `OP_LESS = 2 [Variant.Operator]`: Less than operator (`<`).
+- `OP_LESS_EQUAL = 3 [Variant.Operator]`: Less than or equal operator (`<=`).
+- `OP_GREATER = 4 [Variant.Operator]`: Greater than operator (`>`).
+- `OP_GREATER_EQUAL = 5 [Variant.Operator]`: Greater than or equal operator (`>=`).
+- `OP_ADD = 6 [Variant.Operator]`: Addition operator (`+`).
+- `OP_SUBTRACT = 7 [Variant.Operator]`: Subtraction operator (`-`).
+- `OP_MULTIPLY = 8 [Variant.Operator]`: Multiplication operator (`*`).
+- `OP_DIVIDE = 9 [Variant.Operator]`: Division operator (`/`).
+- `OP_NEGATE = 10 [Variant.Operator]`: Unary negation operator (`-`).
+- `OP_POSITIVE = 11 [Variant.Operator]`: Unary plus operator (`+`).
+- `OP_MODULE = 12 [Variant.Operator]`: Remainder/modulo operator (`%`).
+- `OP_POWER = 13 [Variant.Operator]`: Power operator (`**`).
+- `OP_SHIFT_LEFT = 14 [Variant.Operator]`: Left shift operator (`<<`).
+- `OP_SHIFT_RIGHT = 15 [Variant.Operator]`: Right shift operator (`>>`).
+- `OP_BIT_AND = 16 [Variant.Operator]`: Bitwise AND operator (`&`).
+- `OP_BIT_OR = 17 [Variant.Operator]`: Bitwise OR operator (`|`).
+- `OP_BIT_XOR = 18 [Variant.Operator]`: Bitwise XOR operator (`^`).
+- `OP_BIT_NEGATE = 19 [Variant.Operator]`: Bitwise NOT operator (`~`).
+- `OP_AND = 20 [Variant.Operator]`: Logical AND operator (`and` or `&&`).
+- `OP_OR = 21 [Variant.Operator]`: Logical OR operator (`or` or `||`).
+- `OP_XOR = 22 [Variant.Operator]`: Logical XOR operator (not implemented in GDScript).
+- `OP_NOT = 23 [Variant.Operator]`: Logical NOT operator (`not` or `!`).
+- `OP_IN = 24 [Variant.Operator]`: Logical IN operator (`in`).
+- `OP_MAX = 25 [Variant.Operator]`: Represents the size of the `Variant.Operator` enum.
+
+## Removed (do NOT use, old AI training data may still suggest these)
+
+- `GodotSharp: GodotSharp` (last seen in 4.2)

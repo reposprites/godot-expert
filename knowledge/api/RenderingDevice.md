@@ -1,0 +1,723 @@
+# RenderingDevice (Godot 4.8)
+
+Inherits: `Object`
+
+Abstraction for working with modern low-level graphics APIs.
+
+## Methods
+
+- `barrier(from: int = 32767, to: int = 32767) -> void` **deprecated** Barriers are automatically inserted by RenderingDevice.: This method does nothing.
+- `blas_build(blas: RID) -> int` *(since 4.7)*: Builds the `blas`.
+- `blas_create(geometries: RDAccelerationStructureGeometry[], flags: int) -> RID` *(since 4.7)*: Creates a new Bottom-Level Acceleration Structure (BLAS). It can be accessed with the RID that is returned.
+- `buffer_clear(buffer: RID, offset: int, size_bytes: int) -> int`: Clears the contents of the `buffer`, clearing `size_bytes` bytes, starting at `offset`.
+- `buffer_copy(src_buffer: RID, dst_buffer: RID, src_offset: int, dst_offset: int, size: int) -> int` *(since 4.3)*: Copies `size` bytes from the `src_buffer` at `src_offset` into `dst_buffer` at `dst_offset`.
+- `buffer_get_data(buffer: RID, offset_bytes: int = 0, size_bytes: int = 0) -> PackedByteArray`: Returns a copy of the data of the specified `buffer`, optionally `offset_bytes` and `size_bytes` can be set to copy only a portion of the buffer.
+- `buffer_get_data_async(buffer: RID, callback: Callable, offset_bytes: int = 0, size_bytes: int = 0) -> int` *(since 4.4)*: Asynchronous version of `buffer_get_data`. RenderingDevice will call `callback` in a certain amount of frames with the data the buffer had at the time of the request.
+- `buffer_get_device_address(buffer: RID) -> int` *(since 4.4)*: Returns the address of the given `buffer` which can be passed to shaders in any way to access underlying data. Buffer must have been created with this feature enabled.
+- `buffer_update(buffer: RID, offset: int, size_bytes: int, data: PackedByteArray) -> int`: Updates a region of `size_bytes` bytes, starting at `offset`, in the buffer, with the specified `data`.
+- `capture_timestamp(name: String) -> void`: Creates a timestamp marker with the specified `name`. This is used for performance reporting with the `get_captured_timestamp_cpu_time`, `get_captured_timestamp_gpu_time` and `get_captured_timestamp_name` methods.
+- `compute_list_add_barrier(compute_list: int) -> void`: Raises a Vulkan compute barrier in the specified `compute_list`.
+- `compute_list_begin() -> int`: Starts a list of compute commands created with the `compute_*` methods. The returned value should be passed to other `compute_list_*` functions.
+- `compute_list_bind_compute_pipeline(compute_list: int, compute_pipeline: RID) -> void`: Tells the GPU what compute pipeline to use when processing the compute list. If the shader has changed since the last time this function was called, Godot will unbind all descriptor sets and will re-bind them inside `compute_list_dispatch`.
+- `compute_list_bind_uniform_set(compute_list: int, uniform_set: RID, set_index: int) -> void`: Binds the `uniform_set` to this `compute_list`. Godot ensures that all textures in the uniform set have the correct Vulkan access masks. If Godot had to change access masks of textures, it will raise a Vulkan image memory barrier.
+- `compute_list_dispatch(compute_list: int, x_groups: int, y_groups: int, z_groups: int) -> void`: Submits the compute list for processing on the GPU. This is the compute equivalent to `draw_list_draw`.
+- `compute_list_dispatch_indirect(compute_list: int, buffer: RID, offset: int) -> void` *(since 4.3)*: Submits the compute list for processing on the GPU with the given group counts stored in the `buffer` at `offset`. Buffer must have been created with `STORAGE_BUFFER_USAGE_DISPATCH_INDIRECT` flag.
+- `compute_list_end() -> void`: Finishes a list of compute commands created with the `compute_*` methods.
+- `compute_list_set_push_constant(compute_list: int, buffer: PackedByteArray, size_bytes: int) -> void`: Sets the push constant data to `buffer` for the specified `compute_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the `PackedByteArray.size` method on the passed `buffer`).
+- `compute_pipeline_create(shader: RID, specialization_constants: RDPipelineSpecializationConstant[] = []) -> RID`: Creates a new compute pipeline. It can be accessed with the RID that is returned.
+- `compute_pipeline_is_valid(compute_pipeline: RID) -> bool`: Returns `true` if the compute pipeline specified by the `compute_pipeline` RID is valid, `false` otherwise.
+- `create_local_device() -> RenderingDevice`: Create a new local `RenderingDevice`. This is most useful for performing compute operations on the GPU independently from the rest of the engine.
+- `draw_command_begin_label(name: String, color: Color) -> void`: Create a command buffer debug label region that can be displayed in third-party tools such as `RenderDoc`. All regions must be ended with a `draw_command_end_label` call. When viewed from the linear series of submissions to a single queue, calls to `draw_command_begin_label` and `draw_command_end_label` must be matched and balanced.
+- `draw_command_end_label() -> void`: Ends the command buffer debug label region started by a `draw_command_begin_label` call.
+- `draw_command_insert_label(name: String, color: Color) -> void` **deprecated** Inserting labels no longer applies due to command reordering.: This method does nothing.
+- `draw_list_begin(framebuffer: RID, draw_flags: int = 0, clear_color_values: PackedColorArray = PackedColorArray(), clear_depth_value: float = 1.0, clear_stencil_value: int = 0, region: Rect2 = Rect2(0, 0, 0, 0), breadcrumb: int = 0) -> int`: Starts a list of raster drawing commands created with the `draw_*` methods. The returned value should be passed to other `draw_list_*` functions.
+- `draw_list_begin_for_screen(screen: int = 0, clear_color: Color = Color(0, 0, 0, 1)) -> int`: High-level variant of `draw_list_begin`, with the parameters automatically being adjusted for drawing onto the window specified by the `screen` ID.
+- `draw_list_begin_split(framebuffer: RID, splits: int, initial_color_action: int, final_color_action: int, initial_depth_action: int, final_depth_action: int, clear_color_values: PackedColorArray = PackedColorArray(), clear_depth: float = 1.0, clear_stencil: int = 0, region: Rect2 = Rect2(0, 0, 0, 0), storage_textures: RID[] = []) -> PackedInt64Array` **deprecated** Split draw lists are used automatically by RenderingDevice.: This method does nothing and always returns an empty `PackedInt64Array`.
+- `draw_list_bind_index_array(draw_list: int, index_array: RID) -> void`: Binds `index_array` to the specified `draw_list`.
+- `draw_list_bind_render_pipeline(draw_list: int, render_pipeline: RID) -> void`: Binds `render_pipeline` to the specified `draw_list`.
+- `draw_list_bind_uniform_set(draw_list: int, uniform_set: RID, set_index: int) -> void`: Binds `uniform_set` to the specified `draw_list`. A `set_index` must also be specified, which is an identifier starting from `0` that must match the one expected by the draw list.
+- `draw_list_bind_vertex_array(draw_list: int, vertex_array: RID) -> void`: Binds `vertex_array` to the specified `draw_list`.
+- `draw_list_bind_vertex_buffers_format(draw_list: int, vertex_format: int, vertex_count: int, vertex_buffers: RID[], offsets: PackedInt64Array = PackedInt64Array()) -> void` *(since 4.6)*: Binds a set of `vertex_buffers` directly to the specified `draw_list` using `vertex_format` without creating a vertex array RID. Provide the number of vertices in `vertex_count`; optional per-buffer byte `offsets` may also be supplied.
+- `draw_list_disable_scissor(draw_list: int) -> void`: Removes and disables the scissor rectangle for the specified `draw_list`. See also `draw_list_enable_scissor`.
+- `draw_list_draw(draw_list: int, use_indices: bool, instances: int, procedural_vertex_count: int = 0) -> void`: Submits `draw_list` for rendering on the GPU. This is the raster equivalent to `compute_list_dispatch`.
+- `draw_list_draw_indirect(draw_list: int, use_indices: bool, buffer: RID, offset: int = 0, draw_count: int = 1, stride: int = 0) -> void` *(since 4.4)*: Submits `draw_list` for rendering on the GPU with the given parameters stored in the `buffer` at `offset`. Parameters being integers: vertex count, instance count, first vertex, first instance. And when using indices: index count, instance count, first index, vertex offset, first instance. Buffer must have been created with `STORAGE_BUFFER_USAGE_DISPATCH_INDIRECT` flag.
+- `draw_list_enable_scissor(draw_list: int, rect: Rect2 = Rect2(0, 0, 0, 0)) -> void`: Creates a scissor rectangle and enables it for the specified `draw_list`. Scissor rectangles are used for clipping by discarding fragments that fall outside a specified rectangular portion of the screen. See also `draw_list_disable_scissor`.
+- `draw_list_end() -> void`: Finishes a list of raster drawing commands created with the `draw_*` methods.
+- `draw_list_set_blend_constants(draw_list: int, color: Color) -> void`: Sets blend constants for the specified `draw_list` to `color`. Blend constants are used only if the graphics pipeline is created with `DYNAMIC_STATE_BLEND_CONSTANTS` flag set.
+- `draw_list_set_push_constant(draw_list: int, buffer: PackedByteArray, size_bytes: int) -> void`: Sets the push constant data to `buffer` for the specified `draw_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the `PackedByteArray.size` method on the passed `buffer`).
+- `draw_list_switch_to_next_pass() -> int`: Switches to the next draw pass.
+- `draw_list_switch_to_next_pass_split(splits: int) -> PackedInt64Array` **deprecated** Split draw lists are used automatically by RenderingDevice.: This method does nothing and always returns an empty `PackedInt64Array`.
+- `framebuffer_create(textures: RID[], validate_with_format: int = -1, view_count: int = 1) -> RID`: Creates a new framebuffer. It can be accessed with the RID that is returned.
+- `framebuffer_create_empty(size: Vector2i, samples: int = 0, validate_with_format: int = -1) -> RID`: Creates a new empty framebuffer. It can be accessed with the RID that is returned.
+- `framebuffer_create_multipass(textures: RID[], passes: RDFramebufferPass[], validate_with_format: int = -1, view_count: int = 1) -> RID`: Creates a new multipass framebuffer. It can be accessed with the RID that is returned.
+- `framebuffer_format_create(attachments: RDAttachmentFormat[], view_count: int = 1) -> int`: Creates a new framebuffer format with the specified `attachments` and `view_count`. Returns the new framebuffer's unique framebuffer format ID.
+- `framebuffer_format_create_empty(samples: int = 0) -> int`: Creates a new empty framebuffer format with the specified number of `samples` and returns its ID.
+- `framebuffer_format_create_multipass(attachments: RDAttachmentFormat[], passes: RDFramebufferPass[], view_count: int = 1) -> int`: Creates a multipass framebuffer format with the specified `attachments`, `passes` and `view_count` and returns its ID. If `view_count` is greater than or equal to `2`, enables multiview which is used for VR rendering. This requires support for the Vulkan multiview extension.
+- `framebuffer_format_get_texture_samples(format: int, render_pass: int = 0) -> int`: Returns the number of texture samples used for the given framebuffer `format` ID (returned by `framebuffer_get_format`).
+- `framebuffer_get_format(framebuffer: RID) -> int`: Returns the format ID of the framebuffer specified by the `framebuffer` RID. This ID is guaranteed to be unique for the same formats and does not need to be freed.
+- `framebuffer_is_valid(framebuffer: RID) -> bool const`: Returns `true` if the framebuffer specified by the `framebuffer` RID is valid, `false` otherwise.
+- `free_rid(rid: RID) -> void`: Tries to free an object in the RenderingDevice. To avoid memory leaks, this should be called after using an object as memory management does not occur automatically when using RenderingDevice directly.
+- `full_barrier() -> void` **deprecated** Barriers are automatically inserted by RenderingDevice.: This method does nothing.
+- `get_captured_timestamp_cpu_time(index: int) -> int const`: Returns the timestamp in CPU time for the rendering step specified by `index` (in microseconds since the engine started). See also `get_captured_timestamp_gpu_time` and `capture_timestamp`.
+- `get_captured_timestamp_gpu_time(index: int) -> int const`: Returns the timestamp in GPU time for the rendering step specified by `index` (in nanoseconds since the engine started). See also `get_captured_timestamp_cpu_time` and `capture_timestamp`.
+- `get_captured_timestamp_name(index: int) -> String const`: Returns the timestamp's name for the rendering step specified by `index`. See also `capture_timestamp`.
+- `get_captured_timestamps_count() -> int const`: Returns the total number of timestamps (rendering steps) available for profiling.
+- `get_captured_timestamps_frame() -> int const`: Returns the index of the last frame rendered that has rendering timestamps available for querying.
+- `get_device_allocation_count() -> int const` *(since 4.4)*: Returns how many allocations the GPU has performed for internal driver structures.
+- `get_device_allocs_by_object_type(type: int) -> int const` *(since 4.4)*: Same as `get_device_allocation_count` but filtered for a given object type.
+- `get_device_memory_by_object_type(type: int) -> int const` *(since 4.4)*: Same as `get_device_total_memory` but filtered for a given object type.
+- `get_device_name() -> String const`: Returns the name of the video adapter (e.g. "GeForce GTX 1080/PCIe/SSE2"). Equivalent to `RenderingServer.get_video_adapter_name`. See also `get_device_vendor_name`.
+- `get_device_pipeline_cache_uuid() -> String const`: Returns the universally unique identifier for the pipeline cache. This is used to cache shader files on disk, which avoids shader recompilations on subsequent engine runs. This UUID varies depending on the graphics card model, but also the driver version. Therefore, updating graphics drivers will invalidate the shader cache.
+- `get_device_total_memory() -> int const` *(since 4.4)*: Returns how much bytes the GPU is using.
+- `get_device_vendor_name() -> String const`: Returns the vendor of the video adapter (e.g. "NVIDIA Corporation"). Equivalent to `RenderingServer.get_video_adapter_vendor`. See also `get_device_name`.
+- `get_driver_allocation_count() -> int const` *(since 4.4)*: Returns how many allocations the GPU driver has performed for internal driver structures.
+- `get_driver_allocs_by_object_type(type: int) -> int const` *(since 4.4)*: Same as `get_driver_allocation_count` but filtered for a given object type.
+- `get_driver_and_device_memory_report() -> String const` *(since 4.4)*: Returns string report in CSV format using the following methods:
+- `get_driver_memory_by_object_type(type: int) -> int const` *(since 4.4)*: Same as `get_driver_total_memory` but filtered for a given object type.
+- `get_driver_resource(resource: int, rid: RID, index: int) -> int`: Returns the unique identifier of the driver `resource` for the specified `rid`. Some driver resource types ignore the specified `rid`. `index` is always ignored but must be specified anyway.
+- `get_driver_total_memory() -> int const` *(since 4.4)*: Returns how much bytes the GPU driver is using for internal driver structures.
+- `get_frame_delay() -> int const`: Returns the frame count kept by the graphics API. Higher values result in higher input lag, but with more consistent throughput. For the main `RenderingDevice`, frames are cycled (usually 3 with triple-buffered V-Sync enabled). However, local `RenderingDevice`s only have 1 frame.
+- `get_memory_usage(type: int) -> int const`: Returns the memory usage in bytes corresponding to the given `type`. When using Vulkan, these statistics are calculated by `Vulkan Memory Allocator`.
+- `get_perf_report() -> String const` *(since 4.4)*: Returns a string with a performance report from the past frame. Updates every frame.
+- `get_tracked_object_name(type_index: int) -> String const` *(since 4.4)*: Returns the name of the type of object for the given `type_index`. This value must be in range `[0; get_tracked_object_type_count - 1]`. If `get_tracked_object_type_count` is 0, then type argument is ignored and always returns the same string.
+- `get_tracked_object_type_count() -> int const` *(since 4.4)*: Returns how many types of trackable objects there are.
+- `has_feature(feature: int) -> bool const` *(since 4.4)*: Returns `true` if the `feature` is supported by the GPU.
+- `hit_sbt_create(raytracing_pipeline: RID, initial_hit_group_capacity: int) -> RID` *(since 4.7)*: Creates a new hit shader binding table (SBT). It can be accessed with the RID that is returned.
+- `hit_sbt_range_alloc(hit_sbt: RID, hit_group_count: int) -> int` *(since 4.7)*: Allocates a contiguous range of SBT entries from `hit_sbt`.
+- `hit_sbt_range_free(hit_sbt: RID, range: int) -> int` *(since 4.7)*: Frees a hit SBT range previously allocated with `hit_sbt_range_alloc`.
+- `hit_sbt_range_update(hit_sbt: RID, range: int, offset: int, hit_group_indices: PackedInt32Array) -> int` *(since 4.7)*: Updates the contents of a hit SBT range.
+- `hit_sbt_set_pipeline(hit_sbt: RID, raytracing_pipeline: RID) -> int` *(since 4.7)*: Sets a new `raytracing_pipeline` for `hit_sbt`.
+- `index_array_create(index_buffer: RID, index_offset: int, index_count: int) -> RID`: Creates a new index array. It can be accessed with the RID that is returned.
+- `index_buffer_create(size_indices: int, format: int, data: PackedByteArray = PackedByteArray(), use_restart_indices: bool = false, creation_bits: int = 0) -> RID`: Creates a new index buffer. It can be accessed with the RID that is returned.
+- `limit_get(limit: int) -> int const`: Returns the value of the specified `limit`. This limit varies depending on the current graphics hardware (and sometimes the driver version). If the given limit is exceeded, rendering errors will occur.
+- `raytracing_list_begin() -> int` *(since 4.7)*: Starts a list of raytracing commands. The returned value should be passed to other `raytracing_list_*` functions.
+- `raytracing_list_bind_raytracing_pipeline(raytracing_list: int, raytracing_pipeline: RID) -> void` *(since 4.7)*: Binds `raytracing_pipeline` to the specified `raytracing_list`.
+- `raytracing_list_bind_uniform_set(raytracing_list: int, uniform_set: RID, set_index: int) -> void` *(since 4.7)*: Binds the `uniform_set` to this `raytracing_list`.
+- `raytracing_list_end() -> void` *(since 4.7)*: Finishes a list of raytracing commands created with the `raytracing_*` methods.
+- `raytracing_list_set_push_constant(raytracing_list: int, buffer: PackedByteArray, size_bytes: int) -> void` *(since 4.7)*: Sets the push constant data to `buffer` for the specified `raytracing_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the `PackedByteArray.size` method on the passed `buffer`).
+- `raytracing_list_trace_rays(raytracing_list: int, raygen_shader_index: int, hit_sbt: RID, width: int, height: int, depth: int) -> void` *(since 4.7)*: Initializes a raytracing dispatch for `raytracing_list`, launching `width` × `height` × `depth` rays.
+- `raytracing_pipeline_create(raygen_shaders: RDPipelineShader[], miss_shaders: RDPipelineShader[], hit_groups: RDHitGroup[], max_trace_recursion_depth: int) -> RID` *(since 4.7)*: Creates a new raytracing pipeline. It can be accessed with the RID that is returned.
+- `raytracing_pipeline_is_valid(raytracing_pipeline: RID) -> bool` *(since 4.7)*: Returns `true` if the raytracing pipeline specified by the `raytracing_pipeline` RID is valid, `false` otherwise.
+- `render_pipeline_create(shader: RID, framebuffer_format: int, vertex_format: int, primitive: int, rasterization_state: RDPipelineRasterizationState, multisample_state: RDPipelineMultisampleState, stencil_state: RDPipelineDepthStencilState, color_blend_state: RDPipelineColorBlendState, dynamic_state_flags: int = 0, for_render_pass: int = 0, specialization_constants: RDPipelineSpecializationConstant[] = []) -> RID`: Creates a new render pipeline. It can be accessed with the RID that is returned.
+- `render_pipeline_is_valid(render_pipeline: RID) -> bool`: Returns `true` if the render pipeline specified by the `render_pipeline` RID is valid, `false` otherwise.
+- `sampler_create(state: RDSamplerState) -> RID`: Creates a new sampler. It can be accessed with the RID that is returned.
+- `sampler_is_format_supported_for_filter(format: int, sampler_filter: int) -> bool const`: Returns `true` if implementation supports using a texture of `format` with the given `sampler_filter`.
+- `screen_get_framebuffer_format(screen: int = 0) -> int const`: Returns the framebuffer format of the given screen.
+- `screen_get_height(screen: int = 0) -> int const`: Returns the window height matching the graphics API context for the given window ID (in pixels). Despite the parameter being named `screen`, this returns the `window` size. See also `screen_get_width`.
+- `screen_get_width(screen: int = 0) -> int const`: Returns the window width matching the graphics API context for the given window ID (in pixels). Despite the parameter being named `screen`, this returns the `window` size. See also `screen_get_height`.
+- `set_resource_name(id: RID, name: String) -> void`: Sets the resource name for `id` to `name`. This is used for debugging with third-party tools such as `RenderDoc`.
+- `shader_compile_binary_from_spirv(spirv_data: RDShaderSPIRV, name: String = "") -> PackedByteArray`: Compiles a binary shader from `spirv_data` and returns the compiled binary data as a `PackedByteArray`. This compiled shader is specific to the GPU model and driver version used; it will not work on different GPU models or even different driver versions. See also `shader_compile_spirv_from_source`.
+- `shader_compile_spirv_from_source(shader_source: RDShaderSource, allow_cache: bool = true) -> RDShaderSPIRV`: Compiles a SPIR-V from the shader source code in `shader_source` and returns the SPIR-V as an `RDShaderSPIRV`. This intermediate language shader is portable across different GPU models and driver versions, but cannot be run directly by GPUs until compiled into a binary shader using `shader_compile_binary_from_spirv`.
+- `shader_create_from_bytecode(binary_data: PackedByteArray, placeholder_rid: RID = RID()) -> RID`: Creates a new shader instance from a binary compiled shader. It can be accessed with the RID that is returned.
+- `shader_create_from_spirv(spirv_data: RDShaderSPIRV, name: String = "") -> RID`: Creates a new shader instance from SPIR-V intermediate code. It can be accessed with the RID that is returned.
+- `shader_create_placeholder() -> RID` *(since 4.2)*: Create a placeholder RID by allocating an RID without initializing it for use in `shader_create_from_bytecode`. This allows you to create an RID for a shader and pass it around, but defer compiling the shader to a later time.
+- `shader_get_vertex_input_attribute_mask(shader: RID) -> int`: Returns the internal vertex input mask. Internally, the vertex input mask is an unsigned integer consisting of the locations (specified in GLSL via. `layout(location = ...)`) of the input variables (specified in GLSL by the `in` keyword).
+- `storage_buffer_create(size_bytes: int, data: PackedByteArray = PackedByteArray(), usage: int = 0, creation_bits: int = 0) -> RID`: Creates a `storage buffer` with the specified `data` and `usage`. It can be accessed with the RID that is returned.
+- `submit() -> void`: Pushes the frame setup and draw command buffers then marks the local device as currently processing (which allows calling `sync`).
+- `sync() -> void`: Forces a synchronization between the CPU and GPU, which may be required in certain cases. Only call this when needed, as CPU-GPU synchronization has a performance cost.
+- `texture_buffer_create(size_bytes: int, format: int, data: PackedByteArray = PackedByteArray()) -> RID`: Creates a new texture buffer. It can be accessed with the RID that is returned.
+- `texture_clear(texture: RID, color: Color, base_mipmap: int, mipmap_count: int, base_layer: int, layer_count: int) -> int`: Clears the specified `texture` by replacing all of its pixels with the specified `color`. `base_mipmap` and `mipmap_count` determine which mipmaps of the texture are affected by this clear operation, while `base_layer` and `layer_count` determine which layers of a 3D texture (or texture array) are affected by this clear operation. For 2D textures (which only have one layer by design), `base_layer` must be `0` and `layer_count` must be `1`.
+- `texture_copy(from_texture: RID, to_texture: RID, from_pos: Vector3, to_pos: Vector3, size: Vector3, src_mipmap: int, dst_mipmap: int, src_layer: int, dst_layer: int) -> int`: Copies the `from_texture` to `to_texture` with the specified `from_pos`, `to_pos` and `size` coordinates. For 2-dimensional textures, `from_pos` and `to_pos` must have a Z axis of `0`, and `size` must have a Z axis of `1`. Source and destination mipmaps/layers must also be specified, with these parameters being `0` for textures without mipmaps or single-layer textures. Returns `@GlobalScope.OK` if the texture copy was successful or `@GlobalScope.ERR_INVALID_PARAMETER` otherwise.
+- `texture_create(format: RDTextureFormat, view: RDTextureView, data: PackedByteArray[] = []) -> RID`: Creates a new texture. It can be accessed with the RID that is returned.
+- `texture_create_from_extension(type: int, format: int, samples: int, usage_flags: int, image: int, width: int, height: int, depth: int, layers: int, mipmaps: int = 1) -> RID` *(since 4.2)*: Returns an RID for an existing `image` (`VkImage`) with the given `type`, `format`, `samples`, `usage_flags`, `width`, `height`, `depth`, `layers`, and `mipmaps`. This can be used to allow Godot to render onto foreign images.
+- `texture_create_shared(view: RDTextureView, with_texture: RID) -> RID`: Creates a shared texture using the specified `view` and the texture information from `with_texture`.
+- `texture_create_shared_from_slice(view: RDTextureView, with_texture: RID, layer: int, mipmap: int, mipmaps: int = 1, slice_type: int = 0, layers: int = 0) -> RID`: Creates a shared texture using the specified `view` and the texture information from `with_texture`'s `layer` and `mipmap`. The number of included mipmaps from the original texture can be controlled using the `mipmaps` parameter. The `layers` parameter controls the number of included layers from the original texture for 2D texture arrays, and must be `0` for all other texture types. If `layers` is `0` for a 2D texture array, `layer` must also be `0`, and all available layers will be included. Only relevant for textures with multiple layers, such as 3D textures, texture arrays and cubemaps. For single-layer textures, use `texture_create_shared`.
+- `texture_get_data(texture: RID, layer: int) -> PackedByteArray`: Returns the `texture` data for the specified `layer` as raw binary data. For 2D textures (which only have one layer), `layer` must be `0`.
+- `texture_get_data_async(texture: RID, layer: int, callback: Callable) -> int` *(since 4.4)*: Asynchronous version of `texture_get_data`. RenderingDevice will call `callback` in a certain amount of frames with the data the texture had at the time of the request.
+- `texture_get_format(texture: RID) -> RDTextureFormat` *(since 4.2)*: Returns the data format used to create this texture.
+- `texture_get_native_handle(texture: RID) -> int` *(since 4.1)* **deprecated** Use `get_driver_resource` with `DRIVER_RESOURCE_TEXTURE` instead.: Returns the internal graphics handle for this texture object. For use when communicating with third-party APIs mostly with GDExtension.
+- `texture_get_nearest_supported_samples(format: RDTextureFormat) -> int` *(since 4.8)*: Returns the sample count that `texture_create` will use for `format`. This is `RDTextureFormat.samples` if the driver supports that sample count for the format and usage, otherwise the nearest lower supported sample count. Use this to know the actual sample count in advance, for example when choosing a matching sample count for shaders or pipelines.
+- `texture_is_discardable(texture: RID) -> bool` *(since 4.4)*: Returns `true` if the `texture` is discardable, `false` otherwise. See `RDTextureFormat` or `texture_set_discardable`.
+- `texture_is_format_supported_for_usage(format: int, usage_flags: int) -> bool const`: Returns `true` if the specified `format` is supported for the given `usage_flags`, `false` otherwise.
+- `texture_is_shared(texture: RID) -> bool`: Returns `true` if the `texture` is shared, `false` otherwise. See `RDTextureView`.
+- `texture_is_valid(texture: RID) -> bool`: Returns `true` if the `texture` is valid, `false` otherwise.
+- `texture_resolve_multisample(from_texture: RID, to_texture: RID) -> int`: Resolves the `from_texture` texture onto `to_texture` with multisample antialiasing enabled. This must be used when rendering a framebuffer for MSAA to work. Returns `@GlobalScope.OK` if successful, `@GlobalScope.ERR_INVALID_PARAMETER` otherwise.
+- `texture_set_discardable(texture: RID, discardable: bool) -> void` *(since 4.4)*: Updates the discardable property of `texture`.
+- `texture_update(texture: RID, layer: int, data: PackedByteArray) -> int`: Updates texture data with new data, replacing the previous data in place. The updated texture data must have the same dimensions and format. For 2D textures (which only have one layer), `layer` must be `0`. Returns `@GlobalScope.OK` if the update was successful, `@GlobalScope.ERR_INVALID_PARAMETER` otherwise.
+- `tlas_build(tlas: RID, instances: RDAccelerationStructureInstance[]) -> int` *(since 4.7)*: Builds the `tlas`. The contents of previous builds are discarded.
+- `tlas_create(max_instance_count: int, flags: int) -> RID` *(since 4.7)*: Creates a new Top-Level Acceleration Structure (TLAS). It can be accessed with the RID that is returned.
+- `uniform_buffer_create(size_bytes: int, data: PackedByteArray = PackedByteArray(), creation_bits: int = 0) -> RID`: Creates a new uniform buffer. It can be accessed with the RID that is returned.
+- `uniform_set_create(uniforms: RDUniform[], shader: RID, shader_set: int) -> RID`: Creates a new uniform set. It can be accessed with the RID that is returned.
+- `uniform_set_is_valid(uniform_set: RID) -> bool`: Checks if the `uniform_set` is valid, i.e. is owned.
+- `vertex_array_create(vertex_count: int, vertex_format: int, src_buffers: RID[], offsets: PackedInt64Array = PackedInt64Array()) -> RID`: Creates a vertex array based on the specified buffers. Optionally, `offsets` (in bytes) may be defined for each buffer.
+- `vertex_buffer_create(size_bytes: int, data: PackedByteArray = PackedByteArray(), creation_bits: int = 0) -> RID`: Creates a new vertex buffer. It can be accessed with the RID that is returned.
+- `vertex_format_create(vertex_descriptions: RDVertexAttribute[]) -> int`: Creates a new vertex format with the specified `vertex_descriptions`. Returns a unique vertex format ID corresponding to the newly created vertex format.
+
+## Constants
+
+- `DEVICE_TYPE_OTHER = 0 [DeviceType]`: Rendering device type does not match any of the other enum values or is unknown.
+- `DEVICE_TYPE_INTEGRATED_GPU = 1 [DeviceType]`: Rendering device is an integrated GPU, which is typically `(but not always)` slower than dedicated GPUs (`DEVICE_TYPE_DISCRETE_GPU`). On Android and iOS, the rendering device type is always considered to be `DEVICE_TYPE_INTEGRATED_GPU`.
+- `DEVICE_TYPE_DISCRETE_GPU = 2 [DeviceType]`: Rendering device is a dedicated GPU, which is typically `(but not always)` faster than integrated GPUs (`DEVICE_TYPE_INTEGRATED_GPU`).
+- `DEVICE_TYPE_VIRTUAL_GPU = 3 [DeviceType]`: Rendering device is an emulated GPU in a virtual environment. This is typically much slower than the host GPU, which means the expected performance level on a dedicated GPU will be roughly equivalent to `DEVICE_TYPE_INTEGRATED_GPU`. Virtual machine GPU passthrough (such as VFIO) will not report the device type as `DEVICE_TYPE_VIRTUAL_GPU`. Instead, the host GPU's device type will be reported as if the GPU was not emulated.
+- `DEVICE_TYPE_CPU = 4 [DeviceType]`: Rendering device is provided by software emulation (such as Lavapipe or `SwiftShader`). This is the slowest kind of rendering device available; it's typically much slower than `DEVICE_TYPE_INTEGRATED_GPU`.
+- `DEVICE_TYPE_MAX = 5 [DeviceType]`: Represents the size of the `DeviceType` enum.
+- `DRIVER_RESOURCE_LOGICAL_DEVICE = 0 [DriverResource]` *(since 4.3)*: Specific device object based on a physical device (`rid` parameter is ignored).
+- `DRIVER_RESOURCE_PHYSICAL_DEVICE = 1 [DriverResource]` *(since 4.3)*: Physical device the specific logical device is based on (`rid` parameter is ignored).
+- `DRIVER_RESOURCE_TOPMOST_OBJECT = 2 [DriverResource]` *(since 4.3)*: Top-most graphics API entry object (`rid` parameter is ignored).
+- `DRIVER_RESOURCE_COMMAND_QUEUE = 3 [DriverResource]` *(since 4.3)*: The main graphics-compute command queue (`rid` parameter is ignored).
+- `DRIVER_RESOURCE_QUEUE_FAMILY = 4 [DriverResource]` *(since 4.3)*: The specific family the main queue belongs to (`rid` parameter is ignored).
+- `DRIVER_RESOURCE_TEXTURE = 5 [DriverResource]` *(since 4.3)*: - Vulkan: `VkImage`.
+- `DRIVER_RESOURCE_TEXTURE_VIEW = 6 [DriverResource]` *(since 4.3)*: The view of an owned or shared texture.
+- `DRIVER_RESOURCE_TEXTURE_DATA_FORMAT = 7 [DriverResource]` *(since 4.3)*: The native id of the data format of the texture.
+- `DRIVER_RESOURCE_SAMPLER = 8 [DriverResource]` *(since 4.3)*: - Vulkan: `VkSampler`.
+- `DRIVER_RESOURCE_UNIFORM_SET = 9 [DriverResource]` *(since 4.3)*: - Vulkan: `VkDescriptorSet`.
+- `DRIVER_RESOURCE_BUFFER = 10 [DriverResource]` *(since 4.3)*: Buffer of any kind of (storage, vertex, etc.).
+- `DRIVER_RESOURCE_COMPUTE_PIPELINE = 11 [DriverResource]` *(since 4.3)*: - Vulkan: `VkPipeline`.
+- `DRIVER_RESOURCE_RENDER_PIPELINE = 12 [DriverResource]` *(since 4.3)*: - Vulkan: `VkPipeline`.
+- `DRIVER_RESOURCE_VULKAN_DEVICE = 0 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_LOGICAL_DEVICE` instead.
+- `DRIVER_RESOURCE_VULKAN_PHYSICAL_DEVICE = 1 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_PHYSICAL_DEVICE` instead.
+- `DRIVER_RESOURCE_VULKAN_INSTANCE = 2 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_TOPMOST_OBJECT` instead.
+- `DRIVER_RESOURCE_VULKAN_QUEUE = 3 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_COMMAND_QUEUE` instead.
+- `DRIVER_RESOURCE_VULKAN_QUEUE_FAMILY_INDEX = 4 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_QUEUE_FAMILY` instead.
+- `DRIVER_RESOURCE_VULKAN_IMAGE = 5 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_TEXTURE` instead.
+- `DRIVER_RESOURCE_VULKAN_IMAGE_VIEW = 6 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_TEXTURE_VIEW` instead.
+- `DRIVER_RESOURCE_VULKAN_IMAGE_NATIVE_TEXTURE_FORMAT = 7 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_TEXTURE_DATA_FORMAT` instead.
+- `DRIVER_RESOURCE_VULKAN_SAMPLER = 8 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_SAMPLER` instead.
+- `DRIVER_RESOURCE_VULKAN_DESCRIPTOR_SET = 9 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_UNIFORM_SET` instead.
+- `DRIVER_RESOURCE_VULKAN_BUFFER = 10 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_BUFFER` instead.
+- `DRIVER_RESOURCE_VULKAN_COMPUTE_PIPELINE = 11 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_COMPUTE_PIPELINE` instead.
+- `DRIVER_RESOURCE_VULKAN_RENDER_PIPELINE = 12 [DriverResource]` **deprecated** Use `DRIVER_RESOURCE_RENDER_PIPELINE` instead.
+- `DATA_FORMAT_R4G4_UNORM_PACK8 = 0 [DataFormat]`: 4-bit-per-channel red/green channel data format, packed into 8 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R4G4B4A4_UNORM_PACK16 = 1 [DataFormat]`: 4-bit-per-channel red/green/blue/alpha channel data format, packed into 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_B4G4R4A4_UNORM_PACK16 = 2 [DataFormat]`: 4-bit-per-channel blue/green/red/alpha channel data format, packed into 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R5G6B5_UNORM_PACK16 = 3 [DataFormat]`: Red/green/blue channel data format with 5 bits of red, 6 bits of green and 5 bits of blue, packed into 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_B5G6R5_UNORM_PACK16 = 4 [DataFormat]`: Blue/green/red channel data format with 5 bits of blue, 6 bits of green and 5 bits of red, packed into 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R5G5B5A1_UNORM_PACK16 = 5 [DataFormat]`: Red/green/blue/alpha channel data format with 5 bits of red, 6 bits of green, 5 bits of blue and 1 bit of alpha, packed into 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_B5G5R5A1_UNORM_PACK16 = 6 [DataFormat]`: Blue/green/red/alpha channel data format with 5 bits of blue, 6 bits of green, 5 bits of red and 1 bit of alpha, packed into 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_A1R5G5B5_UNORM_PACK16 = 7 [DataFormat]`: Alpha/red/green/blue channel data format with 1 bit of alpha, 5 bits of red, 6 bits of green and 5 bits of blue, packed into 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R8_UNORM = 8 [DataFormat]`: 8-bit-per-channel unsigned floating-point red channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R8_SNORM = 9 [DataFormat]`: 8-bit-per-channel signed floating-point red channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_R8_USCALED = 10 [DataFormat]`: 8-bit-per-channel unsigned floating-point red channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 255.0]` range.
+- `DATA_FORMAT_R8_SSCALED = 11 [DataFormat]`: 8-bit-per-channel signed floating-point red channel data format with scaled value (value is converted from integer to float). Values are in the `[-127.0, 127.0]` range.
+- `DATA_FORMAT_R8_UINT = 12 [DataFormat]`: 8-bit-per-channel unsigned integer red channel data format. Values are in the `[0, 255]` range.
+- `DATA_FORMAT_R8_SINT = 13 [DataFormat]`: 8-bit-per-channel signed integer red channel data format. Values are in the `[-127, 127]` range.
+- `DATA_FORMAT_R8_SRGB = 14 [DataFormat]`: 8-bit-per-channel unsigned floating-point red channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R8G8_UNORM = 15 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R8G8_SNORM = 16 [DataFormat]`: 8-bit-per-channel signed floating-point red/green channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_R8G8_USCALED = 17 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 255.0]` range.
+- `DATA_FORMAT_R8G8_SSCALED = 18 [DataFormat]`: 8-bit-per-channel signed floating-point red/green channel data format with scaled value (value is converted from integer to float). Values are in the `[-127.0, 127.0]` range.
+- `DATA_FORMAT_R8G8_UINT = 19 [DataFormat]`: 8-bit-per-channel unsigned integer red/green channel data format. Values are in the `[0, 255]` range.
+- `DATA_FORMAT_R8G8_SINT = 20 [DataFormat]`: 8-bit-per-channel signed integer red/green channel data format. Values are in the `[-127, 127]` range.
+- `DATA_FORMAT_R8G8_SRGB = 21 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R8G8B8_UNORM = 22 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green/blue channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R8G8B8_SNORM = 23 [DataFormat]`: 8-bit-per-channel signed floating-point red/green/blue channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_R8G8B8_USCALED = 24 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green/blue channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 255.0]` range.
+- `DATA_FORMAT_R8G8B8_SSCALED = 25 [DataFormat]`: 8-bit-per-channel signed floating-point red/green/blue channel data format with scaled value (value is converted from integer to float). Values are in the `[-127.0, 127.0]` range.
+- `DATA_FORMAT_R8G8B8_UINT = 26 [DataFormat]`: 8-bit-per-channel unsigned integer red/green/blue channel data format. Values are in the `[0, 255]` range.
+- `DATA_FORMAT_R8G8B8_SINT = 27 [DataFormat]`: 8-bit-per-channel signed integer red/green/blue channel data format. Values are in the `[-127, 127]` range.
+- `DATA_FORMAT_R8G8B8_SRGB = 28 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green/blue channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_B8G8R8_UNORM = 29 [DataFormat]`: 8-bit-per-channel unsigned floating-point blue/green/red channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_B8G8R8_SNORM = 30 [DataFormat]`: 8-bit-per-channel signed floating-point blue/green/red channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_B8G8R8_USCALED = 31 [DataFormat]`: 8-bit-per-channel unsigned floating-point blue/green/red channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 255.0]` range.
+- `DATA_FORMAT_B8G8R8_SSCALED = 32 [DataFormat]`: 8-bit-per-channel signed floating-point blue/green/red channel data format with scaled value (value is converted from integer to float). Values are in the `[-127.0, 127.0]` range.
+- `DATA_FORMAT_B8G8R8_UINT = 33 [DataFormat]`: 8-bit-per-channel unsigned integer blue/green/red channel data format. Values are in the `[0, 255]` range.
+- `DATA_FORMAT_B8G8R8_SINT = 34 [DataFormat]`: 8-bit-per-channel signed integer blue/green/red channel data format. Values are in the `[-127, 127]` range.
+- `DATA_FORMAT_B8G8R8_SRGB = 35 [DataFormat]`: 8-bit-per-channel unsigned floating-point blue/green/red data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R8G8B8A8_UNORM = 36 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green/blue/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R8G8B8A8_SNORM = 37 [DataFormat]`: 8-bit-per-channel signed floating-point red/green/blue/alpha channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_R8G8B8A8_USCALED = 38 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green/blue/alpha channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 255.0]` range.
+- `DATA_FORMAT_R8G8B8A8_SSCALED = 39 [DataFormat]`: 8-bit-per-channel signed floating-point red/green/blue/alpha channel data format with scaled value (value is converted from integer to float). Values are in the `[-127.0, 127.0]` range.
+- `DATA_FORMAT_R8G8B8A8_UINT = 40 [DataFormat]`: 8-bit-per-channel unsigned integer red/green/blue/alpha channel data format. Values are in the `[0, 255]` range.
+- `DATA_FORMAT_R8G8B8A8_SINT = 41 [DataFormat]`: 8-bit-per-channel signed integer red/green/blue/alpha channel data format. Values are in the `[-127, 127]` range.
+- `DATA_FORMAT_R8G8B8A8_SRGB = 42 [DataFormat]`: 8-bit-per-channel unsigned floating-point red/green/blue/alpha channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_B8G8R8A8_UNORM = 43 [DataFormat]`: 8-bit-per-channel unsigned floating-point blue/green/red/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_B8G8R8A8_SNORM = 44 [DataFormat]`: 8-bit-per-channel signed floating-point blue/green/red/alpha channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_B8G8R8A8_USCALED = 45 [DataFormat]`: 8-bit-per-channel unsigned floating-point blue/green/red/alpha channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 255.0]` range.
+- `DATA_FORMAT_B8G8R8A8_SSCALED = 46 [DataFormat]`: 8-bit-per-channel signed floating-point blue/green/red/alpha channel data format with scaled value (value is converted from integer to float). Values are in the `[-127.0, 127.0]` range.
+- `DATA_FORMAT_B8G8R8A8_UINT = 47 [DataFormat]`: 8-bit-per-channel unsigned integer blue/green/red/alpha channel data format. Values are in the `[0, 255]` range.
+- `DATA_FORMAT_B8G8R8A8_SINT = 48 [DataFormat]`: 8-bit-per-channel signed integer blue/green/red/alpha channel data format. Values are in the `[-127, 127]` range.
+- `DATA_FORMAT_B8G8R8A8_SRGB = 49 [DataFormat]`: 8-bit-per-channel unsigned floating-point blue/green/red/alpha channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_A8B8G8R8_UNORM_PACK32 = 50 [DataFormat]`: 8-bit-per-channel unsigned floating-point alpha/red/green/blue channel data format with normalized value, packed in 32 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_A8B8G8R8_SNORM_PACK32 = 51 [DataFormat]`: 8-bit-per-channel signed floating-point alpha/red/green/blue channel data format with normalized value, packed in 32 bits. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_A8B8G8R8_USCALED_PACK32 = 52 [DataFormat]`: 8-bit-per-channel unsigned floating-point alpha/red/green/blue channel data format with scaled value (value is converted from integer to float), packed in 32 bits. Values are in the `[0.0, 255.0]` range.
+- `DATA_FORMAT_A8B8G8R8_SSCALED_PACK32 = 53 [DataFormat]`: 8-bit-per-channel signed floating-point alpha/red/green/blue channel data format with scaled value (value is converted from integer to float), packed in 32 bits. Values are in the `[-127.0, 127.0]` range.
+- `DATA_FORMAT_A8B8G8R8_UINT_PACK32 = 54 [DataFormat]`: 8-bit-per-channel unsigned integer alpha/red/green/blue channel data format, packed in 32 bits. Values are in the `[0, 255]` range.
+- `DATA_FORMAT_A8B8G8R8_SINT_PACK32 = 55 [DataFormat]`: 8-bit-per-channel signed integer alpha/red/green/blue channel data format, packed in 32 bits. Values are in the `[-127, 127]` range.
+- `DATA_FORMAT_A8B8G8R8_SRGB_PACK32 = 56 [DataFormat]`: 8-bit-per-channel unsigned floating-point alpha/red/green/blue channel data format with normalized value and nonlinear sRGB encoding, packed in 32 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_A2R10G10B10_UNORM_PACK32 = 57 [DataFormat]`: Unsigned floating-point alpha/red/green/blue channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of red, 10 bits of green and 10 bits of blue. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_A2R10G10B10_SNORM_PACK32 = 58 [DataFormat]`: Signed floating-point alpha/red/green/blue channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of red, 10 bits of green and 10 bits of blue. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_A2R10G10B10_USCALED_PACK32 = 59 [DataFormat]`: Unsigned floating-point alpha/red/green/blue channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of red, 10 bits of green and 10 bits of blue. Values are in the `[0.0, 1023.0]` range for red/green/blue and `[0.0, 3.0]` for alpha.
+- `DATA_FORMAT_A2R10G10B10_SSCALED_PACK32 = 60 [DataFormat]`: Signed floating-point alpha/red/green/blue channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of red, 10 bits of green and 10 bits of blue. Values are in the `[-511.0, 511.0]` range for red/green/blue and `[-1.0, 1.0]` for alpha.
+- `DATA_FORMAT_A2R10G10B10_UINT_PACK32 = 61 [DataFormat]`: Unsigned integer alpha/red/green/blue channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of red, 10 bits of green and 10 bits of blue. Values are in the `[0, 1023]` range for red/green/blue and `[0, 3]` for alpha.
+- `DATA_FORMAT_A2R10G10B10_SINT_PACK32 = 62 [DataFormat]`: Signed integer alpha/red/green/blue channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of red, 10 bits of green and 10 bits of blue. Values are in the `[-511, 511]` range for red/green/blue and `[-1, 1]` for alpha.
+- `DATA_FORMAT_A2B10G10R10_UNORM_PACK32 = 63 [DataFormat]`: Unsigned floating-point alpha/blue/green/red channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of blue, 10 bits of green and 10 bits of red. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_A2B10G10R10_SNORM_PACK32 = 64 [DataFormat]`: Signed floating-point alpha/blue/green/red channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of blue, 10 bits of green and 10 bits of red. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_A2B10G10R10_USCALED_PACK32 = 65 [DataFormat]`: Unsigned floating-point alpha/blue/green/red channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of blue, 10 bits of green and 10 bits of red. Values are in the `[0.0, 1023.0]` range for blue/green/red and `[0.0, 3.0]` for alpha.
+- `DATA_FORMAT_A2B10G10R10_SSCALED_PACK32 = 66 [DataFormat]`: Signed floating-point alpha/blue/green/red channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of blue, 10 bits of green and 10 bits of red. Values are in the `[-511.0, 511.0]` range for blue/green/red and `[-1.0, 1.0]` for alpha.
+- `DATA_FORMAT_A2B10G10R10_UINT_PACK32 = 67 [DataFormat]`: Unsigned integer alpha/blue/green/red channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of blue, 10 bits of green and 10 bits of red. Values are in the `[0, 1023]` range for blue/green/red and `[0, 3]` for alpha.
+- `DATA_FORMAT_A2B10G10R10_SINT_PACK32 = 68 [DataFormat]`: Signed integer alpha/blue/green/red channel data format with normalized value, packed in 32 bits. Format contains 2 bits of alpha, 10 bits of blue, 10 bits of green and 10 bits of red. Values are in the `[-511, 511]` range for blue/green/red and `[-1, 1]` for alpha.
+- `DATA_FORMAT_R16_UNORM = 69 [DataFormat]`: 16-bit-per-channel unsigned floating-point red channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R16_SNORM = 70 [DataFormat]`: 16-bit-per-channel signed floating-point red channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_R16_USCALED = 71 [DataFormat]`: 16-bit-per-channel unsigned floating-point red channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 65535.0]` range.
+- `DATA_FORMAT_R16_SSCALED = 72 [DataFormat]`: 16-bit-per-channel signed floating-point red channel data format with scaled value (value is converted from integer to float). Values are in the `[-32767.0, 32767.0]` range.
+- `DATA_FORMAT_R16_UINT = 73 [DataFormat]`: 16-bit-per-channel unsigned integer red channel data format. Values are in the `[0.0, 65535]` range.
+- `DATA_FORMAT_R16_SINT = 74 [DataFormat]`: 16-bit-per-channel signed integer red channel data format. Values are in the `[-32767, 32767]` range.
+- `DATA_FORMAT_R16_SFLOAT = 75 [DataFormat]`: 16-bit-per-channel signed floating-point red channel data format with the value stored as-is.
+- `DATA_FORMAT_R16G16_UNORM = 76 [DataFormat]`: 16-bit-per-channel unsigned floating-point red/green channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R16G16_SNORM = 77 [DataFormat]`: 16-bit-per-channel signed floating-point red/green channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_R16G16_USCALED = 78 [DataFormat]`: 16-bit-per-channel unsigned floating-point red/green channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 65535.0]` range.
+- `DATA_FORMAT_R16G16_SSCALED = 79 [DataFormat]`: 16-bit-per-channel signed floating-point red/green channel data format with scaled value (value is converted from integer to float). Values are in the `[-32767.0, 32767.0]` range.
+- `DATA_FORMAT_R16G16_UINT = 80 [DataFormat]`: 16-bit-per-channel unsigned integer red/green channel data format. Values are in the `[0.0, 65535]` range.
+- `DATA_FORMAT_R16G16_SINT = 81 [DataFormat]`: 16-bit-per-channel signed integer red/green channel data format. Values are in the `[-32767, 32767]` range.
+- `DATA_FORMAT_R16G16_SFLOAT = 82 [DataFormat]`: 16-bit-per-channel signed floating-point red/green channel data format with the value stored as-is.
+- `DATA_FORMAT_R16G16B16_UNORM = 83 [DataFormat]`: 16-bit-per-channel unsigned floating-point red/green/blue channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R16G16B16_SNORM = 84 [DataFormat]`: 16-bit-per-channel signed floating-point red/green/blue channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_R16G16B16_USCALED = 85 [DataFormat]`: 16-bit-per-channel unsigned floating-point red/green/blue channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 65535.0]` range.
+- `DATA_FORMAT_R16G16B16_SSCALED = 86 [DataFormat]`: 16-bit-per-channel signed floating-point red/green/blue channel data format with scaled value (value is converted from integer to float). Values are in the `[-32767.0, 32767.0]` range.
+- `DATA_FORMAT_R16G16B16_UINT = 87 [DataFormat]`: 16-bit-per-channel unsigned integer red/green/blue channel data format. Values are in the `[0.0, 65535]` range.
+- `DATA_FORMAT_R16G16B16_SINT = 88 [DataFormat]`: 16-bit-per-channel signed integer red/green/blue channel data format. Values are in the `[-32767, 32767]` range.
+- `DATA_FORMAT_R16G16B16_SFLOAT = 89 [DataFormat]`: 16-bit-per-channel signed floating-point red/green/blue channel data format with the value stored as-is.
+- `DATA_FORMAT_R16G16B16A16_UNORM = 90 [DataFormat]`: 16-bit-per-channel unsigned floating-point red/green/blue/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R16G16B16A16_SNORM = 91 [DataFormat]`: 16-bit-per-channel signed floating-point red/green/blue/alpha channel data format with normalized value. Values are in the `[-1.0, 1.0]` range.
+- `DATA_FORMAT_R16G16B16A16_USCALED = 92 [DataFormat]`: 16-bit-per-channel unsigned floating-point red/green/blue/alpha channel data format with scaled value (value is converted from integer to float). Values are in the `[0.0, 65535.0]` range.
+- `DATA_FORMAT_R16G16B16A16_SSCALED = 93 [DataFormat]`: 16-bit-per-channel signed floating-point red/green/blue/alpha channel data format with scaled value (value is converted from integer to float). Values are in the `[-32767.0, 32767.0]` range.
+- `DATA_FORMAT_R16G16B16A16_UINT = 94 [DataFormat]`: 16-bit-per-channel unsigned integer red/green/blue/alpha channel data format. Values are in the `[0.0, 65535]` range.
+- `DATA_FORMAT_R16G16B16A16_SINT = 95 [DataFormat]`: 16-bit-per-channel signed integer red/green/blue/alpha channel data format. Values are in the `[-32767, 32767]` range.
+- `DATA_FORMAT_R16G16B16A16_SFLOAT = 96 [DataFormat]`: 16-bit-per-channel signed floating-point red/green/blue/alpha channel data format with the value stored as-is.
+- `DATA_FORMAT_R32_UINT = 97 [DataFormat]`: 32-bit-per-channel unsigned integer red channel data format. Values are in the `[0, 2^32 - 1]` range.
+- `DATA_FORMAT_R32_SINT = 98 [DataFormat]`: 32-bit-per-channel signed integer red channel data format. Values are in the `[2^31 + 1, 2^31 - 1]` range.
+- `DATA_FORMAT_R32_SFLOAT = 99 [DataFormat]`: 32-bit-per-channel signed floating-point red channel data format with the value stored as-is.
+- `DATA_FORMAT_R32G32_UINT = 100 [DataFormat]`: 32-bit-per-channel unsigned integer red/green channel data format. Values are in the `[0, 2^32 - 1]` range.
+- `DATA_FORMAT_R32G32_SINT = 101 [DataFormat]`: 32-bit-per-channel signed integer red/green channel data format. Values are in the `[2^31 + 1, 2^31 - 1]` range.
+- `DATA_FORMAT_R32G32_SFLOAT = 102 [DataFormat]`: 32-bit-per-channel signed floating-point red/green channel data format with the value stored as-is.
+- `DATA_FORMAT_R32G32B32_UINT = 103 [DataFormat]`: 32-bit-per-channel unsigned integer red/green/blue channel data format. Values are in the `[0, 2^32 - 1]` range.
+- `DATA_FORMAT_R32G32B32_SINT = 104 [DataFormat]`: 32-bit-per-channel signed integer red/green/blue channel data format. Values are in the `[2^31 + 1, 2^31 - 1]` range.
+- `DATA_FORMAT_R32G32B32_SFLOAT = 105 [DataFormat]`: 32-bit-per-channel signed floating-point red/green/blue channel data format with the value stored as-is.
+- `DATA_FORMAT_R32G32B32A32_UINT = 106 [DataFormat]`: 32-bit-per-channel unsigned integer red/green/blue/alpha channel data format. Values are in the `[0, 2^32 - 1]` range.
+- `DATA_FORMAT_R32G32B32A32_SINT = 107 [DataFormat]`: 32-bit-per-channel signed integer red/green/blue/alpha channel data format. Values are in the `[2^31 + 1, 2^31 - 1]` range.
+- `DATA_FORMAT_R32G32B32A32_SFLOAT = 108 [DataFormat]`: 32-bit-per-channel signed floating-point red/green/blue/alpha channel data format with the value stored as-is.
+- `DATA_FORMAT_R64_UINT = 109 [DataFormat]`: 64-bit-per-channel unsigned integer red channel data format. Values are in the `[0, 2^64 - 1]` range.
+- `DATA_FORMAT_R64_SINT = 110 [DataFormat]`: 64-bit-per-channel signed integer red channel data format. Values are in the `[2^63 + 1, 2^63 - 1]` range.
+- `DATA_FORMAT_R64_SFLOAT = 111 [DataFormat]`: 64-bit-per-channel signed floating-point red channel data format with the value stored as-is.
+- `DATA_FORMAT_R64G64_UINT = 112 [DataFormat]`: 64-bit-per-channel unsigned integer red/green channel data format. Values are in the `[0, 2^64 - 1]` range.
+- `DATA_FORMAT_R64G64_SINT = 113 [DataFormat]`: 64-bit-per-channel signed integer red/green channel data format. Values are in the `[2^63 + 1, 2^63 - 1]` range.
+- `DATA_FORMAT_R64G64_SFLOAT = 114 [DataFormat]`: 64-bit-per-channel signed floating-point red/green channel data format with the value stored as-is.
+- `DATA_FORMAT_R64G64B64_UINT = 115 [DataFormat]`: 64-bit-per-channel unsigned integer red/green/blue channel data format. Values are in the `[0, 2^64 - 1]` range.
+- `DATA_FORMAT_R64G64B64_SINT = 116 [DataFormat]`: 64-bit-per-channel signed integer red/green/blue channel data format. Values are in the `[2^63 + 1, 2^63 - 1]` range.
+- `DATA_FORMAT_R64G64B64_SFLOAT = 117 [DataFormat]`: 64-bit-per-channel signed floating-point red/green/blue channel data format with the value stored as-is.
+- `DATA_FORMAT_R64G64B64A64_UINT = 118 [DataFormat]`: 64-bit-per-channel unsigned integer red/green/blue/alpha channel data format. Values are in the `[0, 2^64 - 1]` range.
+- `DATA_FORMAT_R64G64B64A64_SINT = 119 [DataFormat]`: 64-bit-per-channel signed integer red/green/blue/alpha channel data format. Values are in the `[2^63 + 1, 2^63 - 1]` range.
+- `DATA_FORMAT_R64G64B64A64_SFLOAT = 120 [DataFormat]`: 64-bit-per-channel signed floating-point red/green/blue/alpha channel data format with the value stored as-is.
+- `DATA_FORMAT_B10G11R11_UFLOAT_PACK32 = 121 [DataFormat]`: Unsigned floating-point blue/green/red data format with the value stored as-is, packed in 32 bits. The format's precision is 10 bits of blue channel, 11 bits of green channel and 11 bits of red channel.
+- `DATA_FORMAT_E5B9G9R9_UFLOAT_PACK32 = 122 [DataFormat]`: Unsigned floating-point exposure/blue/green/red data format with the value stored as-is, packed in 32 bits. The format's precision is 5 bits of exposure, 9 bits of blue channel, 9 bits of green channel and 9 bits of red channel.
+- `DATA_FORMAT_D16_UNORM = 123 [DataFormat]`: 16-bit unsigned floating-point depth data format with normalized value. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_X8_D24_UNORM_PACK32 = 124 [DataFormat]`: 24-bit unsigned floating-point depth data format with normalized value, plus 8 unused bits, packed in 32 bits. Values for depth are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_D32_SFLOAT = 125 [DataFormat]`: 32-bit signed floating-point depth data format with the value stored as-is.
+- `DATA_FORMAT_S8_UINT = 126 [DataFormat]`: 8-bit unsigned integer stencil data format.
+- `DATA_FORMAT_D16_UNORM_S8_UINT = 127 [DataFormat]`: 16-bit unsigned floating-point depth data format with normalized value, plus 8 bits of stencil in unsigned integer format. Values for depth are in the `[0.0, 1.0]` range. Values for stencil are in the `[0, 255]` range.
+- `DATA_FORMAT_D24_UNORM_S8_UINT = 128 [DataFormat]`: 24-bit unsigned floating-point depth data format with normalized value, plus 8 bits of stencil in unsigned integer format. Values for depth are in the `[0.0, 1.0]` range. Values for stencil are in the `[0, 255]` range.
+- `DATA_FORMAT_D32_SFLOAT_S8_UINT = 129 [DataFormat]`: 32-bit signed floating-point depth data format with the value stored as-is, plus 8 bits of stencil in unsigned integer format. Values for stencil are in the `[0, 255]` range.
+- `DATA_FORMAT_BC1_RGB_UNORM_BLOCK = 130 [DataFormat]`: VRAM-compressed unsigned red/green/blue channel data format with normalized value. Values are in the `[0.0, 1.0]` range. The format's precision is 5 bits of red channel, 6 bits of green channel and 5 bits of blue channel. Using BC1 texture compression (also known as S3TC DXT1).
+- `DATA_FORMAT_BC1_RGB_SRGB_BLOCK = 131 [DataFormat]`: VRAM-compressed unsigned red/green/blue channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range. The format's precision is 5 bits of red channel, 6 bits of green channel, and 5 bits of blue channel. Using BC1 texture compression (also known as S3TC DXT1).
+- `DATA_FORMAT_BC1_RGBA_UNORM_BLOCK = 132 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range. The format's precision is 5 bits of red channel, 6 bits of green channel, 5 bits of blue channel and 1 bit of alpha channel. Using BC1 texture compression (also known as S3TC DXT1).
+- `DATA_FORMAT_BC1_RGBA_SRGB_BLOCK = 133 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range. The format's precision is 5 bits of red channel, 6 bits of green channel, 5 bits of blue channel, and 1 bit of alpha channel. Using BC1 texture compression (also known as S3TC DXT1).
+- `DATA_FORMAT_BC2_UNORM_BLOCK = 134 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range. The format's precision is 5 bits of red channel, 6 bits of green channel, 5 bits of blue channel and 4 bits of alpha channel. Using BC2 texture compression (also known as S3TC DXT3).
+- `DATA_FORMAT_BC2_SRGB_BLOCK = 135 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range. The format's precision is 5 bits of red channel, 6 bits of green channel, 5 bits of blue channel, and 4 bits of alpha channel. Using BC2 texture compression (also known as S3TC DXT3).
+- `DATA_FORMAT_BC3_UNORM_BLOCK = 136 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range. The format's precision is 5 bits of red channel, 6 bits of green channel, 5 bits of blue channel and 8 bits of alpha channel. Using BC3 texture compression (also known as S3TC DXT5).
+- `DATA_FORMAT_BC3_SRGB_BLOCK = 137 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range. The format's precision is 5 bits of red channel, 6 bits of green channel, 5 bits of blue channel, and 8 bits of alpha channel. Using BC3 texture compression (also known as S3TC DXT5).
+- `DATA_FORMAT_BC4_UNORM_BLOCK = 138 [DataFormat]`: VRAM-compressed unsigned red channel data format with normalized value. Values are in the `[0.0, 1.0]` range. The format's precision is 8 bits of red channel. Using BC4 texture compression.
+- `DATA_FORMAT_BC4_SNORM_BLOCK = 139 [DataFormat]`: VRAM-compressed signed red channel data format with normalized value. Values are in the `[-1.0, 1.0]` range. The format's precision is 8 bits of red channel. Using BC4 texture compression.
+- `DATA_FORMAT_BC5_UNORM_BLOCK = 140 [DataFormat]`: VRAM-compressed unsigned red/green channel data format with normalized value. Values are in the `[0.0, 1.0]` range. The format's precision is 8 bits of red channel and 8 bits of green channel. Using BC5 texture compression (also known as S3TC RGTC).
+- `DATA_FORMAT_BC5_SNORM_BLOCK = 141 [DataFormat]`: VRAM-compressed signed red/green channel data format with normalized value. Values are in the `[-1.0, 1.0]` range. The format's precision is 8 bits of red channel and 8 bits of green channel. Using BC5 texture compression (also known as S3TC RGTC).
+- `DATA_FORMAT_BC6H_UFLOAT_BLOCK = 142 [DataFormat]`: VRAM-compressed unsigned red/green/blue channel data format with the floating-point value stored as-is. The format's precision is between 10 and 13 bits for the red/green/blue channels. Using BC6H texture compression (also known as BPTC HDR).
+- `DATA_FORMAT_BC6H_SFLOAT_BLOCK = 143 [DataFormat]`: VRAM-compressed signed red/green/blue channel data format with the floating-point value stored as-is. The format's precision is between 10 and 13 bits for the red/green/blue channels. Using BC6H texture compression (also known as BPTC HDR).
+- `DATA_FORMAT_BC7_UNORM_BLOCK = 144 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range. The format's precision is between 4 and 7 bits for the red/green/blue channels and between 0 and 8 bits for the alpha channel. Also known as BPTC LDR.
+- `DATA_FORMAT_BC7_SRGB_BLOCK = 145 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range. The format's precision is between 4 and 7 bits for the red/green/blue channels and between 0 and 8 bits for the alpha channel. Also known as BPTC LDR.
+- `DATA_FORMAT_ETC2_R8G8B8_UNORM_BLOCK = 146 [DataFormat]`: VRAM-compressed unsigned red/green/blue channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Using ETC2 texture compression.
+- `DATA_FORMAT_ETC2_R8G8B8_SRGB_BLOCK = 147 [DataFormat]`: VRAM-compressed unsigned red/green/blue channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range. Using ETC2 texture compression.
+- `DATA_FORMAT_ETC2_R8G8B8A1_UNORM_BLOCK = 148 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Red/green/blue use 8 bit of precision each, with alpha using 1 bit of precision. Using ETC2 texture compression.
+- `DATA_FORMAT_ETC2_R8G8B8A1_SRGB_BLOCK = 149 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range. Red/green/blue use 8 bit of precision each, with alpha using 1 bit of precision. Using ETC2 texture compression.
+- `DATA_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK = 150 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Red/green/blue use 8 bits of precision each, with alpha using 8 bits of precision. Using ETC2 texture compression.
+- `DATA_FORMAT_ETC2_R8G8B8A8_SRGB_BLOCK = 151 [DataFormat]`: VRAM-compressed unsigned red/green/blue/alpha channel data format with normalized value and nonlinear sRGB encoding. Values are in the `[0.0, 1.0]` range. Red/green/blue use 8 bits of precision each, with alpha using 8 bits of precision. Using ETC2 texture compression.
+- `DATA_FORMAT_EAC_R11_UNORM_BLOCK = 152 [DataFormat]`: 11-bit VRAM-compressed unsigned red channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Using ETC2 texture compression.
+- `DATA_FORMAT_EAC_R11_SNORM_BLOCK = 153 [DataFormat]`: 11-bit VRAM-compressed signed red channel data format with normalized value. Values are in the `[-1.0, 1.0]` range. Using ETC2 texture compression.
+- `DATA_FORMAT_EAC_R11G11_UNORM_BLOCK = 154 [DataFormat]`: 11-bit VRAM-compressed unsigned red/green channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Using ETC2 texture compression.
+- `DATA_FORMAT_EAC_R11G11_SNORM_BLOCK = 155 [DataFormat]`: 11-bit VRAM-compressed signed red/green channel data format with normalized value. Values are in the `[-1.0, 1.0]` range. Using ETC2 texture compression.
+- `DATA_FORMAT_ASTC_4x4_UNORM_BLOCK = 156 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 4×4 blocks (highest quality). Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_4x4_SRGB_BLOCK = 157 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 4×4 blocks (highest quality). Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_5x4_UNORM_BLOCK = 158 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 5×4 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_5x4_SRGB_BLOCK = 159 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 5×4 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_5x5_UNORM_BLOCK = 160 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 5×5 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_5x5_SRGB_BLOCK = 161 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 5×5 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_6x5_UNORM_BLOCK = 162 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 6×5 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_6x5_SRGB_BLOCK = 163 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 6×5 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_6x6_UNORM_BLOCK = 164 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 6×6 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_6x6_SRGB_BLOCK = 165 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 6×6 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_8x5_UNORM_BLOCK = 166 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 8×5 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_8x5_SRGB_BLOCK = 167 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 8×5 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_8x6_UNORM_BLOCK = 168 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 8×6 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_8x6_SRGB_BLOCK = 169 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 8×6 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_8x8_UNORM_BLOCK = 170 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 8×8 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_8x8_SRGB_BLOCK = 171 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 8×8 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_10x5_UNORM_BLOCK = 172 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 10×5 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_10x5_SRGB_BLOCK = 173 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 10×5 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_10x6_UNORM_BLOCK = 174 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 10×6 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_10x6_SRGB_BLOCK = 175 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 10×6 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_10x8_UNORM_BLOCK = 176 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 10×8 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_10x8_SRGB_BLOCK = 177 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 10×8 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_10x10_UNORM_BLOCK = 178 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 10×10 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_10x10_SRGB_BLOCK = 179 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 10×10 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_12x10_UNORM_BLOCK = 180 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 12×10 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_12x10_SRGB_BLOCK = 181 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 12×10 blocks. Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_12x12_UNORM_BLOCK = 182 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value, packed in 12 blocks (lowest quality). Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_ASTC_12x12_SRGB_BLOCK = 183 [DataFormat]`: VRAM-compressed unsigned floating-point data format with normalized value and nonlinear sRGB encoding, packed in 12 blocks (lowest quality). Values are in the `[0.0, 1.0]` range. Using ASTC compression.
+- `DATA_FORMAT_G8B8G8R8_422_UNORM = 184 [DataFormat]`: 8-bit-per-channel unsigned floating-point green/blue/red channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_B8G8R8G8_422_UNORM = 185 [DataFormat]`: 8-bit-per-channel unsigned floating-point blue/green/red channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G8_B8_R8_3PLANE_420_UNORM = 186 [DataFormat]`: 8-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, stored across 3 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal and vertical resolution (i.e. 2×2 adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G8_B8R8_2PLANE_420_UNORM = 187 [DataFormat]`: 8-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, stored across 2 separate planes (green + blue/red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal and vertical resolution (i.e. 2×2 adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G8_B8_R8_3PLANE_422_UNORM = 188 [DataFormat]`: 8-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, stored across 2 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G8_B8R8_2PLANE_422_UNORM = 189 [DataFormat]`: 8-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, stored across 2 separate planes (green + blue/red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G8_B8_R8_3PLANE_444_UNORM = 190 [DataFormat]`: 8-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, stored across 3 separate planes. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R10X6_UNORM_PACK16 = 191 [DataFormat]`: 10-bit-per-channel unsigned floating-point red channel data with normalized value, plus 6 unused bits, packed in 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R10X6G10X6_UNORM_2PACK16 = 192 [DataFormat]`: 10-bit-per-channel unsigned floating-point red/green channel data with normalized value, plus 6 unused bits after each channel, packed in 2×16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R10X6G10X6B10X6A10X6_UNORM_4PACK16 = 193 [DataFormat]`: 10-bit-per-channel unsigned floating-point red/green/blue/alpha channel data with normalized value, plus 6 unused bits after each channel, packed in 4×16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_G10X6B10X6G10X6R10X6_422_UNORM_4PACK16 = 194 [DataFormat]`: 10-bit-per-channel unsigned floating-point green/blue/green/red channel data with normalized value, plus 6 unused bits after each channel, packed in 4×16 bits. Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel). The green channel is listed twice, but contains different values to allow it to be represented at full resolution.
+- `DATA_FORMAT_B10X6G10X6R10X6G10X6_422_UNORM_4PACK16 = 195 [DataFormat]`: 10-bit-per-channel unsigned floating-point blue/green/red/green channel data with normalized value, plus 6 unused bits after each channel, packed in 4×16 bits. Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel). The green channel is listed twice, but contains different values to allow it to be represented at full resolution.
+- `DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16 = 196 [DataFormat]`: 10-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 2 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal and vertical resolution (i.e. 2×2 adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 = 197 [DataFormat]`: 10-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 2 separate planes (green + blue/red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal and vertical resolution (i.e. 2×2 adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16 = 198 [DataFormat]`: 10-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 3 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 = 199 [DataFormat]`: 10-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 3 separate planes (green + blue/red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16 = 200 [DataFormat]`: 10-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 3 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R12X4_UNORM_PACK16 = 201 [DataFormat]`: 12-bit-per-channel unsigned floating-point red channel data with normalized value, plus 6 unused bits, packed in 16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R12X4G12X4_UNORM_2PACK16 = 202 [DataFormat]`: 12-bit-per-channel unsigned floating-point red/green channel data with normalized value, plus 6 unused bits after each channel, packed in 2×16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_R12X4G12X4B12X4A12X4_UNORM_4PACK16 = 203 [DataFormat]`: 12-bit-per-channel unsigned floating-point red/green/blue/alpha channel data with normalized value, plus 6 unused bits after each channel, packed in 4×16 bits. Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_G12X4B12X4G12X4R12X4_422_UNORM_4PACK16 = 204 [DataFormat]`: 12-bit-per-channel unsigned floating-point green/blue/green/red channel data with normalized value, plus 6 unused bits after each channel, packed in 4×16 bits. Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel). The green channel is listed twice, but contains different values to allow it to be represented at full resolution.
+- `DATA_FORMAT_B12X4G12X4R12X4G12X4_422_UNORM_4PACK16 = 205 [DataFormat]`: 12-bit-per-channel unsigned floating-point blue/green/red/green channel data with normalized value, plus 6 unused bits after each channel, packed in 4×16 bits. Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel). The green channel is listed twice, but contains different values to allow it to be represented at full resolution.
+- `DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16 = 206 [DataFormat]`: 12-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 2 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal and vertical resolution (i.e. 2×2 adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16 = 207 [DataFormat]`: 12-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 2 separate planes (green + blue/red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal and vertical resolution (i.e. 2×2 adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16 = 208 [DataFormat]`: 12-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 3 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16 = 209 [DataFormat]`: 12-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 3 separate planes (green + blue/red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16 = 210 [DataFormat]`: 12-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Packed in 3×16 bits and stored across 3 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_G16B16G16R16_422_UNORM = 211 [DataFormat]`: 16-bit-per-channel unsigned floating-point green/blue/red channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_B16G16R16G16_422_UNORM = 212 [DataFormat]`: 16-bit-per-channel unsigned floating-point blue/green/red channel data format with normalized value. Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G16_B16_R16_3PLANE_420_UNORM = 213 [DataFormat]`: 16-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Stored across 2 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal and vertical resolution (i.e. 2×2 adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G16_B16R16_2PLANE_420_UNORM = 214 [DataFormat]`: 16-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Stored across 2 separate planes (green + blue/red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal and vertical resolution (i.e. 2×2 adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G16_B16_R16_3PLANE_422_UNORM = 215 [DataFormat]`: 16-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Stored across 3 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G16_B16R16_2PLANE_422_UNORM = 216 [DataFormat]`: 16-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Stored across 3 separate planes (green + blue/red). Values are in the `[0.0, 1.0]` range. Blue and red channel data is stored at halved horizontal resolution (i.e. 2 horizontally adjacent pixels will share the same value for the blue/red channel).
+- `DATA_FORMAT_G16_B16_R16_3PLANE_444_UNORM = 217 [DataFormat]`: 16-bit-per-channel unsigned floating-point green/blue/red channel data with normalized value, plus 6 unused bits after each channel. Stored across 3 separate planes (green + blue + red). Values are in the `[0.0, 1.0]` range.
+- `DATA_FORMAT_ASTC_4x4_SFLOAT_BLOCK = 218 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_5x4_SFLOAT_BLOCK = 219 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_5x5_SFLOAT_BLOCK = 220 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_6x5_SFLOAT_BLOCK = 221 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_6x6_SFLOAT_BLOCK = 222 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_8x5_SFLOAT_BLOCK = 223 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_8x6_SFLOAT_BLOCK = 224 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_8x8_SFLOAT_BLOCK = 225 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_10x5_SFLOAT_BLOCK = 226 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_10x6_SFLOAT_BLOCK = 227 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_10x8_SFLOAT_BLOCK = 228 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_10x10_SFLOAT_BLOCK = 229 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_12x10_SFLOAT_BLOCK = 230 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_ASTC_12x12_SFLOAT_BLOCK = 231 [DataFormat]` *(since 4.4)*
+- `DATA_FORMAT_MAX = 232 [DataFormat]`: Represents the size of the `DataFormat` enum.
+- `BARRIER_MASK_VERTEX = 1 [BarrierMask]` *(since 4.2)*: Vertex shader barrier mask.
+- `BARRIER_MASK_FRAGMENT = 8 [BarrierMask]` *(since 4.2)*: Fragment shader barrier mask.
+- `BARRIER_MASK_COMPUTE = 2 [BarrierMask]`: Compute barrier mask.
+- `BARRIER_MASK_TRANSFER = 4 [BarrierMask]`: Transfer barrier mask.
+- `BARRIER_MASK_RASTER = 9 [BarrierMask]`: Raster barrier mask (vertex and fragment). Equivalent to `BARRIER_MASK_VERTEX | BARRIER_MASK_FRAGMENT`.
+- `BARRIER_MASK_ALL_BARRIERS = 32767 [BarrierMask]`: Barrier mask for all types (vertex, fragment, compute, transfer).
+- `BARRIER_MASK_NO_BARRIER = 32768 [BarrierMask]`: No barrier for any type.
+- `TEXTURE_TYPE_1D = 0 [TextureType]`: 1-dimensional texture.
+- `TEXTURE_TYPE_2D = 1 [TextureType]`: 2-dimensional texture.
+- `TEXTURE_TYPE_3D = 2 [TextureType]`: 3-dimensional texture.
+- `TEXTURE_TYPE_CUBE = 3 [TextureType]`: `Cubemap` texture.
+- `TEXTURE_TYPE_1D_ARRAY = 4 [TextureType]`: Array of 1-dimensional textures.
+- `TEXTURE_TYPE_2D_ARRAY = 5 [TextureType]`: Array of 2-dimensional textures.
+- `TEXTURE_TYPE_CUBE_ARRAY = 6 [TextureType]`: Array of `Cubemap` textures.
+- `TEXTURE_TYPE_MAX = 7 [TextureType]`: Represents the size of the `TextureType` enum.
+- `TEXTURE_SAMPLES_1 = 0 [TextureSamples]`: Perform 1 texture sample (this is the fastest but lowest-quality for antialiasing).
+- `TEXTURE_SAMPLES_2 = 1 [TextureSamples]`: Perform 2 texture samples.
+- `TEXTURE_SAMPLES_4 = 2 [TextureSamples]`: Perform 4 texture samples.
+- `TEXTURE_SAMPLES_8 = 3 [TextureSamples]`: Perform 8 texture samples. Not supported on mobile GPUs (including Apple Silicon).
+- `TEXTURE_SAMPLES_16 = 4 [TextureSamples]`: Perform 16 texture samples. Not supported on mobile GPUs and many desktop GPUs.
+- `TEXTURE_SAMPLES_32 = 5 [TextureSamples]`: Perform 32 texture samples. Not supported on most GPUs.
+- `TEXTURE_SAMPLES_64 = 6 [TextureSamples]`: Perform 64 texture samples (this is the slowest but highest-quality for antialiasing). Not supported on most GPUs.
+- `TEXTURE_SAMPLES_MAX = 7 [TextureSamples]`: Represents the size of the `TextureSamples` enum.
+- `TEXTURE_USAGE_SAMPLING_BIT = 1 [TextureUsageBits]`: Texture can be sampled.
+- `TEXTURE_USAGE_COLOR_ATTACHMENT_BIT = 2 [TextureUsageBits]`: Texture can be used as a color attachment in a framebuffer.
+- `TEXTURE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT = 4 [TextureUsageBits]`: Texture can be used as a depth/stencil attachment in a framebuffer.
+- `TEXTURE_USAGE_DEPTH_RESOLVE_ATTACHMENT_BIT = 4096 [TextureUsageBits]` *(since 4.6)*: Texture can be used as a depth/stencil resolve attachment in a framebuffer.
+- `TEXTURE_USAGE_STORAGE_BIT = 8 [TextureUsageBits]`: Texture can be used as a `storage image`.
+- `TEXTURE_USAGE_STORAGE_ATOMIC_BIT = 16 [TextureUsageBits]`: Texture can be used as a `storage image` with support for atomic operations.
+- `TEXTURE_USAGE_CPU_READ_BIT = 32 [TextureUsageBits]`: Texture can be read back on the CPU using `texture_get_data` faster than without this bit, since it is always kept in the system memory.
+- `TEXTURE_USAGE_CAN_UPDATE_BIT = 64 [TextureUsageBits]`: Texture can be updated using `texture_update`.
+- `TEXTURE_USAGE_CAN_COPY_FROM_BIT = 128 [TextureUsageBits]`: Texture can be a source for `texture_copy`.
+- `TEXTURE_USAGE_CAN_COPY_TO_BIT = 256 [TextureUsageBits]`: Texture can be a destination for `texture_copy`.
+- `TEXTURE_USAGE_INPUT_ATTACHMENT_BIT = 512 [TextureUsageBits]`: Texture can be used as a `input attachment` in a framebuffer.
+- `TEXTURE_SWIZZLE_IDENTITY = 0 [TextureSwizzle]`: Return the sampled value as-is.
+- `TEXTURE_SWIZZLE_ZERO = 1 [TextureSwizzle]`: Always return `0.0` when sampling.
+- `TEXTURE_SWIZZLE_ONE = 2 [TextureSwizzle]`: Always return `1.0` when sampling.
+- `TEXTURE_SWIZZLE_R = 3 [TextureSwizzle]`: Sample the red color channel.
+- `TEXTURE_SWIZZLE_G = 4 [TextureSwizzle]`: Sample the green color channel.
+- `TEXTURE_SWIZZLE_B = 5 [TextureSwizzle]`: Sample the blue color channel.
+- `TEXTURE_SWIZZLE_A = 6 [TextureSwizzle]`: Sample the alpha channel.
+- `TEXTURE_SWIZZLE_MAX = 7 [TextureSwizzle]`: Represents the size of the `TextureSwizzle` enum.
+- `TEXTURE_SLICE_2D = 0 [TextureSliceType]`: 2-dimensional texture slice.
+- `TEXTURE_SLICE_CUBEMAP = 1 [TextureSliceType]`: Cubemap texture slice.
+- `TEXTURE_SLICE_3D = 2 [TextureSliceType]`: 3-dimensional texture slice.
+- `TEXTURE_SLICE_2D_ARRAY = 3 [TextureSliceType]` *(since 4.8)*: 2-dimensional texture array slice.
+- `SAMPLER_FILTER_NEAREST = 0 [SamplerFilter]`: Nearest-neighbor sampler filtering. Sampling at higher resolutions than the source will result in a pixelated look.
+- `SAMPLER_FILTER_LINEAR = 1 [SamplerFilter]`: Bilinear sampler filtering. Sampling at higher resolutions than the source will result in a blurry look.
+- `SAMPLER_REPEAT_MODE_REPEAT = 0 [SamplerRepeatMode]`: Sample with repeating enabled.
+- `SAMPLER_REPEAT_MODE_MIRRORED_REPEAT = 1 [SamplerRepeatMode]`: Sample with mirrored repeating enabled. When sampling outside the `[0.0, 1.0]` range, return a mirrored version of the sampler. This mirrored version is mirrored again if sampling further away, with the pattern repeating indefinitely.
+- `SAMPLER_REPEAT_MODE_CLAMP_TO_EDGE = 2 [SamplerRepeatMode]`: Sample with repeating disabled. When sampling outside the `[0.0, 1.0]` range, return the color of the last pixel on the edge.
+- `SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER = 3 [SamplerRepeatMode]`: Sample with repeating disabled. When sampling outside the `[0.0, 1.0]` range, return the specified `RDSamplerState.border_color`.
+- `SAMPLER_REPEAT_MODE_MIRROR_CLAMP_TO_EDGE = 4 [SamplerRepeatMode]`: Sample with mirrored repeating enabled, but only once. When sampling in the `[-1.0, 0.0]` range, return a mirrored version of the sampler. When sampling outside the `[-1.0, 1.0]` range, return the color of the last pixel on the edge.
+- `SAMPLER_REPEAT_MODE_MAX = 5 [SamplerRepeatMode]`: Represents the size of the `SamplerRepeatMode` enum.
+- `SAMPLER_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK = 0 [SamplerBorderColor]`: Return a floating-point transparent black color when sampling outside the `[0.0, 1.0]` range. Only effective if the sampler repeat mode is `SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER`.
+- `SAMPLER_BORDER_COLOR_INT_TRANSPARENT_BLACK = 1 [SamplerBorderColor]`: Return an integer transparent black color when sampling outside the `[0.0, 1.0]` range. Only effective if the sampler repeat mode is `SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER`.
+- `SAMPLER_BORDER_COLOR_FLOAT_OPAQUE_BLACK = 2 [SamplerBorderColor]`: Return a floating-point opaque black color when sampling outside the `[0.0, 1.0]` range. Only effective if the sampler repeat mode is `SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER`.
+- `SAMPLER_BORDER_COLOR_INT_OPAQUE_BLACK = 3 [SamplerBorderColor]`: Return an integer opaque black color when sampling outside the `[0.0, 1.0]` range. Only effective if the sampler repeat mode is `SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER`.
+- `SAMPLER_BORDER_COLOR_FLOAT_OPAQUE_WHITE = 4 [SamplerBorderColor]`: Return a floating-point opaque white color when sampling outside the `[0.0, 1.0]` range. Only effective if the sampler repeat mode is `SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER`.
+- `SAMPLER_BORDER_COLOR_INT_OPAQUE_WHITE = 5 [SamplerBorderColor]`: Return an integer opaque white color when sampling outside the `[0.0, 1.0]` range. Only effective if the sampler repeat mode is `SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER`.
+- `SAMPLER_BORDER_COLOR_MAX = 6 [SamplerBorderColor]`: Represents the size of the `SamplerBorderColor` enum.
+- `VERTEX_FREQUENCY_VERTEX = 0 [VertexFrequency]`: Vertex attribute addressing is a function of the vertex. This is used to specify the rate at which vertex attributes are pulled from buffers.
+- `VERTEX_FREQUENCY_INSTANCE = 1 [VertexFrequency]`: Vertex attribute addressing is a function of the instance index. This is used to specify the rate at which vertex attributes are pulled from buffers.
+- `INDEX_BUFFER_FORMAT_UINT16 = 0 [IndexBufferFormat]`: Index buffer in 16-bit unsigned integer format. This limits the maximum index that can be specified to `65535`.
+- `INDEX_BUFFER_FORMAT_UINT32 = 1 [IndexBufferFormat]`: Index buffer in 32-bit unsigned integer format. This limits the maximum index that can be specified to `4294967295`.
+- `STORAGE_BUFFER_USAGE_DISPATCH_INDIRECT = 1 [StorageBufferUsage]`
+- `BUFFER_CREATION_DEVICE_ADDRESS_BIT = 1 [BufferCreationBits]` *(since 4.4)*: Optionally, set this flag if you wish to use `buffer_get_device_address` functionality. You must first check the GPU supports it:
+- `BUFFER_CREATION_AS_STORAGE_BIT = 2 [BufferCreationBits]` *(since 4.4)*: Set this flag so that it is created as storage. This is useful if Compute Shaders need access (for reading or writing) to the buffer, e.g. skeletal animations are processed in Compute Shaders which need access to vertex buffers, to be later consumed by vertex shaders as part of the regular rasterization pipeline.
+- `BUFFER_CREATION_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT = 8 [BufferCreationBits]` *(since 4.7)*: Allows usage of this buffer as input data for an acceleration structure build operation. You must first check that the GPU supports it:
+- `ACCELERATION_STRUCTURE_ALLOW_UPDATE_BIT = 1 [AccelerationStructureFlagBits]` *(since 4.7)*: Allows the acceleration structure to be updated after it has been built.
+- `ACCELERATION_STRUCTURE_ALLOW_COMPACTION_BIT = 2 [AccelerationStructureFlagBits]` *(since 4.7)*: Allows the acceleration structure to be compacted to reduce memory usage after it has been built.
+- `ACCELERATION_STRUCTURE_PREFER_FAST_TRACE_BIT = 4 [AccelerationStructureFlagBits]` *(since 4.7)*: Prioritizes ray traversal performance over build performance when building the acceleration structure.
+- `ACCELERATION_STRUCTURE_PREFER_FAST_BUILD_BIT = 8 [AccelerationStructureFlagBits]` *(since 4.7)*: Prioritizes build performance over ray traversal performance when building the acceleration structure.
+- `ACCELERATION_STRUCTURE_LOW_MEMORY_BIT = 16 [AccelerationStructureFlagBits]` *(since 4.7)*: Reduces the memory usage of the acceleration structure, potentially at the cost of reduced ray traversal performance.
+- `ACCELERATION_STRUCTURE_GEOMETRY_OPAQUE_BIT = 1 [AccelerationStructureGeometryFlagBits]` *(since 4.7)*: An opaque geometry does not invoke the any hit shaders.
+- `ACCELERATION_STRUCTURE_GEOMETRY_NO_DUPLICATE_ANY_HIT_INVOCATION_BIT = 2 [AccelerationStructureGeometryFlagBits]` *(since 4.7)*: This geometry only calls the any hit shader a single time for each primitive.
+- `ACCELERATION_STRUCTURE_INSTANCE_TRIANGLE_FACING_CULL_DISABLE_BIT = 1 [AccelerationStructureInstanceFlagBits]` *(since 4.7)*: Disables triangle face culling for this instance during ray traversal.
+- `ACCELERATION_STRUCTURE_INSTANCE_TRIANGLE_FLIP_FACING_BIT = 2 [AccelerationStructureInstanceFlagBits]` *(since 4.7)*: Flips the triangle facing direction for this instance during ray traversal.
+- `ACCELERATION_STRUCTURE_INSTANCE_FORCE_OPAQUE_BIT = 4 [AccelerationStructureInstanceFlagBits]` *(since 4.7)*: Forces all geometries in this instance to be treated as opaque, preventing any hit shaders from being invoked.
+- `ACCELERATION_STRUCTURE_INSTANCE_FORCE_NO_OPAQUE_BIT = 8 [AccelerationStructureInstanceFlagBits]` *(since 4.7)*: Forces all geometries in this instance to be treated as non-opaque, allowing any hit shaders to be invoked.
+- `UNIFORM_TYPE_SAMPLER = 0 [UniformType]`: Sampler uniform.
+- `UNIFORM_TYPE_SAMPLER_WITH_TEXTURE = 1 [UniformType]`: Sampler uniform with a texture.
+- `UNIFORM_TYPE_TEXTURE = 2 [UniformType]`: Texture uniform.
+- `UNIFORM_TYPE_IMAGE = 3 [UniformType]`: Image uniform.
+- `UNIFORM_TYPE_TEXTURE_BUFFER = 4 [UniformType]`: Texture buffer uniform.
+- `UNIFORM_TYPE_SAMPLER_WITH_TEXTURE_BUFFER = 5 [UniformType]`: Sampler uniform with a texture buffer.
+- `UNIFORM_TYPE_IMAGE_BUFFER = 6 [UniformType]`: Image buffer uniform.
+- `UNIFORM_TYPE_UNIFORM_BUFFER = 7 [UniformType]`: Uniform buffer uniform.
+- `UNIFORM_TYPE_STORAGE_BUFFER = 8 [UniformType]`: `Storage buffer` uniform.
+- `UNIFORM_TYPE_INPUT_ATTACHMENT = 9 [UniformType]`: Input attachment uniform.
+- `UNIFORM_TYPE_UNIFORM_BUFFER_DYNAMIC = 10 [UniformType]` *(since 4.6)*: Same as UNIFORM_TYPE_UNIFORM_BUFFER but for buffers created with BUFFER_CREATION_DYNAMIC_PERSISTENT_BIT.
+- `UNIFORM_TYPE_STORAGE_BUFFER_DYNAMIC = 11 [UniformType]` *(since 4.6)*: Same as UNIFORM_TYPE_STORAGE_BUFFER but for buffers created with BUFFER_CREATION_DYNAMIC_PERSISTENT_BIT.
+- `UNIFORM_TYPE_ACCELERATION_STRUCTURE = 12 [UniformType]` *(since 4.7)*: Acceleration structure uniform.
+- `UNIFORM_TYPE_MAX = 13 [UniformType]`: Represents the size of the `UniformType` enum.
+- `RENDER_PRIMITIVE_POINTS = 0 [RenderPrimitive]`: Point rendering primitive (with constant size, regardless of distance from camera).
+- `RENDER_PRIMITIVE_LINES = 1 [RenderPrimitive]`: Line list rendering primitive. Lines are drawn separated from each other.
+- `RENDER_PRIMITIVE_LINES_WITH_ADJACENCY = 2 [RenderPrimitive]`: `Line list rendering primitive with adjacency.`
+- `RENDER_PRIMITIVE_LINESTRIPS = 3 [RenderPrimitive]`: Line strip rendering primitive. Lines drawn are connected to the previous vertex.
+- `RENDER_PRIMITIVE_LINESTRIPS_WITH_ADJACENCY = 4 [RenderPrimitive]`: `Line strip rendering primitive with adjacency.`
+- `RENDER_PRIMITIVE_TRIANGLES = 5 [RenderPrimitive]`: Triangle list rendering primitive. Triangles are drawn separated from each other.
+- `RENDER_PRIMITIVE_TRIANGLES_WITH_ADJACENCY = 6 [RenderPrimitive]`: `Triangle list rendering primitive with adjacency.`
+- `RENDER_PRIMITIVE_TRIANGLE_STRIPS = 7 [RenderPrimitive]`: Triangle strip rendering primitive. Triangles drawn are connected to the previous triangle.
+- `RENDER_PRIMITIVE_TRIANGLE_STRIPS_WITH_AJACENCY = 8 [RenderPrimitive]`: `Triangle strip rendering primitive with adjacency.`
+- `RENDER_PRIMITIVE_TRIANGLE_STRIPS_WITH_RESTART_INDEX = 9 [RenderPrimitive]`: Triangle strip rendering primitive with `primitive restart` enabled. Triangles drawn are connected to the previous triangle, but a primitive restart index can be specified before drawing to create a second triangle strip after the specified index.
+- `RENDER_PRIMITIVE_TESSELATION_PATCH = 10 [RenderPrimitive]`: Tessellation patch rendering primitive. Only useful with tessellation shaders, which can be used to deform these patches.
+- `RENDER_PRIMITIVE_MAX = 11 [RenderPrimitive]`: Represents the size of the `RenderPrimitive` enum.
+- `POLYGON_CULL_DISABLED = 0 [PolygonCullMode]`: Do not use polygon front face or backface culling.
+- `POLYGON_CULL_FRONT = 1 [PolygonCullMode]`: Use polygon frontface culling (faces pointing towards the camera are hidden).
+- `POLYGON_CULL_BACK = 2 [PolygonCullMode]`: Use polygon backface culling (faces pointing away from the camera are hidden).
+- `POLYGON_FRONT_FACE_CLOCKWISE = 0 [PolygonFrontFace]`: Clockwise winding order to determine which face of a polygon is its front face.
+- `POLYGON_FRONT_FACE_COUNTER_CLOCKWISE = 1 [PolygonFrontFace]`: Counter-clockwise winding order to determine which face of a polygon is its front face.
+- `STENCIL_OP_KEEP = 0 [StencilOperation]`: Keep the current stencil value.
+- `STENCIL_OP_ZERO = 1 [StencilOperation]`: Set the stencil value to `0`.
+- `STENCIL_OP_REPLACE = 2 [StencilOperation]`: Replace the existing stencil value with the new one.
+- `STENCIL_OP_INCREMENT_AND_CLAMP = 3 [StencilOperation]`: Increment the existing stencil value and clamp to the maximum representable unsigned value if reached. Stencil bits are considered as an unsigned integer.
+- `STENCIL_OP_DECREMENT_AND_CLAMP = 4 [StencilOperation]`: Decrement the existing stencil value and clamp to the minimum value if reached. Stencil bits are considered as an unsigned integer.
+- `STENCIL_OP_INVERT = 5 [StencilOperation]`: Bitwise-invert the existing stencil value.
+- `STENCIL_OP_INCREMENT_AND_WRAP = 6 [StencilOperation]`: Increment the stencil value and wrap around to `0` if reaching the maximum representable unsigned. Stencil bits are considered as an unsigned integer.
+- `STENCIL_OP_DECREMENT_AND_WRAP = 7 [StencilOperation]`: Decrement the stencil value and wrap around to the maximum representable unsigned if reaching the minimum. Stencil bits are considered as an unsigned integer.
+- `STENCIL_OP_MAX = 8 [StencilOperation]`: Represents the size of the `StencilOperation` enum.
+- `COMPARE_OP_NEVER = 0 [CompareOperator]`: "Never" comparison (opposite of `COMPARE_OP_ALWAYS`).
+- `COMPARE_OP_LESS = 1 [CompareOperator]`: "Less than" comparison.
+- `COMPARE_OP_EQUAL = 2 [CompareOperator]`: "Equal" comparison.
+- `COMPARE_OP_LESS_OR_EQUAL = 3 [CompareOperator]`: "Less than or equal" comparison.
+- `COMPARE_OP_GREATER = 4 [CompareOperator]`: "Greater than" comparison.
+- `COMPARE_OP_NOT_EQUAL = 5 [CompareOperator]`: "Not equal" comparison.
+- `COMPARE_OP_GREATER_OR_EQUAL = 6 [CompareOperator]`: "Greater than or equal" comparison.
+- `COMPARE_OP_ALWAYS = 7 [CompareOperator]`: "Always" comparison (opposite of `COMPARE_OP_NEVER`).
+- `COMPARE_OP_MAX = 8 [CompareOperator]`: Represents the size of the `CompareOperator` enum.
+- `LOGIC_OP_CLEAR = 0 [LogicOperation]`: Clear logic operation (result is always `0`). See also `LOGIC_OP_SET`.
+- `LOGIC_OP_AND = 1 [LogicOperation]`: AND logic operation.
+- `LOGIC_OP_AND_REVERSE = 2 [LogicOperation]`: AND logic operation with the `destination` operand being inverted. See also `LOGIC_OP_AND_INVERTED`.
+- `LOGIC_OP_COPY = 3 [LogicOperation]`: Copy logic operation (keeps the `source` value as-is). See also `LOGIC_OP_COPY_INVERTED` and `LOGIC_OP_NO_OP`.
+- `LOGIC_OP_AND_INVERTED = 4 [LogicOperation]`: AND logic operation with the `source` operand being inverted. See also `LOGIC_OP_AND_REVERSE`.
+- `LOGIC_OP_NO_OP = 5 [LogicOperation]`: No-op logic operation (keeps the `destination` value as-is). See also `LOGIC_OP_COPY`.
+- `LOGIC_OP_XOR = 6 [LogicOperation]`: Exclusive or (XOR) logic operation.
+- `LOGIC_OP_OR = 7 [LogicOperation]`: OR logic operation.
+- `LOGIC_OP_NOR = 8 [LogicOperation]`: Not-OR (NOR) logic operation.
+- `LOGIC_OP_EQUIVALENT = 9 [LogicOperation]`: Not-XOR (XNOR) logic operation.
+- `LOGIC_OP_INVERT = 10 [LogicOperation]`: Invert logic operation.
+- `LOGIC_OP_OR_REVERSE = 11 [LogicOperation]`: OR logic operation with the `destination` operand being inverted. See also `LOGIC_OP_OR_REVERSE`.
+- `LOGIC_OP_COPY_INVERTED = 12 [LogicOperation]`: NOT logic operation (inverts the value). See also `LOGIC_OP_COPY`.
+- `LOGIC_OP_OR_INVERTED = 13 [LogicOperation]`: OR logic operation with the `source` operand being inverted. See also `LOGIC_OP_OR_REVERSE`.
+- `LOGIC_OP_NAND = 14 [LogicOperation]`: Not-AND (NAND) logic operation.
+- `LOGIC_OP_SET = 15 [LogicOperation]`: SET logic operation (result is always `1`). See also `LOGIC_OP_CLEAR`.
+- `LOGIC_OP_MAX = 16 [LogicOperation]`: Represents the size of the `LogicOperation` enum.
+- `BLEND_FACTOR_ZERO = 0 [BlendFactor]`: Constant `0.0` blend factor.
+- `BLEND_FACTOR_ONE = 1 [BlendFactor]`: Constant `1.0` blend factor.
+- `BLEND_FACTOR_SRC_COLOR = 2 [BlendFactor]`: Color blend factor is `source color`. Alpha blend factor is `source alpha`.
+- `BLEND_FACTOR_ONE_MINUS_SRC_COLOR = 3 [BlendFactor]`: Color blend factor is `1.0 - source color`. Alpha blend factor is `1.0 - source alpha`.
+- `BLEND_FACTOR_DST_COLOR = 4 [BlendFactor]`: Color blend factor is `destination color`. Alpha blend factor is `destination alpha`.
+- `BLEND_FACTOR_ONE_MINUS_DST_COLOR = 5 [BlendFactor]`: Color blend factor is `1.0 - destination color`. Alpha blend factor is `1.0 - destination alpha`.
+- `BLEND_FACTOR_SRC_ALPHA = 6 [BlendFactor]`: Color and alpha blend factor is `source alpha`.
+- `BLEND_FACTOR_ONE_MINUS_SRC_ALPHA = 7 [BlendFactor]`: Color and alpha blend factor is `1.0 - source alpha`.
+- `BLEND_FACTOR_DST_ALPHA = 8 [BlendFactor]`: Color and alpha blend factor is `destination alpha`.
+- `BLEND_FACTOR_ONE_MINUS_DST_ALPHA = 9 [BlendFactor]`: Color and alpha blend factor is `1.0 - destination alpha`.
+- `BLEND_FACTOR_CONSTANT_COLOR = 10 [BlendFactor]`: Color blend factor is `blend constant color`. Alpha blend factor is `blend constant alpha` (see `draw_list_set_blend_constants`).
+- `BLEND_FACTOR_ONE_MINUS_CONSTANT_COLOR = 11 [BlendFactor]`: Color blend factor is `1.0 - blend constant color`. Alpha blend factor is `1.0 - blend constant alpha` (see `draw_list_set_blend_constants`).
+- `BLEND_FACTOR_CONSTANT_ALPHA = 12 [BlendFactor]`: Color and alpha blend factor is `blend constant alpha` (see `draw_list_set_blend_constants`).
+- `BLEND_FACTOR_ONE_MINUS_CONSTANT_ALPHA = 13 [BlendFactor]`: Color and alpha blend factor is `1.0 - blend constant alpha` (see `draw_list_set_blend_constants`).
+- `BLEND_FACTOR_SRC_ALPHA_SATURATE = 14 [BlendFactor]`: Color blend factor is `min(source alpha, 1.0 - destination alpha)`. Alpha blend factor is `1.0`.
+- `BLEND_FACTOR_SRC1_COLOR = 15 [BlendFactor]`: Color blend factor is `second source color`. Alpha blend factor is `second source alpha`. Only relevant for dual-source blending.
+- `BLEND_FACTOR_ONE_MINUS_SRC1_COLOR = 16 [BlendFactor]`: Color blend factor is `1.0 - second source color`. Alpha blend factor is `1.0 - second source alpha`. Only relevant for dual-source blending.
+- `BLEND_FACTOR_SRC1_ALPHA = 17 [BlendFactor]`: Color and alpha blend factor is `second source alpha`. Only relevant for dual-source blending.
+- `BLEND_FACTOR_ONE_MINUS_SRC1_ALPHA = 18 [BlendFactor]`: Color and alpha blend factor is `1.0 - second source alpha`. Only relevant for dual-source blending.
+- `BLEND_FACTOR_MAX = 19 [BlendFactor]`: Represents the size of the `BlendFactor` enum.
+- `BLEND_OP_ADD = 0 [BlendOperation]`: Additive blending operation (`source + destination`).
+- `BLEND_OP_SUBTRACT = 1 [BlendOperation]`: Subtractive blending operation (`source - destination`).
+- `BLEND_OP_REVERSE_SUBTRACT = 2 [BlendOperation]`: Reverse subtractive blending operation (`destination - source`).
+- `BLEND_OP_MINIMUM = 3 [BlendOperation]`: Minimum blending operation (keep the lowest value of the two).
+- `BLEND_OP_MAXIMUM = 4 [BlendOperation]`: Maximum blending operation (keep the highest value of the two).
+- `BLEND_OP_MAX = 5 [BlendOperation]`: Represents the size of the `BlendOperation` enum.
+- `DYNAMIC_STATE_LINE_WIDTH = 1 [PipelineDynamicStateFlags]`: Allows dynamically changing the width of rendering lines.
+- `DYNAMIC_STATE_DEPTH_BIAS = 2 [PipelineDynamicStateFlags]`: Allows dynamically changing the depth bias.
+- `DYNAMIC_STATE_BLEND_CONSTANTS = 4 [PipelineDynamicStateFlags]`
+- `DYNAMIC_STATE_DEPTH_BOUNDS = 8 [PipelineDynamicStateFlags]`
+- `DYNAMIC_STATE_STENCIL_COMPARE_MASK = 16 [PipelineDynamicStateFlags]`
+- `DYNAMIC_STATE_STENCIL_WRITE_MASK = 32 [PipelineDynamicStateFlags]`
+- `DYNAMIC_STATE_STENCIL_REFERENCE = 64 [PipelineDynamicStateFlags]`
+- `INITIAL_ACTION_LOAD = 0 [InitialAction]` *(since 4.3)* **deprecated** Initial actions are solved automatically by RenderingDevice.: Load the previous contents of the framebuffer.
+- `INITIAL_ACTION_CLEAR = 1 [InitialAction]` **deprecated** Initial actions are solved automatically by RenderingDevice.: Clear the whole framebuffer or its specified region.
+- `INITIAL_ACTION_DISCARD = 2 [InitialAction]` *(since 4.3)* **deprecated** Initial actions are solved automatically by RenderingDevice.: Ignore the previous contents of the framebuffer. This is the fastest option if you'll overwrite all of the pixels and don't need to read any of them.
+- `INITIAL_ACTION_MAX = 3 [InitialAction]` **deprecated** Initial actions are solved automatically by RenderingDevice.: Represents the size of the `InitialAction` enum.
+- `INITIAL_ACTION_CLEAR_REGION = 1 [InitialAction]` **deprecated** Initial actions are solved automatically by RenderingDevice.
+- `INITIAL_ACTION_CLEAR_REGION_CONTINUE = 1 [InitialAction]` **deprecated** Initial actions are solved automatically by RenderingDevice.
+- `INITIAL_ACTION_KEEP = 0 [InitialAction]` **deprecated** Initial actions are solved automatically by RenderingDevice.
+- `INITIAL_ACTION_DROP = 2 [InitialAction]` **deprecated** Initial actions are solved automatically by RenderingDevice.
+- `INITIAL_ACTION_CONTINUE = 0 [InitialAction]` **deprecated** Initial actions are solved automatically by RenderingDevice.
+- `FINAL_ACTION_STORE = 0 [FinalAction]` *(since 4.3)* **deprecated** Final actions are solved automatically by RenderingDevice.: Store the result of the draw list in the framebuffer. This is generally what you want to do.
+- `FINAL_ACTION_DISCARD = 1 [FinalAction]` **deprecated** Final actions are solved automatically by RenderingDevice.: Discard the contents of the framebuffer. This is the fastest option if you don't need to use the results of the draw list.
+- `FINAL_ACTION_MAX = 2 [FinalAction]` **deprecated** Final actions are solved automatically by RenderingDevice.: Represents the size of the `FinalAction` enum.
+- `FINAL_ACTION_READ = 0 [FinalAction]` **deprecated** Final actions are solved automatically by RenderingDevice.
+- `FINAL_ACTION_CONTINUE = 0 [FinalAction]` **deprecated** Final actions are solved automatically by RenderingDevice.
+- `SHADER_STAGE_VERTEX = 0 [ShaderStage]`: Vertex shader stage. This can be used to manipulate vertices from a shader (but not create new vertices).
+- `SHADER_STAGE_FRAGMENT = 1 [ShaderStage]`: Fragment shader stage (called "pixel shader" in Direct3D). This can be used to manipulate pixels from a shader.
+- `SHADER_STAGE_TESSELATION_CONTROL = 2 [ShaderStage]`: Tessellation control shader stage. This can be used to create additional geometry from a shader.
+- `SHADER_STAGE_TESSELATION_EVALUATION = 3 [ShaderStage]`: Tessellation evaluation shader stage. This can be used to create additional geometry from a shader.
+- `SHADER_STAGE_COMPUTE = 4 [ShaderStage]`: Compute shader stage. This can be used to run arbitrary computing tasks in a shader, performing them on the GPU instead of the CPU.
+- `SHADER_STAGE_RAYGEN = 5 [ShaderStage]` *(since 4.7)*: Ray generation shader stage. This can be used to generate primary rays.
+- `SHADER_STAGE_ANY_HIT = 6 [ShaderStage]` *(since 4.7)*: Any hit shader stage. Invoked when ray intersections are not opaque. This can be used to specify what happens when a ray hits any of the geometry in the scene.
+- `SHADER_STAGE_CLOSEST_HIT = 7 [ShaderStage]` *(since 4.7)*: Closest hit shader stage. This can be used to specify what happens when a ray hits the closest geometry in the scene.
+- `SHADER_STAGE_MISS = 8 [ShaderStage]` *(since 4.7)*: Miss shader stage. This can be used to specify what happens if a ray does not hit anything in the scene.
+- `SHADER_STAGE_INTERSECTION = 9 [ShaderStage]` *(since 4.7)*: Intersection shader stage. The intersection shader for triangles is built-in. This can be used to compute ray intersections with primitives that are not triangles.
+- `SHADER_STAGE_MAX = 10 [ShaderStage]`: Represents the size of the `ShaderStage` enum.
+- `SHADER_STAGE_VERTEX_BIT = 1 [ShaderStage]`: Vertex shader stage bit (see also `SHADER_STAGE_VERTEX`).
+- `SHADER_STAGE_FRAGMENT_BIT = 2 [ShaderStage]`: Fragment shader stage bit (see also `SHADER_STAGE_FRAGMENT`).
+- `SHADER_STAGE_TESSELATION_CONTROL_BIT = 4 [ShaderStage]`: Tessellation control shader stage bit (see also `SHADER_STAGE_TESSELATION_CONTROL`).
+- `SHADER_STAGE_TESSELATION_EVALUATION_BIT = 8 [ShaderStage]`: Tessellation evaluation shader stage bit (see also `SHADER_STAGE_TESSELATION_EVALUATION`).
+- `SHADER_STAGE_COMPUTE_BIT = 16 [ShaderStage]`: Compute shader stage bit (see also `SHADER_STAGE_COMPUTE`).
+- `SHADER_STAGE_RAYGEN_BIT = 32 [ShaderStage]` *(since 4.7)*: Ray generation shader stage bit (see also `SHADER_STAGE_RAYGEN`).
+- `SHADER_STAGE_ANY_HIT_BIT = 64 [ShaderStage]` *(since 4.7)*: Any hit shader stage bit (see also `SHADER_STAGE_ANY_HIT`).
+- `SHADER_STAGE_CLOSEST_HIT_BIT = 128 [ShaderStage]` *(since 4.7)*: Closest hit shader stage bit (see also `SHADER_STAGE_CLOSEST_HIT`).
+- `SHADER_STAGE_MISS_BIT = 256 [ShaderStage]` *(since 4.7)*: Miss shader stage bit (see also `SHADER_STAGE_MISS`).
+- `SHADER_STAGE_INTERSECTION_BIT = 512 [ShaderStage]` *(since 4.7)*: Intersection shader stage bit (see also `SHADER_STAGE_INTERSECTION`).
+- `SHADER_LANGUAGE_GLSL = 0 [ShaderLanguage]`: Khronos' GLSL shading language (used natively by OpenGL and Vulkan). This is the language used for core Godot shaders.
+- `SHADER_LANGUAGE_HLSL = 1 [ShaderLanguage]`: Microsoft's High-Level Shading Language (used natively by Direct3D, but can also be used in Vulkan).
+- `PIPELINE_SPECIALIZATION_CONSTANT_TYPE_BOOL = 0 [PipelineSpecializationConstantType]`: Boolean specialization constant.
+- `PIPELINE_SPECIALIZATION_CONSTANT_TYPE_INT = 1 [PipelineSpecializationConstantType]`: Integer specialization constant.
+- `PIPELINE_SPECIALIZATION_CONSTANT_TYPE_FLOAT = 2 [PipelineSpecializationConstantType]`: Floating-point specialization constant.
+- `SUPPORTS_METALFX_SPATIAL = 3 [Features]` *(since 4.5)*: Support for MetalFX spatial upscaling.
+- `SUPPORTS_METALFX_TEMPORAL = 4 [Features]` *(since 4.5)*: Support for MetalFX temporal upscaling.
+- `SUPPORTS_BUFFER_DEVICE_ADDRESS = 6 [Features]` *(since 4.4)*: Features support for buffer device address extension.
+- `SUPPORTS_IMAGE_ATOMIC_32_BIT = 7 [Features]` *(since 4.5)*: Support for 32-bit image atomic operations.
+- `SUPPORTS_RAY_QUERY = 11 [Features]` *(since 4.7)*: Support for ray query extension.
+- `SUPPORTS_RAYTRACING_PIPELINE = 12 [Features]` *(since 4.7)*: Support for raytracing pipeline extension.
+- `SUPPORTS_HDR_OUTPUT = 13 [Features]` *(since 4.7)*: Support for high dynamic range (HDR) output.
+- `SUPPORTS_RASTERIZATION_RATE_MAP = 14 [Features]` *(since 4.8)*: Support for rasterization rate maps. The current implementation targets Metal on Apple platforms. This allows for foveated rendering, which is used by the visionOS XR module.
+- `LIMIT_MAX_BOUND_UNIFORM_SETS = 0 [Limit]`: Maximum number of uniform sets that can be bound at a given time.
+- `LIMIT_MAX_FRAMEBUFFER_COLOR_ATTACHMENTS = 1 [Limit]`: Maximum number of color framebuffer attachments that can be used at a given time.
+- `LIMIT_MAX_TEXTURES_PER_UNIFORM_SET = 2 [Limit]`: Maximum number of textures that can be used per uniform set.
+- `LIMIT_MAX_SAMPLERS_PER_UNIFORM_SET = 3 [Limit]`: Maximum number of samplers that can be used per uniform set.
+- `LIMIT_MAX_STORAGE_BUFFERS_PER_UNIFORM_SET = 4 [Limit]`: Maximum number of `storage buffers` per uniform set.
+- `LIMIT_MAX_STORAGE_IMAGES_PER_UNIFORM_SET = 5 [Limit]`: Maximum number of storage images per uniform set.
+- `LIMIT_MAX_UNIFORM_BUFFERS_PER_UNIFORM_SET = 6 [Limit]`: Maximum number of uniform buffers per uniform set.
+- `LIMIT_MAX_DRAW_INDEXED_INDEX = 7 [Limit]`: Maximum index for an indexed draw command.
+- `LIMIT_MAX_FRAMEBUFFER_HEIGHT = 8 [Limit]`: Maximum height of a framebuffer (in pixels).
+- `LIMIT_MAX_FRAMEBUFFER_WIDTH = 9 [Limit]`: Maximum width of a framebuffer (in pixels).
+- `LIMIT_MAX_TEXTURE_ARRAY_LAYERS = 10 [Limit]`: Maximum number of texture array layers.
+- `LIMIT_MAX_TEXTURE_SIZE_1D = 11 [Limit]`: Maximum supported 1-dimensional texture size (in pixels on a single axis).
+- `LIMIT_MAX_TEXTURE_SIZE_2D = 12 [Limit]`: Maximum supported 2-dimensional texture size (in pixels on a single axis).
+- `LIMIT_MAX_TEXTURE_SIZE_3D = 13 [Limit]`: Maximum supported 3-dimensional texture size (in pixels on a single axis).
+- `LIMIT_MAX_TEXTURE_SIZE_CUBE = 14 [Limit]`: Maximum supported cubemap texture size (in pixels on a single axis of a single face).
+- `LIMIT_MAX_TEXTURES_PER_SHADER_STAGE = 15 [Limit]`: Maximum number of textures per shader stage.
+- `LIMIT_MAX_SAMPLERS_PER_SHADER_STAGE = 16 [Limit]`: Maximum number of samplers per shader stage.
+- `LIMIT_MAX_STORAGE_BUFFERS_PER_SHADER_STAGE = 17 [Limit]`: Maximum number of `storage buffers` per shader stage.
+- `LIMIT_MAX_STORAGE_IMAGES_PER_SHADER_STAGE = 18 [Limit]`: Maximum number of storage images per shader stage.
+- `LIMIT_MAX_UNIFORM_BUFFERS_PER_SHADER_STAGE = 19 [Limit]`: Maximum number of uniform buffers per uniform set.
+- `LIMIT_MAX_PUSH_CONSTANT_SIZE = 20 [Limit]`: Maximum size of a push constant. A lot of devices are limited to 128 bytes, so try to avoid exceeding 128 bytes in push constants to ensure compatibility even if your GPU is reporting a higher value.
+- `LIMIT_MAX_UNIFORM_BUFFER_SIZE = 21 [Limit]`: Maximum size of a uniform buffer.
+- `LIMIT_MAX_VERTEX_INPUT_ATTRIBUTE_OFFSET = 22 [Limit]`: Maximum vertex input attribute offset.
+- `LIMIT_MAX_VERTEX_INPUT_ATTRIBUTES = 23 [Limit]`: Maximum number of vertex input attributes.
+- `LIMIT_MAX_VERTEX_INPUT_BINDINGS = 24 [Limit]`: Maximum number of vertex input bindings.
+- `LIMIT_MAX_VERTEX_INPUT_BINDING_STRIDE = 25 [Limit]`: Maximum vertex input binding stride.
+- `LIMIT_MIN_UNIFORM_BUFFER_OFFSET_ALIGNMENT = 26 [Limit]`: Minimum uniform buffer offset alignment.
+- `LIMIT_MAX_COMPUTE_SHARED_MEMORY_SIZE = 27 [Limit]`: Maximum shared memory size for compute shaders.
+- `LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_X = 28 [Limit]`: Maximum number of workgroups for compute shaders on the X axis.
+- `LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_Y = 29 [Limit]`: Maximum number of workgroups for compute shaders on the Y axis.
+- `LIMIT_MAX_COMPUTE_WORKGROUP_COUNT_Z = 30 [Limit]`: Maximum number of workgroups for compute shaders on the Z axis.
+- `LIMIT_MAX_COMPUTE_WORKGROUP_INVOCATIONS = 31 [Limit]`: Maximum number of workgroup invocations for compute shaders.
+- `LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_X = 32 [Limit]`: Maximum workgroup size for compute shaders on the X axis.
+- `LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_Y = 33 [Limit]`: Maximum workgroup size for compute shaders on the Y axis.
+- `LIMIT_MAX_COMPUTE_WORKGROUP_SIZE_Z = 34 [Limit]`: Maximum workgroup size for compute shaders on the Z axis.
+- `LIMIT_MAX_VIEWPORT_DIMENSIONS_X = 35 [Limit]`: Maximum viewport width (in pixels).
+- `LIMIT_MAX_VIEWPORT_DIMENSIONS_Y = 36 [Limit]`: Maximum viewport height (in pixels).
+- `LIMIT_METALFX_TEMPORAL_SCALER_MIN_SCALE = 46 [Limit]` *(since 4.4)*: Returns the smallest value for `ProjectSettings.rendering/scaling_3d/scale` when using the MetalFX temporal upscaler.
+- `LIMIT_METALFX_TEMPORAL_SCALER_MAX_SCALE = 47 [Limit]` *(since 4.4)*: Returns the largest value for `ProjectSettings.rendering/scaling_3d/scale` when using the MetalFX temporal upscaler.
+- `MEMORY_TEXTURES = 0 [MemoryType]`: Memory taken by textures.
+- `MEMORY_BUFFERS = 1 [MemoryType]`: Memory taken by buffers.
+- `MEMORY_TOTAL = 2 [MemoryType]`: Total memory taken. This is greater than the sum of `MEMORY_TEXTURES` and `MEMORY_BUFFERS`, as it also includes miscellaneous memory usage.
+- `INVALID_ID = -1`: Returned by functions that return an ID if a value is invalid.
+- `INVALID_FORMAT_ID = -1`: Returned by functions that return a format ID if a value is invalid.
+- `NONE = 0 [BreadcrumbMarker]` *(since 4.4)*: No breadcrumb marker will be added.
+- `REFLECTION_PROBES = 65536 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"REFLECTION_PROBES"` for added context as to when the crash occurred.
+- `SKY_PASS = 131072 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"SKY_PASS"` for added context as to when the crash occurred.
+- `LIGHTMAPPER_PASS = 196608 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"LIGHTMAPPER_PASS"` for added context as to when the crash occurred.
+- `SHADOW_PASS_DIRECTIONAL = 262144 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"SHADOW_PASS_DIRECTIONAL"` for added context as to when the crash occurred.
+- `SHADOW_PASS_CUBE = 327680 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"SHADOW_PASS_CUBE"` for added context as to when the crash occurred.
+- `OPAQUE_PASS = 393216 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"OPAQUE_PASS"` for added context as to when the crash occurred.
+- `ALPHA_PASS = 458752 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"ALPHA_PASS"` for added context as to when the crash occurred.
+- `TRANSPARENT_PASS = 524288 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"TRANSPARENT_PASS"` for added context as to when the crash occurred.
+- `POST_PROCESSING_PASS = 589824 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"POST_PROCESSING_PASS"` for added context as to when the crash occurred.
+- `BLIT_PASS = 655360 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"BLIT_PASS"` for added context as to when the crash occurred.
+- `UI_PASS = 720896 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"UI_PASS"` for added context as to when the crash occurred.
+- `DEBUG_PASS = 786432 [BreadcrumbMarker]` *(since 4.4)*: During a GPU crash in dev or debug mode, Godot's error message will include `"DEBUG_PASS"` for added context as to when the crash occurred.
+- `DRAW_DEFAULT_ALL = 0 [DrawFlags]` *(since 4.4)*: Do not clear or ignore any attachments.
+- `DRAW_CLEAR_COLOR_0 = 1 [DrawFlags]` *(since 4.4)*: Clear the first color attachment.
+- `DRAW_CLEAR_COLOR_1 = 2 [DrawFlags]` *(since 4.4)*: Clear the second color attachment.
+- `DRAW_CLEAR_COLOR_2 = 4 [DrawFlags]` *(since 4.4)*: Clear the third color attachment.
+- `DRAW_CLEAR_COLOR_3 = 8 [DrawFlags]` *(since 4.4)*: Clear the fourth color attachment.
+- `DRAW_CLEAR_COLOR_4 = 16 [DrawFlags]` *(since 4.4)*: Clear the fifth color attachment.
+- `DRAW_CLEAR_COLOR_5 = 32 [DrawFlags]` *(since 4.4)*: Clear the sixth color attachment.
+- `DRAW_CLEAR_COLOR_6 = 64 [DrawFlags]` *(since 4.4)*: Clear the seventh color attachment.
+- `DRAW_CLEAR_COLOR_7 = 128 [DrawFlags]` *(since 4.4)*: Clear the eighth color attachment.
+- `DRAW_CLEAR_COLOR_MASK = 255 [DrawFlags]` *(since 4.4)*: Mask for clearing all color attachments.
+- `DRAW_CLEAR_COLOR_ALL = 255 [DrawFlags]` *(since 4.4)*: Clear all color attachments.
+- `DRAW_IGNORE_COLOR_0 = 256 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the first color attachment.
+- `DRAW_IGNORE_COLOR_1 = 512 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the second color attachment.
+- `DRAW_IGNORE_COLOR_2 = 1024 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the third color attachment.
+- `DRAW_IGNORE_COLOR_3 = 2048 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the fourth color attachment.
+- `DRAW_IGNORE_COLOR_4 = 4096 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the fifth color attachment.
+- `DRAW_IGNORE_COLOR_5 = 8192 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the sixth color attachment.
+- `DRAW_IGNORE_COLOR_6 = 16384 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the seventh color attachment.
+- `DRAW_IGNORE_COLOR_7 = 32768 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the eighth color attachment.
+- `DRAW_IGNORE_COLOR_MASK = 65280 [DrawFlags]` *(since 4.4)*: Mask for ignoring all the previous contents of the color attachments.
+- `DRAW_IGNORE_COLOR_ALL = 65280 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of all color attachments.
+- `DRAW_CLEAR_DEPTH = 65536 [DrawFlags]` *(since 4.4)*: Clear the depth attachment.
+- `DRAW_IGNORE_DEPTH = 131072 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the depth attachment.
+- `DRAW_CLEAR_STENCIL = 262144 [DrawFlags]` *(since 4.4)*: Clear the stencil attachment.
+- `DRAW_IGNORE_STENCIL = 524288 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of the stencil attachment.
+- `DRAW_CLEAR_ALL = 327935 [DrawFlags]` *(since 4.4)*: Clear all attachments.
+- `DRAW_IGNORE_ALL = 720640 [DrawFlags]` *(since 4.4)*: Ignore the previous contents of all attachments.

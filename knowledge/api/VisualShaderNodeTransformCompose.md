@@ -1,0 +1,5 @@
+# VisualShaderNodeTransformCompose (Godot 4.8)
+
+Inherits: `VisualShaderNode`
+
+Composes a `Transform3D` from four `Vector3`s within the visual shader graph.

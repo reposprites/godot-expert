@@ -1,0 +1,290 @@
+# TextEdit (Godot 4.8)
+
+Inherits: `Control`
+
+A multiline text editor.
+
+## Properties
+
+- `autowrap_mode: int = 3` *(since 4.1)*: If `wrap_mode` is set to `LINE_WRAPPING_BOUNDARY`, sets text wrapping mode.
+- `backspace_deletes_composite_character_enabled: bool = false` *(since 4.5)*: If `true` and `caret_mid_grapheme` is `false`, backspace deletes an entire composite character such as ❤️‍🩹, instead of deleting part of the composite character.
+- `caret_blink: bool = false`: If `true`, makes the caret blink.
+- `caret_blink_interval: float = 0.65`: The interval at which the caret blinks (in seconds).
+- `caret_draw_when_editable_disabled: bool = false` *(since 4.1)*: If `true`, caret will be visible when `editable` is disabled.
+- `caret_mid_grapheme: bool = false`: Allow moving caret, selecting and removing the individual composite character components.
+- `caret_move_on_right_click: bool = true`: If `true`, a right-click moves the caret at the mouse position before displaying the context menu.
+- `caret_multiple: bool = true`: If `true`, multiple carets are allowed. Left-clicking with `Alt` adds a new caret. See `add_caret` and `get_caret_count`.
+- `caret_type: int = 0`: Set the type of caret to draw.
+- `context_menu_enabled: bool = true`: If `true`, a right-click displays the context menu.
+- `custom_word_separators: String = ""` *(since 4.3)*: The characters to consider as word delimiters if `use_custom_word_separators` is `true`. The characters should be defined without separation, for example `#_!`.
+- `deselect_on_focus_loss_enabled: bool = true`: If `true`, the selected text will be deselected when focus is lost.
+- `drag_and_drop_selection_enabled: bool = true`: If `true`, allow drag and drop of selected text. Text can still be dropped from other sources.
+- `draw_control_chars: bool = false`: If `true`, control characters are displayed.
+- `draw_spaces: bool = false`: If `true`, the "space" character will have a visible representation.
+- `draw_tabs: bool = false`: If `true`, the "tab" character will have a visible representation.
+- `editable: bool = true`: If `false`, existing text cannot be modified and new text cannot be added.
+- `emoji_menu_enabled: bool = true` *(since 4.4)*: If `true`, "Emoji and Symbols" menu is enabled.
+- `empty_selection_clipboard_enabled: bool = true` *(since 4.4)*: If `true`, copying or cutting without a selection is performed on all lines with a caret. Otherwise, copy and cut require a selection.
+- `focus_mode: int = 2`
+- `highlight_all_occurrences: bool = false`: If `true`, all occurrences of the selected text will be highlighted.
+- `highlight_current_line: bool = false`: If `true`, the line containing the cursor is highlighted.
+- `indent_wrapped_lines: bool = false` *(since 4.3)*: If `true`, all wrapped lines are indented to the same amount as the unwrapped line.
+- `language: String = ""`: Language code used for line-breaking and text shaping algorithms. If left empty, the current locale is used instead.
+- `middle_mouse_paste_enabled: bool = true`: If `false`, using middle mouse button to paste clipboard will be disabled.
+- `minimap_draw: bool = false`: If `true`, a minimap is shown, providing an outline of your source code. The minimap uses a fixed-width text size.
+- `minimap_width: int = 80`: The width, in pixels, of the minimap.
+- `mouse_default_cursor_shape: int = 1`
+- `placeholder_text: String = ""`: Text shown when the `TextEdit` is empty. It is `not` the `TextEdit`'s default value (see `text`).
+- `scroll_fit_content_height: bool = false`: If `true`, `TextEdit` fits its minimum height to the number of visible lines instead of scrolling vertically. If a maximum height is set (for example via `Control.custom_maximum_size`) and content exceeds it, a vertical scrollbar is shown.
+- `scroll_fit_content_width: bool = false` *(since 4.4)*: If `true`, `TextEdit` fits its minimum width to the widest line instead of scrolling horizontally. If a maximum width is set (for example via `Control.custom_maximum_size`) and content exceeds it, a horizontal scrollbar is shown.
+- `scroll_horizontal: int = 0`: If there is a horizontal scrollbar, this determines the current horizontal scroll value in pixels.
+- `scroll_past_end_of_file: bool = false`: Allow scrolling past the last line into "virtual" space.
+- `scroll_smooth: bool = false`: Scroll smoothly over the text rather than jumping to the next location.
+- `scroll_v_scroll_speed: float = 80.0`: Sets the scroll speed with the minimap or when `scroll_smooth` is enabled.
+- `scroll_vertical: float = 0.0`: If there is a vertical scrollbar, this determines the current vertical scroll value in line numbers, starting at 0 for the top line.
+- `selecting_enabled: bool = true`: If `true`, text can be selected.
+- `selection_handle_enabled: bool = true` *(since 4.8)*: If `true`, enables the handles used for text selection. These handles are only visible on touchscreen and can be dragged to adjust the selected text range.
+- `shortcut_keys_enabled: bool = true`: If `true`, shortcut keys for context menu items are enabled, even if the context menu is disabled.
+- `structured_text_bidi_override: int = 0`: Set BiDi algorithm override for the structured text.
+- `structured_text_bidi_override_options: Array = []`: Set additional options for BiDi override.
+- `syntax_highlighter: SyntaxHighlighter`: The syntax highlighter to use.
+- `tab_input_mode: bool = true` *(since 4.5)*: If `true`, `ProjectSettings.input/ui_text_indent` input `Tab` character, otherwise it moves keyboard focus to the next `Control` in the scene.
+- `text: String = ""`: String value of the `TextEdit`.
+- `text_direction: int = 0`: Base text writing direction.
+- `use_custom_word_separators: bool = false` *(since 4.3)*: If `false`, using `Ctrl + Left` or `Ctrl + Right` (`Cmd + Left` or `Cmd + Right` on macOS) bindings will use the behavior of `use_default_word_separators`. If `true`, it will also stop the caret if a character within `custom_word_separators` is detected. Useful for subword moving. This behavior also will be applied to the behavior of text selection.
+- `use_default_word_separators: bool = true` *(since 4.3)*: If `false`, using `Ctrl + Left` or `Ctrl + Right` (`Cmd + Left` or `Cmd + Right` on macOS) bindings will stop moving caret only if a space or punctuation is detected. If `true`, it will also stop the caret if a character is part of `!"#$%&'()*+,-./:;<=>?@[\]^`{|}~`, the Unicode General Punctuation table, or the Unicode CJK Punctuation table. Useful for subword moving. This behavior also will be applied to the behavior of text selection.
+- `virtual_keyboard_enabled: bool = true`: If `true`, the native virtual keyboard is enabled on platforms that support it.
+- `virtual_keyboard_show_on_focus: bool = true` *(since 4.5)*: If `true`, the native virtual keyboard is shown on focus events on platforms that support it.
+- `wrap_mode: int = 0`: Sets the line wrapping mode to use.
+
+## Methods
+
+- `_backspace(caret_index: int) -> void virtual`: Override this method to define what happens when the user presses the backspace key.
+- `_copy(caret_index: int) -> void virtual`: Override this method to define what happens when the user performs a copy operation.
+- `_cut(caret_index: int) -> void virtual`: Override this method to define what happens when the user performs a cut operation.
+- `_handle_unicode_input(unicode_char: int, caret_index: int) -> void virtual`: Override this method to define what happens when the user types in the provided key `unicode_char`.
+- `_paste(caret_index: int) -> void virtual`: Override this method to define what happens when the user performs a paste operation.
+- `_paste_primary_clipboard(caret_index: int) -> void virtual`: Override this method to define what happens when the user performs a paste operation with middle mouse button.
+- `add_caret(line: int, column: int) -> int`: Adds a new caret at the given location. Returns the index of the new caret, or `-1` if the location is invalid.
+- `add_caret_at_carets(below: bool) -> void`: Adds an additional caret above or below every caret. If `below` is `true` the new caret will be added below and above otherwise.
+- `add_gutter(at: int = -1) -> void`: Register a new gutter to this `TextEdit`. Use `at` to have a specific gutter order. A value of `-1` appends the gutter to the right.
+- `add_selection_for_next_occurrence() -> void`: Adds a selection and a caret for the next occurrence of the current selection. If there is no active selection, selects word under caret.
+- `adjust_carets_after_edit(caret: int, from_line: int, from_col: int, to_line: int, to_col: int) -> void` **deprecated** No longer necessary since methods now adjust carets themselves.: This method does nothing.
+- `adjust_viewport_to_caret(caret_index: int = 0) -> void`: Adjust the viewport so the caret is visible.
+- `apply_ime() -> void` *(since 4.3)*: Applies text from the `Input Method Editor` (IME) to each caret and closes the IME if it is open.
+- `backspace(caret_index: int = -1) -> void`: Called when the user presses the backspace key. Can be overridden with `_backspace`.
+- `begin_complex_operation() -> void`: Starts a multipart edit. All edits will be treated as one action until `end_complex_operation` is called.
+- `begin_multicaret_edit() -> void` *(since 4.3)*: Starts an edit for multiple carets. The edit must be ended with `end_multicaret_edit`. Multicaret edits can be used to edit text at multiple carets and delay merging the carets until the end, so the caret indexes aren't affected immediately. `begin_multicaret_edit` and `end_multicaret_edit` can be nested, and the merge will happen at the last `end_multicaret_edit`.
+- `cancel_ime() -> void` *(since 4.3)*: Closes the `Input Method Editor` (IME) if it is open. Any text in the IME will be lost.
+- `center_viewport_to_caret(caret_index: int = 0) -> void`: Centers the viewport on the line the editing caret is at. This also resets the `scroll_horizontal` value to `0`.
+- `clear() -> void`: Clears all text and related state. This clears the text content, selections, carets, and gutter line data. If `editable` is `false`, clears the undo history, otherwise preserves it. Does `not` reset other values (such as `placeholder_text`, font, colors) to their defaults.
+- `clear_undo_history() -> void`: Clears the undo history.
+- `collapse_carets(from_line: int, from_column: int, to_line: int, to_column: int, inclusive: bool = false) -> void` *(since 4.3)*: Collapse all carets in the given range to the `from_line` and `from_column` position.
+- `copy(caret_index: int = -1) -> void`: Copies the current text selection. Can be overridden with `_copy`.
+- `cut(caret_index: int = -1) -> void`: Cuts the current selection. Can be overridden with `_cut`.
+- `delete_selection(caret_index: int = -1) -> void`: Deletes the selected text.
+- `deselect(caret_index: int = -1) -> void`: Deselects the current selection.
+- `end_action() -> void`: Marks the end of steps in the current action started with `start_action`.
+- `end_complex_operation() -> void`: Ends a multipart edit, started with `begin_complex_operation`. If called outside a complex operation, the current operation is pushed onto the undo/redo stack.
+- `end_multicaret_edit() -> void` *(since 4.3)*: Ends an edit for multiple carets, that was started with `begin_multicaret_edit`. If this was the last `end_multicaret_edit` and `merge_overlapping_carets` was called, carets will be merged.
+- `get_caret_column(caret_index: int = 0) -> int const`: Returns the column the editing caret is at.
+- `get_caret_count() -> int const`: Returns the number of carets in this `TextEdit`.
+- `get_caret_draw_pos(caret_index: int = 0) -> Vector2 const`: Returns the caret pixel draw position.
+- `get_caret_index_edit_order() -> PackedInt32Array` **deprecated** Carets no longer need to be edited in any specific order. If the carets need to be sorted, use `get_sorted_carets` instead.: Returns a list of caret indexes in their edit order, this done from bottom to top. Edit order refers to the way actions such as `insert_text_at_caret` are applied.
+- `get_caret_line(caret_index: int = 0) -> int const`: Returns the line the editing caret is on.
+- `get_caret_wrap_index(caret_index: int = 0) -> int const`: Returns the wrap index the editing caret is on.
+- `get_first_non_whitespace_column(line: int) -> int const`: Returns the first column containing a non-whitespace character on the given line. If there is only whitespace, returns the number of characters.
+- `get_first_visible_line() -> int const`: Returns the first visible line.
+- `get_gutter_count() -> int const`: Returns the number of gutters registered.
+- `get_gutter_name(gutter: int) -> String const`: Returns the name of the gutter at the given index.
+- `get_gutter_type(gutter: int) -> int const`: Returns the type of the gutter at the given index. Gutters can contain icons, text, or custom visuals.
+- `get_gutter_width(gutter: int) -> int const`: Returns the width of the gutter at the given index.
+- `get_h_scroll_bar() -> HScrollBar const`: Returns the `HScrollBar` used by `TextEdit`.
+- `get_indent_level(line: int) -> int const`: Returns the indent level of the given line. This is the number of spaces and tabs at the beginning of the line, with the tabs taking the tab size into account (see `get_tab_size`).
+- `get_last_full_visible_line() -> int const`: Returns the last visible line. Use `get_last_full_visible_line_wrap_index` for the wrap index.
+- `get_last_full_visible_line_wrap_index() -> int const`: Returns the last visible wrap index of the last visible line.
+- `get_last_unhidden_line() -> int const`: Returns the last unhidden line in the entire `TextEdit`.
+- `get_line(line: int) -> String const`: Returns the text of a specific line.
+- `get_line_background_color(line: int) -> Color const`: Returns the custom background color of the given line. If no color is set, returns `Color(0, 0, 0, 0)`.
+- `get_line_column_at_pos(position: Vector2i, clamp_line: bool = true, clamp_column: bool = true) -> Vector2i const`: Returns the line and column at the given position. In the returned vector, `x` is the column and `y` is the line.
+- `get_line_count() -> int const`: Returns the number of lines in the text.
+- `get_line_gutter_icon(line: int, gutter: int) -> Texture2D const`: Returns the icon currently in `gutter` at `line`. This only works when the gutter type is `GUTTER_TYPE_ICON` (see `set_gutter_type`).
+- `get_line_gutter_item_color(line: int, gutter: int) -> Color const`: Returns the color currently in `gutter` at `line`.
+- `get_line_gutter_metadata(line: int, gutter: int) -> Variant const`: Returns the metadata currently in `gutter` at `line`.
+- `get_line_gutter_text(line: int, gutter: int) -> String const`: Returns the text currently in `gutter` at `line`. This only works when the gutter type is `GUTTER_TYPE_STRING` (see `set_gutter_type`).
+- `get_line_height() -> int const`: Returns the maximum value of the line height among all lines.
+- `get_line_ranges_from_carets(only_selections: bool = false, merge_adjacent: bool = true) -> Vector2i[] const` *(since 4.3)*: Returns an `Array` of line ranges where `x` is the first line and `y` is the last line. All lines within these ranges will have a caret on them or be part of a selection. Each line will only be part of one line range, even if it has multiple carets on it.
+- `get_line_width(line: int, wrap_index: int = -1) -> int const`: Returns the width in pixels of the `wrap_index` on `line`.
+- `get_line_with_ime(line: int) -> String const` *(since 4.4)*: Returns line text as it is currently displayed, including IME composition string.
+- `get_line_wrap_count(line: int) -> int const`: Returns the number of times the given line is wrapped.
+- `get_line_wrap_index_at_column(line: int, column: int) -> int const`: Returns the wrap index of the given column on the given line. This ranges from `0` to `get_line_wrap_count`.
+- `get_line_wrapped_text(line: int) -> PackedStringArray const`: Returns an array of `String`s representing each wrapped index.
+- `get_local_mouse_pos() -> Vector2 const`: Returns the local mouse position adjusted for the text direction.
+- `get_menu() -> PopupMenu const`: Returns the `PopupMenu` of this `TextEdit`. By default, this menu is displayed when right-clicking on the `TextEdit`.
+- `get_minimap_line_at_pos(position: Vector2i) -> int const`: Returns the equivalent minimap line at `position`.
+- `get_minimap_visible_lines() -> int const`: Returns the number of lines that may be drawn on the minimap.
+- `get_next_composite_character_column(line: int, column: int) -> int const` *(since 4.5)*: Returns the correct column at the end of a composite character like ❤️‍🩹 (mending heart; Unicode: `U+2764 U+FE0F U+200D U+1FA79`) which is comprised of more than one Unicode code point, if the caret is at the start of the composite character. Also returns the correct column with the caret at mid grapheme and for non-composite characters.
+- `get_next_visible_line_index_offset_from(line: int, wrap_index: int, visible_amount: int) -> Vector2i const`: Similar to `get_next_visible_line_offset_from`, but takes into account the line wrap indexes. In the returned vector, `x` is the line, `y` is the wrap index.
+- `get_next_visible_line_offset_from(line: int, visible_amount: int) -> int const`: Returns the count to the next visible line from `line` to `line + visible_amount`. Can also count backwards. For example if a `TextEdit` has 5 lines with lines 2 and 3 hidden, calling this with `line = 1, visible_amount = 1` would return 3.
+- `get_pos_at_line_column(line: int, column: int) -> Vector2i const`: Returns the local position for the given `line` and `column`. If `x` or `y` of the returned vector equal `-1`, the position is outside of the viewable area of the control.
+- `get_previous_composite_character_column(line: int, column: int) -> int const` *(since 4.5)*: Returns the correct column at the start of a composite character like ❤️‍🩹 (mending heart; Unicode: `U+2764 U+FE0F U+200D U+1FA79`) which is comprised of more than one Unicode code point, if the caret is at the end of the composite character. Also returns the correct column with the caret at mid grapheme and for non-composite characters.
+- `get_rect_at_line_column(line: int, column: int) -> Rect2i const`: Returns the local position and size for the grapheme at the given `line` and `column`. If `x` or `y` position of the returned rect equal `-1`, the position is outside of the viewable area of the control.
+- `get_saved_version() -> int const`: Returns the last tagged saved version from `tag_saved_version`.
+- `get_scroll_pos_for_line(line: int, wrap_index: int = 0) -> float const`: Returns the scroll position for `wrap_index` of `line`.
+- `get_selected_text(caret_index: int = -1) -> String`: Returns the text inside the selection of a caret, or all the carets if `caret_index` is its default value `-1`.
+- `get_selection_at_line_column(line: int, column: int, include_edges: bool = true, only_selections: bool = true) -> int const` *(since 4.3)*: Returns the caret index of the selection at the given `line` and `column`, or `-1` if there is none.
+- `get_selection_column(caret_index: int = 0) -> int const` **deprecated** Use `get_selection_origin_column` instead.: Returns the original start column of the selection.
+- `get_selection_from_column(caret_index: int = 0) -> int const`: Returns the selection begin column. Returns the caret column if there is no selection.
+- `get_selection_from_line(caret_index: int = 0) -> int const`: Returns the selection begin line. Returns the caret line if there is no selection.
+- `get_selection_line(caret_index: int = 0) -> int const` **deprecated** Use `get_selection_origin_line` instead.: Returns the original start line of the selection.
+- `get_selection_mode() -> int const`: Returns the current selection mode.
+- `get_selection_origin_column(caret_index: int = 0) -> int const` *(since 4.3)*: Returns the origin column of the selection. This is the opposite end from the caret.
+- `get_selection_origin_line(caret_index: int = 0) -> int const` *(since 4.3)*: Returns the origin line of the selection. This is the opposite end from the caret.
+- `get_selection_to_column(caret_index: int = 0) -> int const`: Returns the selection end column. Returns the caret column if there is no selection.
+- `get_selection_to_line(caret_index: int = 0) -> int const`: Returns the selection end line. Returns the caret line if there is no selection.
+- `get_sorted_carets(include_ignored_carets: bool = false) -> PackedInt32Array const` *(since 4.3)*: Returns the carets sorted by selection beginning from lowest line and column to highest (from top to bottom of text).
+- `get_tab_size() -> int const`: Returns the `TextEdit`'s tab size.
+- `get_total_gutter_width() -> int const`: Returns the total width of all gutters and internal padding.
+- `get_total_visible_line_count() -> int const`: Returns the total number of lines in the text. This includes wrapped lines and excludes folded lines. If `wrap_mode` is set to `LINE_WRAPPING_NONE` and no lines are folded (see `CodeEdit.is_line_folded`) then this is equivalent to `get_line_count`. See `get_visible_line_count_in_range` for a limited range of lines.
+- `get_v_scroll_bar() -> VScrollBar const`: Returns the `VScrollBar` of the `TextEdit`.
+- `get_version() -> int const`: Returns the current version of the `TextEdit`. The version is a count of recorded operations by the undo/redo history.
+- `get_visible_line_count() -> int const`: Returns the number of lines that can visually fit, rounded down, based on this control's height.
+- `get_visible_line_count_in_range(from_line: int, to_line: int) -> int const`: Returns the total number of lines between `from_line` and `to_line` (inclusive) in the text. This includes wrapped lines and excludes folded lines. If the range covers all lines it is equivalent to `get_total_visible_line_count`.
+- `get_word_at_pos(position: Vector2) -> String const`: Returns the word at `position` (in pixels).
+- `get_word_under_caret(caret_index: int = -1) -> String const`: Returns a `String` text with the word under the caret's location.
+- `has_ime_text() -> bool const`: Returns `true` if the user has text in the `Input Method Editor` (IME).
+- `has_redo() -> bool const`: Returns `true` if a "redo" action is available.
+- `has_selection(caret_index: int = -1) -> bool const`: Returns `true` if the user has selected text.
+- `has_undo() -> bool const`: Returns `true` if an "undo" action is available.
+- `insert_line_at(line: int, text: String) -> void`: Inserts a new line with `text` at `line`.
+- `insert_text(text: String, line: int, column: int, before_selection_begin: bool = true, before_selection_end: bool = false) -> void` *(since 4.3)*: Inserts the `text` at `line` and `column`.
+- `insert_text_at_caret(text: String, caret_index: int = -1) -> void`: Insert the specified text at the caret position.
+- `is_caret_after_selection_origin(caret_index: int = 0) -> bool const` *(since 4.3)*: Returns `true` if the caret of the selection is after the selection origin. This can be used to determine the direction of the selection.
+- `is_caret_visible(caret_index: int = 0) -> bool const`: Returns `true` if the caret is visible, `false` otherwise. A caret will be considered hidden if it is outside the scrollable area when scrolling is enabled.
+- `is_dragging_cursor() -> bool const`: Returns `true` if the user is dragging their mouse for scrolling, selecting, or text dragging.
+- `is_gutter_clickable(gutter: int) -> bool const`: Returns `true` if the gutter at the given index is clickable. See `set_gutter_clickable`.
+- `is_gutter_drawn(gutter: int) -> bool const`: Returns `true` if the gutter at the given index is currently drawn. See `set_gutter_draw`.
+- `is_gutter_overwritable(gutter: int) -> bool const`: Returns `true` if the gutter at the given index is overwritable. See `set_gutter_overwritable`.
+- `is_in_mulitcaret_edit() -> bool const` *(since 4.3)*: Returns `true` if a `begin_multicaret_edit` has been called and `end_multicaret_edit` has not yet been called.
+- `is_line_gutter_clickable(line: int, gutter: int) -> bool const`: Returns `true` if the gutter at the given index on the given line is clickable. See `set_line_gutter_clickable`.
+- `is_line_in_viewport(line: int) -> bool const` *(since 4.7)*: Returns `true` if the given line is within the scope of the scrollable area of the viewport.
+- `is_line_wrapped(line: int) -> bool const`: Returns if the given line is wrapped.
+- `is_menu_visible() -> bool const`: Returns `true` if the menu is visible. Use this instead of `get_menu().visible` to improve performance (so the creation of the menu is avoided). See `get_menu`.
+- `is_mouse_over_selection(edges: bool, caret_index: int = -1) -> bool const`: Returns `true` if the mouse is over a selection. If `edges` is `true`, the edges are considered part of the selection.
+- `is_overtype_mode_enabled() -> bool const`: Returns `true` if overtype mode is enabled. See `set_overtype_mode_enabled`.
+- `menu_option(option: int) -> void`: Executes a given action as defined in the `MenuItems` enum.
+- `merge_gutters(from_line: int, to_line: int) -> void`: Merge the gutters from `from_line` into `to_line`. Only overwritable gutters will be copied. See `set_gutter_overwritable`.
+- `merge_overlapping_carets() -> void`: Merges any overlapping carets. Will favor the newest caret, or the caret with a selection.
+- `multicaret_edit_ignore_caret(caret_index: int) -> bool const` *(since 4.3)*: Returns `true` if the given `caret_index` should be ignored as part of a multicaret edit. See `begin_multicaret_edit` and `end_multicaret_edit`. Carets that should be ignored are ones that were part of removed text and will likely be merged at the end of the edit, or carets that were added during the edit.
+- `paste(caret_index: int = -1) -> void`: Paste at the current location. Can be overridden with `_paste`.
+- `paste_primary_clipboard(caret_index: int = -1) -> void`: Pastes the primary clipboard.
+- `redo() -> void`: Perform redo operation.
+- `remove_caret(caret: int) -> void`: Removes the given caret index.
+- `remove_gutter(gutter: int) -> void`: Removes the gutter at the given index.
+- `remove_line_at(line: int, move_carets_down: bool = true) -> void` *(since 4.3)*: Removes the line of text at `line`. Carets on this line will attempt to match their previous visual x position.
+- `remove_secondary_carets() -> void`: Removes all additional carets.
+- `remove_text(from_line: int, from_column: int, to_line: int, to_column: int) -> void`: Removes text between the given positions.
+- `search(text: String, flags: int, from_line: int, from_column: int) -> Vector2i const`: Perform a search inside the text. Search flags can be specified in the `SearchFlags` enum.
+- `select(origin_line: int, origin_column: int, caret_line: int, caret_column: int, caret_index: int = 0) -> void`: Selects text from `origin_line` and `origin_column` to `caret_line` and `caret_column` for the given `caret_index`. This moves the selection origin and the caret. If the positions are the same, the selection will be deselected.
+- `select_all() -> void`: Select all the text.
+- `select_word_under_caret(caret_index: int = -1) -> void`: Selects the word under the caret.
+- `set_caret_column(column: int, adjust_viewport: bool = true, caret_index: int = 0) -> void`: Moves the caret to the specified `column` index.
+- `set_caret_line(line: int, adjust_viewport: bool = true, can_be_hidden: bool = true, wrap_index: int = 0, caret_index: int = 0) -> void`: Moves the caret to the specified `line` index. The caret column will be moved to the same visual position it was at the last time `set_caret_column` was called, or clamped to the end of the line.
+- `set_gutter_clickable(gutter: int, clickable: bool) -> void`: If `true`, the mouse cursor will change to a pointing hand (`Control.CURSOR_POINTING_HAND`) when hovering over the gutter at the given index. See `is_gutter_clickable` and `set_line_gutter_clickable`.
+- `set_gutter_custom_draw(column: int, draw_callback: Callable) -> void`: Set a custom draw callback for the gutter at the given index. `draw_callback` must take the following arguments: A line index `, a gutter index `, and an area `Rect2`. This callback only works when the gutter type is `GUTTER_TYPE_CUSTOM` (see `set_gutter_type`).
+- `set_gutter_draw(gutter: int, draw: bool) -> void`: If `true`, the gutter at the given index is drawn. The gutter type (`set_gutter_type`) determines how it is drawn. See `is_gutter_drawn`.
+- `set_gutter_name(gutter: int, name: String) -> void`: Sets the name of the gutter at the given index.
+- `set_gutter_overwritable(gutter: int, overwritable: bool) -> void`: If `true`, the line data of the gutter at the given index can be overridden when using `merge_gutters`. See `is_gutter_overwritable`.
+- `set_gutter_type(gutter: int, type: int) -> void`: Sets the type of gutter at the given index. Gutters can contain icons, text, or custom visuals.
+- `set_gutter_width(gutter: int, width: int) -> void`: Set the width of the gutter at the given index.
+- `set_line(line: int, new_text: String) -> void`: Sets the text for a specific `line`.
+- `set_line_as_center_visible(line: int, wrap_index: int = 0) -> void`: Positions the `wrap_index` of `line` at the center of the viewport.
+- `set_line_as_first_visible(line: int, wrap_index: int = 0) -> void`: Positions the `wrap_index` of `line` at the top of the viewport.
+- `set_line_as_last_visible(line: int, wrap_index: int = 0) -> void`: Positions the `wrap_index` of `line` at the bottom of the viewport.
+- `set_line_background_color(line: int, color: Color) -> void`: Sets the custom background color of the given line. If transparent, this color is applied on top of the default background color (See `background_color`). If set to `Color(0, 0, 0, 0)`, no additional color is applied.
+- `set_line_gutter_clickable(line: int, gutter: int, clickable: bool) -> void`: If `clickable` is `true`, makes the `gutter` on the given `line` clickable. This is like `set_gutter_clickable`, but for a single line. If `is_gutter_clickable` is `true`, this will not have any effect. See `is_line_gutter_clickable` and `gutter_clicked`.
+- `set_line_gutter_icon(line: int, gutter: int, icon: Texture2D) -> void`: Sets the icon for `gutter` on `line` to `icon`. This only works when the gutter type is `GUTTER_TYPE_ICON` (see `set_gutter_type`).
+- `set_line_gutter_item_color(line: int, gutter: int, color: Color) -> void`: Sets the color for `gutter` on `line` to `color`.
+- `set_line_gutter_metadata(line: int, gutter: int, metadata: Variant) -> void`: Sets the metadata for `gutter` on `line` to `metadata`.
+- `set_line_gutter_text(line: int, gutter: int, text: String) -> void`: Sets the text for `gutter` on `line` to `text`. This only works when the gutter type is `GUTTER_TYPE_STRING` (see `set_gutter_type`).
+- `set_overtype_mode_enabled(enabled: bool) -> void`: If `true`, enables overtype mode. In this mode, typing overrides existing text instead of inserting text. The `ProjectSettings.input/ui_text_toggle_insert_mode` action toggles overtype mode. See `is_overtype_mode_enabled`.
+- `set_search_flags(flags: int) -> void`: Sets the search `flags`. This is used with `set_search_text` to highlight occurrences of the searched text. Search flags can be specified from the `SearchFlags` enum.
+- `set_search_text(search_text: String) -> void`: Sets the search text. See `set_search_flags`.
+- `set_selection_mode(mode: int) -> void`: Sets the current selection mode.
+- `set_selection_origin_column(column: int, caret_index: int = 0) -> void` *(since 4.3)*: Sets the selection origin column to the `column` for the given `caret_index`. If the selection origin is moved to the caret position, the selection will deselect.
+- `set_selection_origin_line(line: int, can_be_hidden: bool = true, wrap_index: int = -1, caret_index: int = 0) -> void` *(since 4.3)*: Sets the selection origin line to the `line` for the given `caret_index`. If the selection origin is moved to the caret position, the selection will deselect.
+- `set_tab_size(size: int) -> void`: Sets the tab size for the `TextEdit` to use.
+- `set_tooltip_request_func(callback: Callable) -> void`: Provide custom tooltip text. The callback method must take the following args: `hovered_word: String`.
+- `skip_selection_for_next_occurrence() -> void` *(since 4.3)*: Moves a selection and a caret for the next occurrence of the current selection. If there is no active selection, moves to the next occurrence of the word under caret.
+- `start_action(action: int) -> void`: Starts an action, will end the current action if `action` is different.
+- `swap_lines(from_line: int, to_line: int) -> void`: Swaps the two lines. Carets will be swapped with the lines.
+- `tag_saved_version() -> void`: Tag the current version as saved.
+- `undo() -> void`: Perform undo operation.
+
+## Signals
+
+- `caret_changed()`: Emitted when any caret changes position.
+- `gutter_added()`: Emitted when a gutter is added.
+- `gutter_clicked(line: int, gutter: int)`: Emitted when a gutter is clicked.
+- `gutter_removed()`: Emitted when a gutter is removed.
+- `lines_edited_from(from_line: int, to_line: int)`: Emitted immediately when the text changes.
+- `text_changed()`: Emitted when the text changes.
+- `text_set()`: Emitted when `clear` is called or `text` is set.
+
+## Constants
+
+- `MENU_CUT = 0 [MenuItems]`: Cuts (copies and clears) the selected text.
+- `MENU_COPY = 1 [MenuItems]`: Copies the selected text.
+- `MENU_PASTE = 2 [MenuItems]`: Pastes the clipboard text over the selected text (or at the cursor's position).
+- `MENU_CLEAR = 3 [MenuItems]`: Erases the whole `TextEdit` text.
+- `MENU_SELECT_ALL = 4 [MenuItems]`: Selects the whole `TextEdit` text.
+- `MENU_UNDO = 5 [MenuItems]`: Undoes the previous action.
+- `MENU_REDO = 6 [MenuItems]`: Redoes the previous action.
+- `MENU_SUBMENU_TEXT_DIR = 7 [MenuItems]`: ID of "Text Writing Direction" submenu.
+- `MENU_DIR_INHERITED = 8 [MenuItems]`: Sets text direction to inherited.
+- `MENU_DIR_AUTO = 9 [MenuItems]`: Sets text direction to automatic.
+- `MENU_DIR_LTR = 10 [MenuItems]`: Sets text direction to left-to-right.
+- `MENU_DIR_RTL = 11 [MenuItems]`: Sets text direction to right-to-left.
+- `MENU_DISPLAY_UCC = 12 [MenuItems]`: Toggles control character display.
+- `MENU_SUBMENU_INSERT_UCC = 13 [MenuItems]`: ID of "Insert Control Character" submenu.
+- `MENU_INSERT_LRM = 14 [MenuItems]`: Inserts left-to-right mark (LRM) character.
+- `MENU_INSERT_RLM = 15 [MenuItems]`: Inserts right-to-left mark (RLM) character.
+- `MENU_INSERT_LRE = 16 [MenuItems]`: Inserts start of left-to-right embedding (LRE) character.
+- `MENU_INSERT_RLE = 17 [MenuItems]`: Inserts start of right-to-left embedding (RLE) character.
+- `MENU_INSERT_LRO = 18 [MenuItems]`: Inserts start of left-to-right override (LRO) character.
+- `MENU_INSERT_RLO = 19 [MenuItems]`: Inserts start of right-to-left override (RLO) character.
+- `MENU_INSERT_PDF = 20 [MenuItems]`: Inserts pop direction formatting (PDF) character.
+- `MENU_INSERT_ALM = 21 [MenuItems]`: Inserts Arabic letter mark (ALM) character.
+- `MENU_INSERT_LRI = 22 [MenuItems]`: Inserts left-to-right isolate (LRI) character.
+- `MENU_INSERT_RLI = 23 [MenuItems]`: Inserts right-to-left isolate (RLI) character.
+- `MENU_INSERT_FSI = 24 [MenuItems]`: Inserts first strong isolate (FSI) character.
+- `MENU_INSERT_PDI = 25 [MenuItems]`: Inserts pop direction isolate (PDI) character.
+- `MENU_INSERT_ZWJ = 26 [MenuItems]`: Inserts zero width joiner (ZWJ) character.
+- `MENU_INSERT_ZWNJ = 27 [MenuItems]`: Inserts zero width non-joiner (ZWNJ) character.
+- `MENU_INSERT_WJ = 28 [MenuItems]`: Inserts word joiner (WJ) character.
+- `MENU_INSERT_SHY = 29 [MenuItems]`: Inserts soft hyphen (SHY) character.
+- `MENU_EMOJI_AND_SYMBOL = 30 [MenuItems]` *(since 4.4)*: Opens system emoji and symbol picker.
+- `MENU_MAX = 31 [MenuItems]`: Represents the size of the `MenuItems` enum.
+- `ACTION_NONE = 0 [EditAction]`: No current action.
+- `ACTION_TYPING = 1 [EditAction]`: A typing action.
+- `ACTION_BACKSPACE = 2 [EditAction]`: A backwards delete action.
+- `ACTION_DELETE = 3 [EditAction]`: A forward delete action.
+- `SEARCH_MATCH_CASE = 1 [SearchFlags]`: Match case when searching.
+- `SEARCH_WHOLE_WORDS = 2 [SearchFlags]`: Match whole words when searching.
+- `SEARCH_BACKWARDS = 4 [SearchFlags]`: Search from end to beginning.
+- `CARET_TYPE_LINE = 0 [CaretType]`: Vertical line caret.
+- `CARET_TYPE_BLOCK = 1 [CaretType]`: Block caret.
+- `SELECTION_MODE_NONE = 0 [SelectionMode]`: Not selecting.
+- `SELECTION_MODE_SHIFT = 1 [SelectionMode]`: Select as if `shift` is pressed.
+- `SELECTION_MODE_POINTER = 2 [SelectionMode]`: Select single characters as if the user single clicked.
+- `SELECTION_MODE_WORD = 3 [SelectionMode]`: Select whole words as if the user double clicked.
+- `SELECTION_MODE_LINE = 4 [SelectionMode]`: Select whole lines as if the user triple clicked.
+- `LINE_WRAPPING_NONE = 0 [LineWrappingMode]`: Line wrapping is disabled.
+- `LINE_WRAPPING_BOUNDARY = 1 [LineWrappingMode]`: Line wrapping occurs at the control boundary, beyond what would normally be visible.
+- `GUTTER_TYPE_STRING = 0 [GutterType]`: When a gutter is set to string using `set_gutter_type`, it is used to contain text set via the `set_line_gutter_text` method.
+- `GUTTER_TYPE_ICON = 1 [GutterType]`: When a gutter is set to icon using `set_gutter_type`, it is used to contain an icon set via the `set_line_gutter_icon` method.
+- `GUTTER_TYPE_CUSTOM = 2 [GutterType]`: When a gutter is set to custom using `set_gutter_type`, it is used to contain custom visuals controlled by a callback method set via the `set_gutter_custom_draw` method.
+
+## Removed (do NOT use, old AI training data may still suggest these)
+
+- `clip_contents: bool = true` (last seen in 4.5)

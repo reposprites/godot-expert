@@ -1,0 +1,48 @@
+# OpenXRExtensionWrapperExtension (Godot 4.8)
+
+Inherits: `OpenXRExtensionWrapper`
+New in 4.2
+**Deprecated**: Use `OpenXRExtensionWrapper` instead.
+
+Allows implementing OpenXR extensions with GDExtension.
+
+## Removed (do NOT use, old AI training data may still suggest these)
+
+- `_get_composition_layer(index: int) -> int virtual` (last seen in 4.4)
+- `_get_composition_layer_count() -> int virtual` (last seen in 4.4)
+- `_get_composition_layer_order(index: int) -> int virtual` (last seen in 4.4)
+- `_get_requested_extensions() -> Dictionary virtual` (last seen in 4.4)
+- `_get_suggested_tracker_names() -> PackedStringArray virtual` (last seen in 4.4)
+- `_get_viewport_composition_layer_extension_properties() -> Dictionary[] virtual` (last seen in 4.4)
+- `_get_viewport_composition_layer_extension_property_defaults() -> Dictionary virtual` (last seen in 4.4)
+- `_on_before_instance_created() -> void virtual` (last seen in 4.4)
+- `_on_event_polled(event: const void*) -> bool virtual` (last seen in 4.4)
+- `_on_instance_created(instance: int) -> void virtual` (last seen in 4.4)
+- `_on_instance_destroyed() -> void virtual` (last seen in 4.4)
+- `_on_main_swapchains_created() -> void virtual` (last seen in 4.4)
+- `_on_post_draw_viewport(viewport: RID) -> void virtual` (last seen in 4.4)
+- `_on_pre_draw_viewport(viewport: RID) -> void virtual` (last seen in 4.4)
+- `_on_pre_render() -> void virtual` (last seen in 4.4)
+- `_on_process() -> void virtual` (last seen in 4.4)
+- `_on_register_metadata() -> void virtual` (last seen in 4.4)
+- `_on_session_created(session: int) -> void virtual` (last seen in 4.4)
+- `_on_session_destroyed() -> void virtual` (last seen in 4.4)
+- `_on_state_exiting() -> void virtual` (last seen in 4.4)
+- `_on_state_focused() -> void virtual` (last seen in 4.4)
+- `_on_state_idle() -> void virtual` (last seen in 4.4)
+- `_on_state_loss_pending() -> void virtual` (last seen in 4.4)
+- `_on_state_ready() -> void virtual` (last seen in 4.4)
+- `_on_state_stopping() -> void virtual` (last seen in 4.4)
+- `_on_state_synchronized() -> void virtual` (last seen in 4.4)
+- `_on_state_visible() -> void virtual` (last seen in 4.4)
+- `_on_viewport_composition_layer_destroyed(layer: const void*) -> void virtual` (last seen in 4.4)
+- `_set_android_surface_swapchain_create_info_and_get_next_pointer(property_values: Dictionary, next_pointer: void*) -> int virtual` (last seen in 4.4)
+- `_set_hand_joint_locations_and_get_next_pointer(hand_index: int, next_pointer: void*) -> int virtual` (last seen in 4.4)
+- `_set_instance_create_info_and_get_next_pointer(next_pointer: void*) -> int virtual` (last seen in 4.4)
+- `_set_projection_views_and_get_next_pointer(view_index: int, next_pointer: void*) -> int virtual` (last seen in 4.4)
+- `_set_session_create_and_get_next_pointer(next_pointer: void*) -> int virtual` (last seen in 4.4)
+- `_set_swapchain_create_info_and_get_next_pointer(next_pointer: void*) -> int virtual` (last seen in 4.4)
+- `_set_system_properties_and_get_next_pointer(next_pointer: void*) -> int virtual` (last seen in 4.4)
+- `_set_viewport_composition_layer_and_get_next_pointer(layer: const void*, property_values: Dictionary, next_pointer: void*) -> int virtual` (last seen in 4.4)
+- `get_openxr_api() -> OpenXRAPIExtension` (last seen in 4.4)
+- `register_extension_wrapper() -> void` (last seen in 4.4)

@@ -1,0 +1,16 @@
+# PhysicsCollideShapeResult2D (Godot 4.8)
+
+Inherits: `RefCounted`
+New in 4.8
+
+Stores the collision points of a shape collision query.
+
+## Properties
+
+- `max_collisions: int = 32`: The maximum number of collisions this object can store.
+
+## Methods
+
+- `get_collision_count() -> int const`: Returns the number of point pairs detected by the query.
+- `get_point_on_colliding_shape(collision_index: int) -> Vector2 const`: Returns the collision point on the colliding shape for the collision at the given index.
+- `get_point_on_queried_shape(collision_index: int) -> Vector2 const`: Returns the collision point on the query shape for the collision at the given index.

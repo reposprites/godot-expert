@@ -1,0 +1,31 @@
+name: Sync Godot knowledge
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sync.py
+      - name: Commit what changed upstream
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add knowledge
+          git diff --cached --quiet && exit 0
+          git commit -m "Sync Godot $(python3 -c 'import json;print(json.load(open("knowledge/version.json"))["stable"])')"
+          git push
+      # Runs after the commit: fresh knowledge is published even if a guide is stale.
+      - name: Check that guides still match Godot
+        run: python3 scripts/validate.py
