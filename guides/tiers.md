@@ -39,6 +39,9 @@ columns, are in `measurements.md`. Renderer capabilities come from
 - Enable `rendering/textures/vram_compression/import_etc2_astc`.
 - Heat and battery come from fill rate: lower render scale and transparency
   overlap before cutting triangles.
+- In an iPhone browser, do not warm up every shader at once at startup: the
+  page can lose its graphics and stay black (one device, cause likely but not
+  proven, see `measurements.md`).
 - Cap FPS (`Engine.max_fps`). An uncapped menu drains the battery for nothing.
 - `physics/common/physics_interpolation` on, then `physics/common/physics_ticks_per_second`
   can drop to 30 on old phones.
