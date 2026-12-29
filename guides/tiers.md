@@ -2,7 +2,8 @@
 
 These values are **recommended starting points**, not official Godot numbers.
 Measure on a real device (`Performance.get_monitor`, the editor's visual
-profiler) and adjust. Renderer capabilities come from
+profiler) and adjust. Real phone results, some of which contradict the phone
+columns, are in `measurements.md`. Renderer capabilities come from
 `../knowledge/docs/tutorials/rendering/renderers.rst`, which wins on any conflict.
 
 | Setting | Old phone | New phone | Entry PC | Mid PC | High-end PC |

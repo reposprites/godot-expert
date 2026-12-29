@@ -34,6 +34,7 @@ knowledge as if it came from here.
 | `guides/version-highlights.md` | what each version changed for speed and device tiers |
 | `knowledge/docs/tutorials/...` | official migration, performance and rendering pages |
 | `guides/tiers.md` | settings for old phone, new phone, entry, mid and high-end PC |
+| `guides/measurements.md` | real phone results (iPhone, web export), with their limits |
 | `guides/features.md` | cheap ways to build common features |
 | `guides/old-knowledge-traps.md` | what outdated AIs get wrong |
 | `godot/quality_manager.gd` | tested autoload that switches tiers and lowers load when FPS drop |
