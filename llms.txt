@@ -9,6 +9,7 @@ All paths are relative to https://raw.githubusercontent.com/reposprites/godot-ex
 - SKILL.md: how to use this knowledge base
 - guides/old-knowledge-traps.md: mistakes outdated AIs make
 - guides/tiers.md: settings for old phone, new phone, entry, mid and high-end PC
+- guides/measurements.md: real phone results and their limits
 - guides/features.md: cheap ways to build common features
 - godot/quality_manager.gd: automatic quality tiers
 - knowledge/version.json: current Godot version
